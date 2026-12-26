@@ -23,9 +23,18 @@ and [security](SECURITY.md).
 
 ## Development
 
-The repository currently contains design documentation, pinned source
-candidates, and a capability contract. The application source, backend,
-and automated test harness are not yet imported or built.
+The repository contains design documentation, pinned source candidates,
+a capability contract, and a tested resource rebranding toolkit. The
+application source and backend are not yet published or built.
+
+Run the standalone toolkit tests:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+See [resource validation](docs/validation.md) for the exact scope and
+remaining release blockers.
 
 ## Licensing
 

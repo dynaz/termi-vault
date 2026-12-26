@@ -1,7 +1,9 @@
 # TermiVault identity and branding
 
-This plan covers a separate product identity. No upstream source
-modification or release has passed validation yet.
+This plan covers a separate product identity. An isolated, allowlisted
+resource transformation has passed structural and idempotence tests for
+selected Android and Web labels. The full client has not been built or
+released. See [resource validation](validation.md).
 
 ## Product surfaces
 
