@@ -108,3 +108,26 @@ Node heap. This is a failed build, not a successful release. The CLI
 source rewrite passed the TypeScript parser after repairing a help text
 literal; bundle build and isolated runtime smoke tests must pass before
 CLI readiness is claimed.
+
+## CLI isolated validation
+
+The OSS CLI bundle compiled successfully after independent server configuration,
+network isolation and disabled upstream update/desktop discovery changes.
+The locally tested bundle SHA-256 was
+`8ddb9096f79514e2576022395048f8bd7839607c125ddada4bee81a4fdad5921`.
+This is a private build receipt, not a released binary.
+
+- Branded help, version and explicit unconfigured server state passed.
+- Upstream hosted server configuration was rejected, and the release channel
+  remained disabled. Unconfigured commands made zero intercepted network requests.
+- Synthetic password generator returned a 16-character sample with all four
+  requested character classes. The sample was discarded.
+- Configuring the isolated compatible backend over loopback passed. The actual
+  `/api/config` endpoint was observed, unauthenticated status was correct, and
+  zero non-fixture network requests were made. Signup stayed disabled, no
+  credentials were used, and the backend process and data were removed.
+
+Authenticated vault creation, encrypted CRUD, lock/unlock, sync, and recovery are
+not yet validated. The CLI client source and executable are not publicly
+released. Remaining visible branding, application identity, dependencies and
+independent security review still block distribution.
