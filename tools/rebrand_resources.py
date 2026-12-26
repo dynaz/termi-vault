@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import plistlib
 import re
 import xml.etree.ElementTree as ET
 
@@ -62,6 +63,34 @@ continueSettingUp continueSettingUpPasswordManager bitwardenPasswordManager
 vaultWelcomeDialogTitle vaultWelcomeDialogDescription
 """.split())
 
+BROWSER_KEYS = frozenset("""
+appName extName extNameBeta welcomeToBitwarden aboutBitwarden bitWebVaultApp
+notificationAddDesc notificationLoginSaveConfirmation notificationLoginUpdatedConfirmation
+notificationChangeDesc notificationUnlockDesc updateInBitwarden bitwardenOverlayButton
+toggleBitwardenVaultOverlay bitwardenVault bitwardenOverlayMenuAvailable bitwardenAccount
+overrideDefaultBrowserAutofillTitle overrideDefaultBrowserAutoFillSettings
+privacyPermissionAdditionNotGrantedTitle defaultPasswordManagerPromptTitle
+defaultPasswordManagerPromptTitleV2 defaultPasswordManagerSuccessToast
+saveToBitwarden introCarouselLabel
+""".split())
+
+DESKTOP_KEYS = frozenset("""
+bitwarden bitwardenBeta enableSshAgentDesc closeThisBitwardenWindow runInBackground
+openAtLoginDesc passkeyProviderDesc aboutBitwarden hideBitwarden quitBitwarden
+windowsHelloConsentMessage verifyNativeMessagingConnectionTitle passkeyNotAllowedForBitwardenVault
+""".split())
+
+APPLE_KEYS = frozenset("""
+Bitwarden AfterYouSaveYourNewPasswordToBitwardenDontForgetToUpdateItOnYourAccountWebsite
+LogInToBitwarden WebVault AutofillWithBitwarden AutofillTurnOn5 BitwardenAutofillAlert2
+TwoStepLoginDescriptionLong ExploreMoreFeaturesOfYourBitwardenAccountOnTheWebApp
+BitwardenCannotResetALostOrForgottenMasterPassword
+ToggleOffICloudToMakeBitwardenYourDefaultAutoFillSource
+ToggleOnBitwardenToUseYourSavedPasswordsToLogIntoYourAccounts
+ContinueToBitwarden LogInToTheBitwardenWebApp ImportLoginsToBitwarden
+BitwardenTools CopyToBitwardenVault
+""".split())
+
 def brand_text(value: str) -> str:
     return BRAND.sub(NEW, value)
 
@@ -103,7 +132,7 @@ def transform_android(source: str):
         raise ValueError("Android resource identity or structure changed")
     return result, changed, pending
 
-def transform_messages(source: str):
+def transform_messages(source: str, allowed_keys=WEB_KEYS):
     original = json.loads(source)
     changed, pending = [], []
     for key, value in original.items():
@@ -112,7 +141,7 @@ def transform_messages(source: str):
         message = value["message"]
         if not ANY_BRAND.search(message):
             continue
-        if key not in WEB_KEYS:
+        if key not in allowed_keys:
             pending.append(key)
             continue
         result = brand_text(message)
@@ -145,6 +174,64 @@ def transform_index(source: str):
             changed.append(old.split(">")[0].split("=")[0])
     return result, changed, []
 
+def transform_identity_json(source: str, key: str):
+    value = json.loads(source)
+    old = value.get(key)
+    if old not in {"Bitwarden", "Bitwarden Beta"}:
+        return source, [], []
+    value[key] = brand_text(old)
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n", [key], []
+
+def transform_desktop_index(source: str):
+    before = "<title>Bitwarden</title>"
+    return (source.replace(before, "<title>TermiVault</title>"), ["title"], []) if before in source else (source, [], [])
+
+APPLE_STRING = re.compile(r'(?m)^(?P<start>"(?P<key>(?:\\.|[^"\\])*)"\s*=\s*")(?P<value>(?:\\.|[^"\\])*)(?P<end>";[^\S\r\n]*)$')
+
+def transform_apple_strings(source: str):
+    changed, pending = [], []
+    def replace(match):
+        key = match["key"]
+        value = match["value"]
+        if not ANY_BRAND.search(value):
+            return match[0]
+        if key not in APPLE_KEYS:
+            pending.append(key)
+            return match[0]
+        new = brand_text(value)
+        if ANY_BRAND.search(new):
+            pending.append(key)
+        if value == new:
+            return match[0]
+        changed.append(key)
+        return match["start"] + new + match["end"]
+    return APPLE_STRING.sub(replace, source), changed, pending
+
+def transform_apple_plist(source: str, authenticator=False):
+    value = plistlib.loads(source.encode("utf-8"))
+    changed = []
+    for field in ("CFBundleDisplayName", "CFBundleName"):
+        old = value.get(field)
+        if isinstance(old, str):
+            if authenticator and old == "Authenticator":
+                new = "TermiVault Authenticator"
+            elif old.startswith("Bitwarden"):
+                new = brand_text(old)
+            else:
+                continue
+            if old != new:
+                value[field] = new
+                changed.append(field)
+    if not changed:
+        return source, [], []
+    return plistlib.dumps(value, fmt=plistlib.FMT_XML, sort_keys=False).decode(), changed, []
+
+def transform_apple_config(source: str):
+    old = "BMPW_BUNDLE_DISPLAY_NAME = Bitwarden"
+    result, count = re.subn(r"(?m)^" + re.escape(old) + r"$",
+                            "BMPW_BUNDLE_DISPLAY_NAME = TermiVault", source)
+    return result, (["BMPW_BUNDLE_DISPLAY_NAME"] if count else []), []
+
 def safe_file(root: Path, path: Path) -> None:
     if path.is_symlink() or not path.is_file() or root not in path.resolve().parents:
         raise ValueError("path is not a regular file inside the source root")
@@ -157,13 +244,37 @@ def process(platform: str, root: Path, apply: bool):
             sorted((root/"ui/src/main/res").glob("values*/strings*.xml")))
         targets.extend((p, transform_android) for p in
             sorted((root/"app/src").glob("*/res/values*/strings*.xml")))
-    else:
+    elif platform == "web":
         targets.extend((p, transform_messages) for p in
             sorted((root/"apps/web/src/locales").glob("*/messages.json")))
         targets.extend([
             (root/"apps/web/src/manifest.json", transform_manifest),
             (root/"apps/web/src/index.html", transform_index),
         ])
+    elif platform == "browser":
+        targets.extend((p, lambda value: transform_messages(value, WEB_KEYS | BROWSER_KEYS)) for p in
+            sorted((root/"apps/browser/src/_locales").glob("*/messages.json")))
+        for path in ("manifest.json", "manifest.v3.json"):
+            targets.append((root/"apps/browser/src"/path, lambda value: transform_identity_json(value, "short_name")))
+    elif platform == "desktop":
+        targets.extend((p, lambda value: transform_messages(value, WEB_KEYS | DESKTOP_KEYS)) for p in
+            sorted((root/"apps/desktop/src/locales").glob("*/messages.json")))
+        for path in ("src/package.json", "electron-builder.json", "electron-builder.beta.json"):
+            targets.append((root/"apps/desktop"/path, lambda value: transform_identity_json(value, "productName")))
+        targets.append((root/"apps/desktop/src/index.html", transform_desktop_index))
+    elif platform == "ios":
+        for directory in ("BitwardenResources/Localizations", "BitwardenWatchApp/Localization"):
+            targets.extend((p, transform_apple_strings) for p in
+                sorted((root/directory).glob("*.lproj/Localizable.strings")))
+        for path in ("Bitwarden/Application/Support/Info.plist",
+                     "BitwardenAutoFillExtension/Application/Support/Info.plist",
+                     "BitwardenWatchApp/Info.plist"):
+            targets.append((root/path, transform_apple_plist))
+        targets.append((root/"Authenticator/Application/Support/Info.plist",
+                        lambda value: transform_apple_plist(value, authenticator=True)))
+        targets.append((root/"Configs/Common-bwpm.xcconfig", transform_apple_config))
+    else:
+        raise ValueError("unknown platform")
     if not targets:
         raise ValueError("expected resources were not found")
     results = []
@@ -191,7 +302,7 @@ def process(platform: str, root: Path, apply: bool):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("platform", choices=["android", "web"])
+    parser.add_argument("platform", choices=["android", "web", "browser", "desktop", "ios"])
     parser.add_argument("root", type=Path)
     parser.add_argument("--apply", action="store_true", help="write only reviewed resource values")
     parser.add_argument("--require-complete", action="store_true", help="exit nonzero if reviewed resource scope still contains unresolved brand references")

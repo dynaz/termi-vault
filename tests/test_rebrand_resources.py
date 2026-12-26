@@ -1,4 +1,5 @@
 import json
+import plistlib
 from pathlib import Path
 import tempfile
 import subprocess
@@ -8,7 +9,9 @@ import xml.etree.ElementTree as ET
 
 from tools.rebrand_resources import (
     brand_text, process, transform_android, transform_index,
-    transform_manifest, transform_messages,
+    transform_manifest, transform_messages, transform_identity_json,
+    transform_apple_strings, transform_apple_plist, transform_apple_config,
+    transform_desktop_index, BROWSER_KEYS, WEB_KEYS,
 )
 
 class BrandResourceTests(unittest.TestCase):
@@ -55,6 +58,42 @@ class BrandResourceTests(unittest.TestCase):
         manifest = json.dumps({"name": "Bitwarden Vault", "icons": [{"src": "icons/icon.png"}]})
         self.assertEqual(json.loads(transform_manifest(manifest)[0]),
             {"name": "TermiVault", "icons": [{"src": "icons/icon.png"}]})
+
+    def test_browser_and_desktop_identity_preserve_package_ids(self):
+        browser = json.dumps({"name": "__MSG_extName__", "short_name": "Bitwarden", "key": "keep"})
+        result, changed, pending = transform_identity_json(browser, "short_name")
+        self.assertEqual(json.loads(result), {"name": "__MSG_extName__", "short_name": "TermiVault", "key": "keep"})
+        self.assertEqual(changed, ["short_name"])
+        desktop = json.dumps({"productName": "Bitwarden Beta", "appId": "com.bitwarden.beta.desktop"})
+        self.assertEqual(json.loads(transform_identity_json(desktop, "productName")[0]),
+                         {"productName": "TermiVault Beta", "appId": "com.bitwarden.beta.desktop"})
+        self.assertEqual(transform_desktop_index("<title>Bitwarden</title>")[0], "<title>TermiVault</title>")
+
+    def test_browser_visible_name_does_not_change_other_message(self):
+        raw = json.dumps({"extName": {"message": "Bitwarden Password Manager"},
+                          "other": {"message": "Bitwarden external provider"}})
+        result, changed, pending = transform_messages(raw, WEB_KEYS | BROWSER_KEYS)
+        self.assertEqual(json.loads(result)["extName"]["message"], "TermiVault Password Manager")
+        self.assertEqual(changed, ["extName"])
+        self.assertEqual(pending, ["other"])
+
+    def test_apple_strings_keep_identifiers_and_formatting(self):
+        raw = '"Bitwarden" = "Bitwarden";\n"LogInToBitwarden" = "Log in to Bitwarden %@";\n"ImportExternal" = "Import Bitwarden data";\n'
+        result, changed, pending = transform_apple_strings(raw)
+        self.assertIn('"Bitwarden" = "TermiVault";', result)
+        self.assertIn('"LogInToBitwarden" = "Log in to TermiVault %@";', result)
+        self.assertIn('"ImportExternal" = "Import Bitwarden data";', result)
+        self.assertEqual(changed, ["Bitwarden", "LogInToBitwarden"])
+        self.assertEqual(pending, ["ImportExternal"])
+
+    def test_apple_plist_preserves_bundle_identity(self):
+        raw = plistlib.dumps({"CFBundleDisplayName": "Bitwarden", "CFBundleName": "Bitwarden Autofill",
+                              "CFBundleIdentifier": "com.8bit.bitwarden"}).decode()
+        result, _, _ = transform_apple_plist(raw)
+        self.assertEqual(plistlib.loads(result.encode()), {"CFBundleDisplayName": "TermiVault",
+                         "CFBundleName": "TermiVault Autofill", "CFBundleIdentifier": "com.8bit.bitwarden"})
+        self.assertEqual(transform_apple_config("BMPW_BUNDLE_DISPLAY_NAME = Bitwarden\n")[0],
+                         "BMPW_BUNDLE_DISPLAY_NAME = TermiVault\n")
 
     def test_strict_gate_reports_unresolved_review(self):
         with tempfile.TemporaryDirectory() as tmp:

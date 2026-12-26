@@ -13,6 +13,9 @@ The original Python 3 toolkit uses no third-party runtime packages:
 python3 -m unittest discover -s tests -v
 python3 tools/rebrand_resources.py android /path/to/isolated/android
 python3 tools/rebrand_resources.py web /path/to/isolated/clients
+python3 tools/rebrand_resources.py browser /path/to/isolated/clients
+python3 tools/rebrand_resources.py desktop /path/to/isolated/clients
+python3 tools/rebrand_resources.py ios /path/to/isolated/ios
 ```
 
 The default is a dry run. Add `--apply` only for a reviewed isolated source
@@ -23,14 +26,23 @@ contain unresolved brand review items.
 
 | Check | Result |
 |---|---:|
-| Unit tests | 7 passed |
+| Unit tests | 11 passed |
 | Android resource files examined | 68 |
 | Android changed resource files / values | 67 / 1,910 |
 | Web resource files examined / changed | 69 / 69 |
 | Web changed values | 1,858 |
+| Browser resource files examined / changed | 66 / 66 |
+| Browser changed values | 1,957 |
+| Desktop resource files examined / changed | 71 / 71 |
+| Desktop changed values | 1,487 |
+| iOS resource files examined / changed | 136 / 69 |
+| iOS changed values | 955 |
 | Repeated transformation | 0 further changes |
 | Android unresolved resource references | 3,401 |
 | Web unresolved resource references | 9,855 |
+| Browser unresolved resource references | 5,339 |
+| Desktop unresolved resource references | 2,753 |
+| iOS unresolved resource references | 2,869 |
 
 Values are localized resource records, not distinct application features.
 The structural regression checks compared every modified Android resource
@@ -78,3 +90,20 @@ reference datasets byte-for-byte, and excluded an unverified third-party font
 and inherited signing/service files. iOS source was verified at the pinned
 revision; compilation/signing requires the pinned Xcode 27.2 environment.
 No mobile, browser-extension, desktop or CLI release is validated yet.
+
+The Browser, Desktop and iOS value-level checks also passed. They retain
+manifest IDs, package IDs, bundle identifiers and entitlements; changing
+those requires separate platform integration tests. The iOS source candidate
+contains 4,767 selected files with original legal acknowledgments intact.
+
+Approved raster artwork was applied to local packaging-size resource copies:
+97 base asset derivatives and 28 state variants. Image decoding, recorded
+sizes, distinct browser lock/gray/normal states and Android adaptive-icon
+XML structure passed. Native visual behavior, remaining onboarding artwork,
+certificate and platform packaging checks are pending.
+
+The first full self-hosted Web build attempt exhausted the configured 4 GiB
+Node heap. This is a failed build, not a successful release. The CLI
+source rewrite passed the TypeScript parser after repairing a help text
+literal; bundle build and isolated runtime smoke tests must pass before
+CLI readiness is claimed.
