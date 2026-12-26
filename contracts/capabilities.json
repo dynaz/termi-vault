@@ -42,6 +42,54 @@
     {
       "id": "recovery",
       "status": "planned"
+    },
+    {
+      "id": "ios-client",
+      "status": "planned"
+    },
+    {
+      "id": "browser-chrome",
+      "status": "planned"
+    },
+    {
+      "id": "browser-edge",
+      "status": "planned"
+    },
+    {
+      "id": "browser-firefox",
+      "status": "planned"
+    },
+    {
+      "id": "browser-safari",
+      "status": "planned"
+    },
+    {
+      "id": "desktop-windows",
+      "status": "planned"
+    },
+    {
+      "id": "desktop-macos",
+      "status": "planned"
+    },
+    {
+      "id": "desktop-linux",
+      "status": "planned"
+    },
+    {
+      "id": "cli",
+      "status": "planned"
+    },
+    {
+      "id": "authenticator",
+      "status": "planned"
+    },
+    {
+      "id": "watch-components",
+      "status": "planned"
+    },
+    {
+      "id": "official-server-audit",
+      "status": "planned"
     }
   ]
 }

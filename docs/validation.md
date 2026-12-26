@@ -60,3 +60,21 @@ attribution are not automatically rebranded.
 credential storage has been validated or released.** The application
 snapshot may be published only after dependency, build, provenance,
 branding and security gates pass.
+
+## Expanded source audit and dependency milestone
+
+The full public clients source was separately prepared with restricted-code
+trees, vendor release workflows and inherited signing material excluded.
+The candidate contains 9,070 tracked source files before local manifest
+adjustments. The single restricted SDK package and its nested lock entry
+were removed before dependency installation. A pinned install with lifecycle
+scripts disabled completed with 3,116 packages; the resolved OSS SDK
+reported the expected GPL-3.0 license and version. A metadata scan found
+no installed separately licensed commercial package. This does not replace
+a full dependency license/security audit or a successful application build.
+
+Android source prep retained 3,063 files, preserved three security-critical
+reference datasets byte-for-byte, and excluded an unverified third-party font
+and inherited signing/service files. iOS source was verified at the pinned
+revision; compilation/signing requires the pinned Xcode 27.2 environment.
+No mobile, browser-extension, desktop or CLI release is validated yet.

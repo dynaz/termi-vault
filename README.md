@@ -1,7 +1,10 @@
 # TermiVault
 
-An independent, open-source password manager project. The first target is an
-Android client and Web Vault with an isolated, self-hosted compatible backend.
+![TermiVault](assets/TermiVault-logo.png)
+
+An independent, open-source password manager project. The staged targets are
+Android and iOS, a Web Vault, browser extensions, desktop clients, CLI, and
+an isolated self-hosted compatible backend.
 
 **Status: development scaffold only.** No vault implementation, packaged app,
 account service, production deployment, or security audit is available yet.

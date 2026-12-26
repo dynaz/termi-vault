@@ -62,3 +62,11 @@ artwork before releasing anything. Any remaining upstream product reference
 must have a documented reason (legal attribution, compatibility, or explicit
 third-party migration instructions). Unreviewed external calls and inherited
 vendor account credentials fail the build review.
+
+## Approved artwork
+
+The original approved raster masters are [logo](../assets/TermiVault-logo.png)
+and [icon](../assets/TermiVault-icon.png). Both use transparent RGBA PNGs.
+The logo is 2172 × 724 pixels and the icon is 1254 × 1254 pixels. Retain their
+source bytes. Platform-specific resize and adaptive-icon composition require
+visual validation; do not claim an approved vector or monochrome variant.

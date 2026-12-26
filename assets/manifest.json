@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "artwork_status": "approved-raster-masters",
+  "assets": [
+    {
+      "file": "TermiVault-logo.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "32c8d2fa567c425097cdfc63e7edb686d4aa5cc72199eb2ce955e33af7fac478"
+    },
+    {
+      "file": "TermiVault-icon.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "4265b1e95d3323ae1d3b777b1449e1b648a94f808033be7ad5d49f9b227d26b7"
+    }
+  ]
+}

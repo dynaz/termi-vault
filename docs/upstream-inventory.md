@@ -1,15 +1,22 @@
 # Upstream inventory (candidate sources only)
 
-No third-party implementation has been imported. Pinned release candidates
-are not yet built, vetted, or approved for real accounts.
+No third-party implementation has been published in this repository.
+Pinned release candidates have been inspected in isolated source workspaces;
+application builds, audits and real-account use are still gated.
 
 | Component | Candidate | Commit | License evidence |
 |---|---|---|---|
 | Android client | [v2026.12.0-bwpm](https://github.com/bitwarden/android/releases/tag/v2026.12.0-bwpm) | `ea356b94ff090bde8329fd0a73589deeff7b8d0e` | GPL-3.0, subject to dependency review |
 | Web Vault | [web-v2026.11.5](https://github.com/bitwarden/clients/releases/tag/web-v2026.11.5) | `d1b0353cbc60759b0638baaf8b37241b436d3a7f` | GPL-3.0 portions only |
 | Android SDK | [source revision](https://github.com/bitwarden/sdk-internal/commit/569e77563934bc7ad4a2d685c5bce2ed0e95c398) | `569e77563934bc7ad4a2d685c5bce2ed0e95c398` | GPL-only build output required |
-| Web SDK | [package](https://www.npmjs.com/package/@bitwarden/sdk-internal) `0.2.0-main.1277` | Source mapping pending | GPL-3.0 declaration in pinned lockfile |
+| Web SDK | [package](https://www.npmjs.com/package/@bitwarden/sdk-internal) `0.2.0-main.1277` | `42c83915711d555a032d577a8f6b05f1efafde8a` | GPL-3.0 declaration in pinned lockfile and installed metadata |
+| Browser extension release reference | [browser-v2026.11.2](https://github.com/bitwarden/clients/releases/tag/browser-v2026.11.2) | `61d70e5541e3db02d7a426dceede0a4a4f25c8d0` | GPL-3.0 portions only |
+| Desktop release reference | [desktop-v2026.11.2](https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2) | `07abacdd9dd21011647c7b679b7ce9a6a7b725a7` | GPL-3.0 portions only |
+| CLI release reference | [cli-v2026.11.2](https://github.com/bitwarden/clients/releases/tag/cli-v2026.11.2) | `18917c0e7b189e7231d073c6b28e4a3de3d212cb` | GPL-3.0 portions only |
+| iOS client | [v2026.12.0-bwpm](https://github.com/bitwarden/ios/releases/tag/v2026.12.0-bwpm) | `081eafd8886c4a8b252cf8d306ce7784e5ebd940` | GPL-3.0, dependencies pending |
+| Swift SDK binding | [sdk-swift](https://github.com/bitwarden/sdk-swift) | `a1344e32c2b8937bfb05c27a549b87f025a02eba` | Verify corresponding GPL source and binary |
 | Backend | [Vaultwarden 1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0) | `d9c15a57f626348db121e48341e2a4c6b56b5547` | AGPL-3.0 |
+| Official server audit | [v2026.11.4](https://github.com/bitwarden/server/releases/tag/v2026.11.4) | `36b47626c1d3924dc2f5a406aa2883f04359b94d` | AGPL-3.0 portions; commercial identity dependency gate |
 
 Vaultwarden's release notes identify the bundled Web Vault version as
 2026.11.5 and require this backend version for clients at 2026.12.0 or above.
@@ -24,7 +31,20 @@ package version `0.2.0-main.1277` with integrity:
 sha512-KAhDHZyagcL2aNVraaesBj5KDKl+4Jqu+AJ4clkw3blCxoKhyZ3bcTkFvhOMKjrxemJFEp1xc+o1/ehHNBrfjQ==
 ```
 
-An SPDX inventory and published package provenance must still be verified.
+Public registry metadata verified the Web SDK source commit in the table and
+matched the exact lockfile integrity above. A complete SPDX inventory and
+build artifact dependency closure are still required.
+
+The Web 2026.11.5 commit is the initial coherent clients monorepo baseline.
+It contains Browser/Desktop package version 2026.11.1 and CLI 2026.11.2.
+The shared cipher-service source and regression test blobs are byte-identical
+with Browser/Desktop 2026.11.2. Reconcile the separate platform manifests
+and version metadata before platform-specific release validation.
+
+The official server's Core project references Duende IdentityServer 7.4.6
+even in its OSS configuration. Review its [licensing terms](https://docs.duendesoftware.com/general/licensing/)
+before production use or distribution. Do not copy its separately licensed
+modules or claim an unrestricted, verified replacement.
 
 ## Import process
 

@@ -42,7 +42,22 @@ Exit criteria: all required compatibility and negative-security tests pass.
 - Only after separate approval, consider production hosting, subscriptions,
   official distribution and support policy.
 
+## P4 - Expanded client surfaces
+
+Stage GPL-only browser extensions (Chrome, Edge, Firefox and Safari), native
+desktop (Windows, macOS and Linux), CLI, iOS and the authenticator/watch
+components from their pinned sources. Use separate platform build, identity,
+asset and dependency gates. Platform-specific signing, store review and
+release are separate approvals, not part of source preparation.
+
+## Official server track
+
+Audit the official compatible server source and document separately licensed
+modules and the identity-server dependency. Prefer the open-source compatible
+backend for local validation while the other server's redistribution rights
+remain unresolved. Do not bypass a commercial license gate.
+
 ## Later
 
-Windows, macOS and browser extensions; integrations with other products
-only with scoped user authorization and a separate security review.
+Integrations with other products only with scoped user authorization and a
+separate security review.
