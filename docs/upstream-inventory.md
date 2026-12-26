@@ -1,0 +1,61 @@
+# Upstream inventory (candidate sources only)
+
+No third-party implementation has been imported. Pinned release candidates
+are not yet built, vetted, or approved for real accounts.
+
+| Component | Candidate | Commit | License evidence |
+|---|---|---|---|
+| Android client | [v2026.12.0-bwpm](https://github.com/bitwarden/android/releases/tag/v2026.12.0-bwpm) | `ea356b94ff090bde8329fd0a73589deeff7b8d0e` | GPL-3.0, subject to dependency review |
+| Web Vault | [web-v2026.11.5](https://github.com/bitwarden/clients/releases/tag/web-v2026.11.5) | `d1b0353cbc60759b0638baaf8b37241b436d3a7f` | GPL-3.0 portions only |
+| Android SDK | [source revision](https://github.com/bitwarden/sdk-internal/commit/569e77563934bc7ad4a2d685c5bce2ed0e95c398) | `569e77563934bc7ad4a2d685c5bce2ed0e95c398` | GPL-only build output required |
+| Web SDK | [package](https://www.npmjs.com/package/@bitwarden/sdk-internal) `0.2.0-main.1277` | Source mapping pending | GPL-3.0 declaration in pinned lockfile |
+| Backend | [Vaultwarden 1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0) | `d9c15a57f626348db121e48341e2a4c6b56b5547` | AGPL-3.0 |
+
+Vaultwarden's release notes identify the bundled Web Vault version as
+2026.11.5 and require this backend version for clients at 2026.12.0 or above.
+They describe V2 encryption support. This is published compatibility
+information, not a successful TermiVault interoperability test.
+
+The Android catalog pins SDK artifact `4.0.0-10849-569e7756`.
+The Web lockfile declares the GPL-only `@bitwarden/sdk-internal`
+package version `0.2.0-main.1277` with integrity:
+
+```
+sha512-KAhDHZyagcL2aNVraaesBj5KDKl+4Jqu+AJ4clkw3blCxoKhyZ3bcTkFvhOMKjrxemJFEp1xc+o1/ehHNBrfjQ==
+```
+
+An SPDX inventory and published package provenance must still be verified.
+
+## Import process
+
+1. Verify these immutable commits and signatures, advisories, license documents,
+   source headers, dependency graphs and source archive integrity.
+2. Create separately reviewed source snapshots and record every omission and
+   modification while preserving original copyright and license notices.
+3. Exclude separate commercial-license trees, irrelevant tooling, vendor
+   publishing pipelines, inherited signing files and service configuration.
+4. Web: prune the commercial SDK package and commercial aliases/workspace
+   references before dependency installation. Do not use default commercial
+   build targets; the candidate open-source self-hosted target is
+   `dist:oss:selfhost`. Regenerate and audit the lockfile without restricted
+   packages; inspect compiler and bundle closure.
+5. Android: audit the open-source F-Droid-style build flavor and local
+   GPL-only SDK build or verified corresponding source. Do not inherit
+   vendor billing, push, crash-reporting credentials or signing configuration.
+6. Retain the cryptographic, authentication, autofill and sync behavior.
+   Replace only permitted branding and app identity surfaces as described in
+   [branding](branding.md). Never change mandatory legal notices, password
+   generation wordlists, or public-suffix security tables to satisfy cosmetic
+   requirements.
+7. Build both clients in isolation, inspect all new files and outputs,
+   and test against the pinned disposable backend with synthetic accounts only.
+
+## Licensing references
+
+- [Upstream license overview](https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md)
+- [Client license](https://github.com/bitwarden/clients/blob/d1b0353cbc60759b0638baaf8b37241b436d3a7f/LICENSE.txt)
+- [SDK license](https://github.com/bitwarden/sdk-internal/blob/569e77563934bc7ad4a2d685c5bce2ed0e95c398/LICENSE)
+- [Trademark guidelines](https://github.com/bitwarden/server/blob/main/TRADEMARK_GUIDELINES.md)
+
+If the requirements of an applicable license cannot be met, stop the
+import rather than removing or changing required attribution.

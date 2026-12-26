@@ -1,0 +1,36 @@
+# TermiVault
+
+An independent, open-source password manager project. The first target is an
+Android client and Web Vault with an isolated, self-hosted compatible backend.
+
+**Status: development scaffold only.** No vault implementation, packaged app,
+account service, production deployment, or security audit is available yet.
+Do not store real credentials in development environments.
+
+## Design priorities
+
+- Keep established upstream cryptography and protocol behavior unchanged.
+- Give TermiVault distinct branding, package identifiers, signing keys and
+  service endpoints. Never use inherited vendor keys or endpoints.
+- Keep every vault secret on the client in its unencrypted form.
+- Support Android autofill, passkeys, biometric unlock, and Web Vault only
+  after platform and interoperability validation.
+- Use synthetic test accounts until independent security review and release gates pass.
+
+See [roadmap](docs/roadmap.md), [architecture](docs/architecture.md),
+[upstream inventory](docs/upstream-inventory.md), [branding](docs/branding.md),
+and [security](SECURITY.md).
+
+## Development
+
+The repository currently contains design documentation, pinned source
+candidates, and a capability contract. The application source, backend,
+and automated test harness are not yet imported or built.
+
+## Licensing
+
+Original client-side project materials in this repository use GPL-3.0-only;
+third-party materials retain their applicable licenses and notices.
+The backend candidate is separately licensed under AGPL-3.0. No upstream
+implementation is included yet. See the upstream inventory before importing
+any component. TermiVault is not affiliated with or endorsed by Bitwarden.

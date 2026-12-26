@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project_stage": "foundation",
+  "production_ready": false,
+  "capabilities": [
+    {
+      "id": "android-client",
+      "status": "planned"
+    },
+    {
+      "id": "web-vault",
+      "status": "planned"
+    },
+    {
+      "id": "isolated-backend",
+      "status": "planned"
+    },
+    {
+      "id": "vault-encryption",
+      "status": "planned"
+    },
+    {
+      "id": "vault-sync",
+      "status": "planned"
+    },
+    {
+      "id": "autofill",
+      "status": "planned"
+    },
+    {
+      "id": "passkeys",
+      "status": "planned"
+    },
+    {
+      "id": "biometric-unlock",
+      "status": "planned"
+    },
+    {
+      "id": "two-factor-authentication",
+      "status": "planned"
+    },
+    {
+      "id": "recovery",
+      "status": "planned"
+    }
+  ]
+}
