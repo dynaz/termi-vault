@@ -1,10 +1,12 @@
 # Upstream inventory
 
 The compatible backend source is included under `server/vaultwarden/`;
-see [backend validation](backend-validation.md) for exact provenance and
-scope. Other pinned release candidates have been inspected in isolated
-source workspaces; client publication, full integration, audits and
-real-account use remain gated.
+see [backend validation](backend-validation.md) for exact provenance and scope.
+The separately reviewed CLI source-only workspace is included under `clients/cli/`;
+its [validation receipt](../clients/cli/VALIDATION.md) records exact source,
+locked dependencies, synthetic interoperability and release blockers. Other
+pinned release candidates remain isolated; real-account use, packaged releases
+and production deployment remain gated.
 
 | Component | Candidate | Commit | License evidence |
 |---|---|---|---|

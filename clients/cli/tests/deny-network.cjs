@@ -1,0 +1,11 @@
+const deny = () => { require("fs").appendFileSync(process.env.TERMIVAULT_NETWORK_RECEIPT, "blocked\n"); throw new Error("Network disabled for isolated CLI smoke test"); };
+require("net").Socket.prototype.connect = deny;
+require("net").connect = deny;
+require("net").createConnection = deny;
+require("tls").connect = deny;
+require("http").request = deny;
+require("http").get = deny;
+require("https").request = deny;
+require("https").get = deny;
+require("dgram").createSocket = deny;
+global.fetch = async () => deny();

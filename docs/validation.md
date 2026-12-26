@@ -1,12 +1,14 @@
 # Resource rebranding validation
 
-Status: **verified toolkit; client application import and builds pending**.
-The separate compatible backend has a [source validation receipt](backend-validation.md).
+Status: **verified toolkit and source-only compatible backend and CLI**.
+See [backend validation](backend-validation.md) and [CLI validation](../clients/cli/VALIDATION.md).
+Other platform snapshots are private development candidates.
 
 Pinned public upstream releases were cloned into an isolated development
 workspace and their commit hashes independently verified. The upstream
 working trees remained unchanged. A separate candidate tree was used for
-resource rewriting; it is not published, buildable or ready for real users.
+resource rewriting; those additional client candidates are not publicly
+released or ready for real users.
 
 The original Python 3 toolkit uses no third-party runtime packages:
 
@@ -69,10 +71,10 @@ application identifiers, signing identity and only truthful product claims.
 External import labels, third-party compatibility facts and required legal
 attribution are not automatically rebranded.
 
-**No client APK, browser bundle, integrated vault service, production
-deployment or credential storage has been validated or released.** The
-client application snapshot may be published only after dependency,
-build, provenance, branding and security gates pass.
+**No client APK, browser bundle, production deployment or real credential
+storage has been validated or released.** The locally integrated CLI and
+backend source-only milestone is documented separately. Other client snapshots
+are gated on dependency, build, provenance, branding and security review.
 
 ## Expanded source audit and dependency milestone
 
@@ -109,25 +111,40 @@ source rewrite passed the TypeScript parser after repairing a help text
 literal; bundle build and isolated runtime smoke tests must pass before
 CLI readiness is claimed.
 
-## CLI isolated validation
+## Final CLI source milestone
 
-The OSS CLI bundle compiled successfully after independent server configuration,
-network isolation and disabled upstream update/desktop discovery changes.
-The locally tested bundle SHA-256 was
-`8ddb9096f79514e2576022395048f8bd7839607c125ddada4bee81a4fdad5921`.
-This is a private build receipt, not a released binary.
+The independently reduced GPL-only CLI source dependency closure has been
+imported under `clients/cli/` at Git subtree
+`5c448740747db2adc27796bab8fa4f6b1a28ba41` (1,690 source, test, manifest
+and notice paths; no compiled files or installed dependencies).
 
-- Branded help, version and explicit unconfigured server state passed.
-- Upstream hosted server configuration was rejected, and the release channel
-  remained disabled. Unconfigured commands made zero intercepted network requests.
-- Synthetic password generator returned a 16-character sample with all four
-  requested character classes. The sample was discarded.
-- Configuring the isolated compatible backend over loopback passed. The actual
-  `/api/config` endpoint was observed, unauthenticated status was correct, and
-  zero non-fixture network requests were made. Signup stayed disabled, no
-  credentials were used, and the backend process and data were removed.
+- Clean locked build, final tested bundle SHA-256
+  `e98f786443c3a3312a342f7e0c98724c9557d9aa75b7a7601353b8d2b08750e9`;
+  binary not published.
+- 41/41 CLI Jest suites passed: 472 passed, 14 deliberately disabled
+  cross-instance Send cases, zero failures.
+- Targeted configuration fallback race regression passed for global and active
+  user contexts; unconfigured local fallback is emitted without hosted API.
+- Exact final offline and dependency tests passed, including unconfigured login,
+  inherited Send/server rejection, no external network, password-generator
+  character classes, HTML/XML import API, quoted CSV and AES-GCM known-vector
+  plus authentication-tag rejection.
+- Exact final disposable loopback fixtures passed: compatible backend
+  configuration/unauthenticated status, then SDK local registration, CLI
+  login, encrypted item create/read/update/delete, sync and logout. No
+  non-fixture requests. Test processes stopped and temporary data removed.
+- The public registry runtime audit reported zero findings. Full dependency
+  audit reported zero high/critical and 18 moderate, one low development
+  finding. Independent security review and distribution notice checks remain.
 
-Authenticated vault creation, encrypted CRUD, lock/unlock, sync, and recovery are
-not yet validated. The CLI client source and executable are not publicly
-released. Remaining visible branding, application identity, dependencies and
-independent security review still block distribution.
+Read the [CLI validation](../clients/cli/VALIDATION.md) for reproduction and
+exact dependency scope. This is source development, not release certification.
+
+## Other client status
+
+The second isolated production self-hosted Web build exited 137 under memory
+pressure; no Web artifact was accepted. The unconfigured configuration
+regression was repaired in the guarded shared source snapshot and its
+complete config/endpoint suites passed 89/89 tests. This does not validate
+the Web Vault application build or UI. See [platform status](platform-status.md)
+for the independent identity, signing, native build and runtime gates.
