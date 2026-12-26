@@ -6,9 +6,11 @@ An independent, open-source password manager project. The staged targets are
 Android and iOS, a Web Vault, browser extensions, desktop clients, CLI, and
 an isolated self-hosted compatible backend.
 
-**Status: development scaffold only.** No vault implementation, packaged app,
-account service, production deployment, or security audit is available yet.
-Do not store real credentials in development environments.
+**Status: experimental source development.** A separately licensed compatible
+backend source snapshot is included and has passed isolated unit and loopback
+smoke tests. No client package, integrated vault service, production deployment
+or independent security audit is available. Do not store real credentials in
+development environments.
 
 ## Design priorities
 
@@ -28,7 +30,8 @@ and [security](SECURITY.md).
 
 The repository contains design documentation, pinned source candidates,
 a capability contract, and a tested resource rebranding toolkit. The
-application source and backend are not yet published or built.
+client application sources are not yet published. See the [backend validation](docs/backend-validation.md)
+for the source-only backend milestone and the remaining security gates.
 
 Run the standalone toolkit tests:
 
@@ -43,6 +46,8 @@ remaining release blockers.
 
 Original client-side project materials in this repository use GPL-3.0-only;
 third-party materials retain their applicable licenses and notices.
-The backend candidate is separately licensed under AGPL-3.0. No upstream
-implementation is included yet. See the upstream inventory before importing
-any component. TermiVault is not affiliated with or endorsed by Bitwarden.
+The [compatible backend source](server/vaultwarden/) is separately licensed
+under [AGPL-3.0](server/vaultwarden/LICENSE.txt), with original notices and
+[upstream provenance](server/vaultwarden/TERMIVAULT.md) retained. Other
+implementation snapshots remain gated. See the upstream inventory before
+importing any component. TermiVault is not affiliated with or endorsed by Bitwarden.

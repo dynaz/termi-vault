@@ -1,0 +1,50 @@
+{
+  "base_commit": "d9c15a57f626348db121e48341e2a4c6b56b5547",
+  "changes": [
+    "src/config.rs",
+    "src/main.rs",
+    "src/static/images/404.png",
+    "src/static/images/logo-gray.png",
+    "src/static/images/vaultwarden-favicon.png",
+    "src/static/images/vaultwarden-icon.png",
+    "src/static/scripts/admin_diagnostics.js",
+    "src/static/templates/404.hbs",
+    "src/static/templates/admin/base.hbs",
+    "src/static/templates/admin/settings.hbs",
+    "src/static/templates/email/change_email_invited.hbs",
+    "src/static/templates/email/change_email_invited.html.hbs",
+    "src/static/templates/email/email_header.hbs",
+    "src/static/templates/email/invite_accepted.hbs",
+    "src/static/templates/email/invite_accepted.html.hbs",
+    "src/static/templates/email/invite_confirmed.hbs",
+    "src/static/templates/email/invite_confirmed.html.hbs",
+    "src/static/templates/email/protected_action.hbs",
+    "src/static/templates/email/protected_action.html.hbs",
+    "src/static/templates/email/sends_otp.hbs",
+    "src/static/templates/email/sends_otp.html.hbs",
+    "src/static/templates/email/smtp_test.hbs",
+    "src/static/templates/email/smtp_test.html.hbs",
+    "src/static/templates/email/twofactor_email.hbs",
+    "src/static/templates/email/twofactor_email.html.hbs"
+  ],
+  "removed": [
+    ".github/CODEOWNERS",
+    ".github/FUNDING.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/workflows/build.yml",
+    ".github/workflows/check-templates.yml",
+    ".github/workflows/hadolint.yml",
+    ".github/workflows/release-dryrun.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/releasecache-cleanup.yml",
+    ".github/workflows/sdk-live-tests.yml",
+    ".github/workflows/trivy.yml",
+    ".github/workflows/typos.yml",
+    ".github/workflows/zizmor.yml"
+  ],
+  "approved_brand_sha256": {
+    "TermiVault-logo.png": "32c8d2fa567c425097cdfc63e7edb686d4aa5cc72199eb2ce955e33af7fac478",
+    "TermiVault-icon.png": "4265b1e95d3323ae1d3b777b1449e1b648a94f808033be7ad5d49f9b227d26b7"
+  }
+}

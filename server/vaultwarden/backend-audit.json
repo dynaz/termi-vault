@@ -1,0 +1,55 @@
+{
+  "official_server": {
+    "commit": "36b47626c1d3924dc2f5a406aa2883f04359b94d",
+    "tag": "v2026.11.4",
+    "tracked_files": 8875,
+    "commercial_paths_excluded": 641,
+    "named_tooling_path_excluded": 36,
+    "remaining_text_files_requiring_named_content_review": 7,
+    "noncommercial_project_files_with_restricted_references": [
+      "AppHost/AppHost.csproj",
+      "src/Admin/Admin.csproj",
+      "src/Api/Api.csproj",
+      "src/Billing/Billing.csproj",
+      "util/SeederApi/SeederApi.csproj"
+    ],
+    "restricted_project_reference_count": 9,
+    "direct_package_reference_ids": 106,
+    "selected_sdk_dependency_references": [
+      {
+        "project": "src/Core/Core.csproj",
+        "package": "Bitwarden.Server.Sdk.PasswordHashing",
+        "version": "[0.1.0]"
+      },
+      {
+        "project": "src/Core/Core.csproj",
+        "package": "Duende.IdentityServer",
+        "version": "[7.4.6]"
+      }
+    ],
+    "release_status": "source audit only; proprietary production/redistribution dependency unresolved",
+    "blocked_dependency": {
+      "id": "Duende.IdentityServer",
+      "version": "7.4.6",
+      "location": "src/Core/Core.csproj",
+      "terms": "https://docs.duendesoftware.com/general/licensing/"
+    }
+  },
+  "vaultwarden_candidate": {
+    "commit": "d9c15a57f626348db121e48341e2a4c6b56b5547",
+    "tag": "1.38.0",
+    "tracked_files": 666,
+    "changed_brand_files": 25,
+    "excluded_metadata_files": 14,
+    "dependency_packages": 501,
+    "missing_license_metadata": 0,
+    "named_content_hits": 0,
+    "unchanged_protocol_files_checked": 14,
+    "license_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "approved_logo_sha256": {
+      "TermiVault-logo.png": "32c8d2fa567c425097cdfc63e7edb686d4aa5cc72199eb2ce955e33af7fac478",
+      "TermiVault-icon.png": "4265b1e95d3323ae1d3b777b1449e1b648a94f808033be7ad5d49f9b227d26b7"
+    },
+    "static_tests": "PASS"
+  }
+}

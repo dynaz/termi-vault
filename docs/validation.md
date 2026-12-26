@@ -1,6 +1,7 @@
 # Resource rebranding validation
 
-Status: **verified toolkit; application import and builds pending**.
+Status: **verified toolkit; client application import and builds pending**.
+The separate compatible backend has a [source validation receipt](backend-validation.md).
 
 Pinned public upstream releases were cloned into an isolated development
 workspace and their commit hashes independently verified. The upstream
@@ -68,10 +69,10 @@ application identifiers, signing identity and only truthful product claims.
 External import labels, third-party compatibility facts and required legal
 attribution are not automatically rebranded.
 
-**No client APK, browser bundle, backend, production deployment or
-credential storage has been validated or released.** The application
-snapshot may be published only after dependency, build, provenance,
-branding and security gates pass.
+**No client APK, browser bundle, integrated vault service, production
+deployment or credential storage has been validated or released.** The
+client application snapshot may be published only after dependency,
+build, provenance, branding and security gates pass.
 
 ## Expanded source audit and dependency milestone
 

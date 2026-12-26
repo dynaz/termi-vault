@@ -1,8 +1,10 @@
-# Upstream inventory (candidate sources only)
+# Upstream inventory
 
-No third-party implementation has been published in this repository.
-Pinned release candidates have been inspected in isolated source workspaces;
-application builds, audits and real-account use are still gated.
+The compatible backend source is included under `server/vaultwarden/`;
+see [backend validation](backend-validation.md) for exact provenance and
+scope. Other pinned release candidates have been inspected in isolated
+source workspaces; client publication, full integration, audits and
+real-account use remain gated.
 
 | Component | Candidate | Commit | License evidence |
 |---|---|---|---|
