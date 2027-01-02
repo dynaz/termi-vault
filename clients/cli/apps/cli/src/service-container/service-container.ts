@@ -432,7 +432,7 @@ export class ServiceContainer {
     this.platformUtilsService = new CliPlatformUtilsService(ClientType.Cli, packageJson);
     this.logService = new ConsoleLogService(
       this.platformUtilsService.isDev(),
-      (level) => process.env.BITWARDENCLI_DEBUG !== "true" && level <= LogLevelType.Info,
+      (level) => process.env.TERMIVAULTCLI_DEBUG !== "true" && level <= LogLevelType.Info,
       new FlightRecorderLogRecorder(SdkLoadService.Ready.then(() => new FlightRecorderClient())),
     );
     this.cryptoFunctionService = new NodeCryptoFunctionService();
@@ -524,7 +524,7 @@ export class ServiceContainer {
     this.appIdService = new AppIdService(this.storageService, this.logService);
 
     const customUserAgent =
-      "Bitwarden_CLI/" +
+      "TermiVault_CLI/" +
       this.platformUtilsService.getApplicationVersionSync() +
       " (" +
       this.platformUtilsService.getDeviceString().toUpperCase() +

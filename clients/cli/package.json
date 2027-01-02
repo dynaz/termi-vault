@@ -7,7 +7,7 @@
     "url": "git+https://github.com/dynaz/termi-vault.git",
     "directory": "clients/cli"
   },
-  "author": "Bitwarden Inc. <hello@bitwarden.com> (https://bitwarden.com)",
+  "author": "TermiVault",
   "license": "GPL-3.0",
   "bugs": {
     "url": "https://github.com/dynaz/termi-vault/issues"

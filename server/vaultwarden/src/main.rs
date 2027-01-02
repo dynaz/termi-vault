@@ -97,7 +97,7 @@ async fn main() -> Result<(), Error> {
 }
 
 const HELP: &str = "\
-Alternative implementation of the Bitwarden server API written in Rust
+TermiVault compatible password manager server written in Rust
 
 USAGE:
     vaultwarden [FLAGS|COMMAND]
@@ -108,6 +108,7 @@ FLAGS:
 
 COMMAND:
     hash [--preset {bitwarden|owasp}]  Generate an Argon2id PHC ADMIN_TOKEN
+                                       The bitwarden preset is the compatible default
     backup                             Create a backup of the SQLite database
                                        You can also send the USR1 signal to trigger a backup
 
@@ -214,13 +215,10 @@ fn launch_info() {
     println!(
         "\
         |--------------------------------------------------------------------|\n\
-        | This is an *unofficial* Bitwarden implementation, DO NOT use the   |\n\
-        | official channels to report bugs/features, regardless of client.   |\n\
-        | Send usage/configuration questions or feature requests to:         |\n\
-        |   https://github.com/dani-garcia/vaultwarden/discussions or        |\n\
-        |   https://vaultwarden.discourse.group/                             |\n\
-        | Report suspected bugs/issues in the software itself at:            |\n\
-        |   https://github.com/dani-garcia/vaultwarden/issues/new            |\n\
+        | This is an experimental TermiVault server. Do not store real       |\n\
+        | credentials, and do not use upstream vendor support channels.      |\n\
+        | Report TermiVault issues through the project security policy:      |\n\
+        |   https://github.com/dynaz/termi-vault                             |\n\
         \\--------------------------------------------------------------------/\n"
     );
 }

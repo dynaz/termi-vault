@@ -82,7 +82,7 @@
     "placeholders": {
       "host": {
         "content": "$1",
-        "example": "vault.bitwarden.com"
+        "example": "vault.example.com"
       }
     }
   },

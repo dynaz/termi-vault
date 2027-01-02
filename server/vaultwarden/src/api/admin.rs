@@ -510,7 +510,7 @@ async fn deauth_user(user_id: UserId, _token: AdminToken, conn: DbConn, nt: Noti
         for device in Device::find_push_devices_by_user(&user.uuid, &conn).await {
             match unregister_push_device(device.push_uuid.as_ref()).await {
                 Ok(r) => r,
-                Err(e) => error!("Unable to unregister devices from Bitwarden server: {e}"),
+                Err(e) => error!("Unable to unregister devices from the push server: {e}"),
             }
         }
     }

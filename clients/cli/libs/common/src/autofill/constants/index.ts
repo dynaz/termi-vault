@@ -191,7 +191,7 @@ export const SHADOW_ROOT_CANDIDATE_NODE_NAMES = Object.freeze(
  * value to LEGACY_DEFAULT_FILL_ASSIST_RULES_URLS below — otherwise existing
  * "Default" policies silently flip to "Custom" pointing at the retired URL.
  */
-export const DEFAULT_FILL_ASSIST_RULES_URL = "https://fillassist.bitwarden.com";
+export const DEFAULT_FILL_ASSIST_RULES_URL = "https://vault.termivault.invalid";
 
 /**
  * Historical values of DEFAULT_FILL_ASSIST_RULES_URL. Policies saved before
@@ -199,7 +199,12 @@ export const DEFAULT_FILL_ASSIST_RULES_URL = "https://fillassist.bitwarden.com";
  * the edit UI and resolver. Add previous values here when the constant changes.
  */
 export const LEGACY_DEFAULT_FILL_ASSIST_RULES_URLS = Object.freeze(
-  new Set<string>(["https://github.com/bitwarden/map-the-web/releases/latest/download"]),
+  new Set<string>([
+    "https://github.com/bitwarden/map-the-web/releases/latest/download",
+    "https://github.com/bitwarden/map-the-web/releases/latest/download/",
+    "https://fillassist.bitwarden.com",
+    "https://fillassist.bitwarden.com/",
+  ]),
 );
 
 /**

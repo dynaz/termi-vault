@@ -640,12 +640,12 @@ make_config! {
         /// Enable web vault
         web_vault_enabled:      bool,   false,  def,    true;
 
-        /// Allow Sends |> Controls whether users are allowed to create Bitwarden Sends.
+        /// Allow Sends |> Controls whether users are allowed to create TermiVault Sends.
         /// This setting applies globally to all users. To control this on a per-org basis instead, use the "Disable Send" org policy.
         sends_allowed:          bool,   true,   def,    true;
 
         /// Fill Assist Rules URL |> HTTPS URL for the server-wide Fill Assist rules feed base directory.
-        fill_assist_rules_url: String, true, def, "https://fillassist.bitwarden.com".to_owned();
+        fill_assist_rules_url: String, true, def, "https://vault.termivault.invalid".to_owned();
 
         /// HIBP Api Key |> HaveIBeenPwned API Key, request it here: https://haveibeenpwned.com/API/Key
         hibp_api_key:           Pass,   true,   option;
@@ -792,7 +792,7 @@ make_config! {
         authenticator_disable_time_drift: bool, true, def, false;
 
         /// Passkey login extra origins |> Origins that may log in with a passkey besides the vault and the official Chromium
-        /// extensions (Chrome Web Store, Edge and Opera add-ons), separated by commas. For Bitwarden clients with an origin
+        /// extensions (Chrome Web Store, Edge and Opera add-ons), separated by commas. For compatible clients with an origin
         /// of their own, such as a self-built extension (`chrome-extension://<id>`) or an app (`android:apk-key-hash:<hash>`).
         passkey_login_extra_origins:  String, true,   def,    String::new();
 
@@ -875,13 +875,13 @@ make_config! {
         experimental_custom_roles:     bool, false, def, false;
 
         /// Increase note size limit (Know the risks!) |> Sets the secure note size limit to 100_000 instead of the default 10_000.
-        /// WARNING: This could cause issues with clients. Also exports will not work on Bitwarden servers!
+        /// WARNING: This could cause issues with clients. Also exports will not work on official compatible servers!
         increase_note_size_limit:      bool,  true,  def, false;
         /// Generated max_note_size value to prevent if..else matching during every check
         _max_note_size:                usize, false, generated, |c| if c.increase_note_size_limit {100_000} else {10_000};
 
         /// Enforce Single Org with Reset Password Policy |> Enforce that the Single Org policy is enabled before setting the Reset Password policy
-        /// Bitwarden enforces this by default. In Vaultwarden we encouraged to use multiple organizations because groups were not available.
+        /// Compatible servers enforce this by default. Vaultwarden previously encouraged multiple organizations because groups were not available.
         /// Setting this to true will enforce the Single Org Policy to be enabled before you can enable the Reset Password policy.
         enforce_single_org_with_reset_pw_policy: bool, false, def, true;
 
@@ -922,7 +922,7 @@ make_config! {
         sso_master_password_policy:     String, true,  option;
         /// Use SSO only for auth not the session lifecycle |> Use default Vaultwarden session lifecycle (Idle refresh token valid for 30days)
         sso_auth_only_not_session:      bool,   true,   def,    false;
-        /// Trusted Device Encryption (TDE) for SSO |> When enabled, SSO token responses include `TrustedDeviceOption` per Bitwarden Identity (`UserDecryptionOptions`). Requires clients that support TDE. See: https://bitwarden.com/help/sso-decryption-options/
+        /// Trusted Device Encryption (TDE) for SSO |> When enabled, SSO token responses include `TrustedDeviceOption` per compatible Identity (`UserDecryptionOptions`). Requires clients that support TDE.
         sso_trusted_device_encryption:  bool,   true,   def,    false;
         /// Client cache for discovery endpoint. |> Duration in seconds (0 to disable). More details: https://github.com/dani-garcia/vaultwarden/wiki/Enabling-SSO-support-using-OpenId-Connect#client-cache
         sso_client_cache_expiration:    u32,    true,   def,    0;
@@ -1002,7 +1002,7 @@ make_config! {
     email_2fa: _enable_email_2fa {
         /// Enabled |> Disabling will prevent users from setting up new email 2FA and using existing email 2FA configured
         _enable_email_2fa:      bool,   true,   auto,    |c| c._enable_smtp && (c.smtp_host.is_some() || c.use_sendmail);
-        /// Email token size |> Number of digits in an email 2FA token (min: 6, max: 255). Note that the Bitwarden clients are hardcoded to mention 6 digit codes regardless of this setting.
+        /// Email token size |> Number of digits in an email 2FA token (min: 6, max: 255). Note that compatible clients are hardcoded to mention 6 digit codes regardless of this setting.
         email_token_size:       u8,     true,   def,      6;
         /// Token expiration time |> Maximum time in seconds a token is valid. The time the user has to open email client and copy token.
         email_expiration_time:  u32,    true,   def,      600;
@@ -1451,7 +1451,7 @@ fn validate_config(cfg: &ConfigItems, on_update: bool) -> Result<(), Error> {
 
     if cfg.increase_note_size_limit {
         println!("[WARNING] Secure Note size limit is increased to 100_000!");
-        println!("[WARNING] This could cause issues with clients. Also exports will not work on Bitwarden servers!.");
+        println!("[WARNING] This could cause issues with clients. Also exports will not work on official compatible servers!.");
     }
     Ok(())
 }

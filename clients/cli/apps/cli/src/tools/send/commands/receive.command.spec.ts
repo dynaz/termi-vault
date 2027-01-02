@@ -75,7 +75,7 @@ describe("SendReceiveCommand", () => {
   const testUrl = "https://send.test-us.example.com/#/send/abc123/key456";
   const testSendId = "abc123";
   const testAppId = "test-app-id";
-  const testUserAgent = "Bitwarden_CLI/2026.10.0 (MACOS)";
+  const testUserAgent = "TermiVault_CLI/2026.10.0 (MACOS)";
 
   beforeEach(() => {
     jest.clearAllMocks();

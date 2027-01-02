@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not remove this test for UTF-8: if “Ω” doesn’t appear as greek uppercase omega letter enclosed in quotation marks, you should use an editor that supports UTF-8, not this one. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>termivault-cli</id>
+    <version>0.0.0</version>
+    <packageSourceUrl>https://github.com/dynaz/termi-vault/tree/main/clients/cli/apps/cli/stores/chocolatey</packageSourceUrl>
+    <owners>TermiVault</owners>
+    <title>TermiVault CLI</title>
+    <authors>TermiVault</authors>
+    <projectUrl>https://github.com/dynaz/termi-vault</projectUrl>
+    <copyright>Copyright © 2015-2026 Bitwarden Inc.</copyright>
+    <projectSourceUrl>https://github.com/dynaz/termi-vault</projectSourceUrl>
+    <docsUrl>https://github.com/dynaz/termi-vault</docsUrl>
+    <bugTrackerUrl>https://github.com/dynaz/termi-vault/issues</bugTrackerUrl>
+    <releaseNotes>https://github.com/dynaz/termi-vault/releases</releaseNotes>
+    <licenseUrl>https://github.com/dynaz/termi-vault/blob/main/clients/cli/LICENSE.txt</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>termivault password manager cli</tags>
+    <summary>Experimental TermiVault command-line password manager.</summary>
+    <description>
+      Experimental TermiVault CLI source. No packaged executable is published.
+
+      TermiVault is an independent password manager project. It is not affiliated
+      with or endorsed by Bitwarden. Original copyright notices are retained.
+    </description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

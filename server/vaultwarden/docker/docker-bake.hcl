@@ -60,7 +60,7 @@ group "default" {
 function "labels" {
   params = []
   result = {
-    "org.opencontainers.image.description" = "Unofficial Bitwarden compatible server written in Rust - ${SOURCE_VERSION}"
+    "org.opencontainers.image.description" = "TermiVault compatible password manager server written in Rust - ${SOURCE_VERSION}"
     "org.opencontainers.image.licenses" = "AGPL-3.0-only"
     "org.opencontainers.image.documentation" = "https://github.com/dani-garcia/vaultwarden/wiki"
     "org.opencontainers.image.url" = "https://github.com/dani-garcia/vaultwarden"

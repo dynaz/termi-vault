@@ -2,7 +2,7 @@
 
 ////
 // Runs the locally built CLI against the same isolated state as `debug:desktop`, so the two can
-// talk over shared unlock without touching the host's real Bitwarden installation.
+// talk over shared unlock without touching the host's real TermiVault installation.
 //
 //   .debug/cli-profile/   CLI app data (session, vault cache, config)
 //   .debug/s.<name>       IPC sockets, shared with the debug desktop app
@@ -29,17 +29,17 @@ const DEBUG_PROXY = path.resolve(CLI_DIR, "../desktop/desktop_native/target/debu
 
 const environment = {
   ...process.env,
-  BITWARDENCLI_APPDATA_DIR: path.join(DEBUG_DIR, "cli-profile"),
-  BITWARDEN_IPC_SOCKET_DIR: DEBUG_DIR,
+  TERMIVAULTCLI_APPDATA_DIR: path.join(DEBUG_DIR, "cli-profile"),
+  TERMIVAULT_IPC_SOCKET_DIR: DEBUG_DIR,
 };
 
 // Prefer the checkout's proxy so the CLI matches the desktop build under test. Without it the CLI
 // falls back to the installed app, which listens on a different socket dir.
 if (fs.existsSync(DEBUG_PROXY)) {
-  environment.BITWARDEN_DESKTOP_PROXY_PATH = DEBUG_PROXY;
+  environment.TERMIVAULT_DESKTOP_PROXY_PATH = DEBUG_PROXY;
 }
 
-fs.mkdirSync(environment.BITWARDENCLI_APPDATA_DIR, { recursive: true });
+fs.mkdirSync(environment.TERMIVAULTCLI_APPDATA_DIR, { recursive: true });
 
 function run(command, commandArgs) {
   const result = spawnSync(command, commandArgs, {
