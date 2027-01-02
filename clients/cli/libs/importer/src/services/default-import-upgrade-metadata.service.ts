@@ -1,7 +1,7 @@
 import { map, Observable } from "rxjs";
 
-import { SemanticLogger } from "@bitwarden/common/tools/log";
-import { SystemServiceProvider } from "@bitwarden/common/tools/providers";
+import { SemanticLogger } from "@termivault/common/tools/log";
+import { SystemServiceProvider } from "@termivault/common/tools/providers";
 
 import { LoaderAvailability } from "../metadata";
 import { ImportOptionData } from "../models/import-options";

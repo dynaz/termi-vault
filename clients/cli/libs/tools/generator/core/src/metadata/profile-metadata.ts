@@ -1,8 +1,8 @@
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { Policy } from "@bitwarden/common/admin-console/models/domain/policy";
-import { ExtensionProfileMetadata } from "@bitwarden/common/tools/extension/type";
-import { ObjectKey } from "@bitwarden/common/tools/state/object-key";
-import { Constraints } from "@bitwarden/common/tools/types";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { Policy } from "@termivault/common/admin-console/models/domain/policy";
+import { ExtensionProfileMetadata } from "@termivault/common/tools/extension/type";
+import { ObjectKey } from "@termivault/common/tools/state/object-key";
+import { Constraints } from "@termivault/common/tools/types";
 
 import { GeneratorConstraints } from "../types";
 

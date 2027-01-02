@@ -1,8 +1,8 @@
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { LockService, LockSource } from "@bitwarden/unlock";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { LockService, LockSource } from "@termivault/unlock";
 
 import { Response } from "../../models/response";
 import { MessageResponse } from "../../models/response/message.response";

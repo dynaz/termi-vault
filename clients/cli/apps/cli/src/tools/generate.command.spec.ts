@@ -1,9 +1,9 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { TokenService } from "@bitwarden/common/auth/abstractions/token.service";
-import { PasswordGenerationServiceAbstraction } from "@bitwarden/generator-legacy";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { TokenService } from "@termivault/common/auth/abstractions/token.service";
+import { PasswordGenerationServiceAbstraction } from "@termivault/generator-legacy";
 
 import { GenerateCommand } from "./generate.command";
 

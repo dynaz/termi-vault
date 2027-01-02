@@ -1,9 +1,9 @@
 import { firstValueFrom, Observable, of } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { UserId, OrganizationId } from "@bitwarden/common/types/guid";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { UserId, OrganizationId } from "@termivault/common/types/guid";
 
 import { ExportedVault } from "../types";
 

@@ -2,10 +2,10 @@
 // @ts-strict-ignore
 import { zip, firstValueFrom, map, concatMap, combineLatest } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { Vendor } from "@bitwarden/common/tools/extension/vendor/data";
-import { IntegrationRequest } from "@bitwarden/common/tools/integration/rpc";
-import { UserId } from "@bitwarden/common/types/guid";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { Vendor } from "@termivault/common/tools/extension/vendor/data";
+import { IntegrationRequest } from "@termivault/common/tools/integration/rpc";
+import { UserId } from "@termivault/common/types/guid";
 import {
   ApiOptions,
   EmailDomainOptions,
@@ -18,8 +18,8 @@ import {
   SubaddressGenerationOptions,
   UsernameGeneratorType,
   ForwarderId,
-} from "@bitwarden/generator-core";
-import { GeneratorNavigationService, GeneratorNavigation } from "@bitwarden/generator-navigation";
+} from "@termivault/generator-core";
+import { GeneratorNavigationService, GeneratorNavigation } from "@termivault/generator-navigation";
 
 import { Forwarders } from "./forwarders";
 import { UsernameGeneratorOptions } from "./username-generation-options";

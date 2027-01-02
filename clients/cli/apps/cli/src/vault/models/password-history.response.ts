@@ -1,4 +1,4 @@
-import { PasswordHistoryView } from "@bitwarden/common/vault/models/view/password-history.view";
+import { PasswordHistoryView } from "@termivault/common/vault/models/view/password-history.view";
 
 export class PasswordHistoryResponse {
   lastUsedDate: Date;

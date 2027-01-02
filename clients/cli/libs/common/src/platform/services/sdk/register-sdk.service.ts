@@ -14,7 +14,7 @@ import {
   firstValueFrom,
 } from "rxjs";
 
-import { ManagedSettingsService } from "@bitwarden/managed-settings";
+import { ManagedSettingsService } from "@termivault/managed-settings";
 import { PasswordManagerClient, ClientSettings, TokenProvider } from "@bitwarden/sdk-internal";
 
 import { ApiService } from "../../../abstractions/api.service";

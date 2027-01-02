@@ -1,11 +1,11 @@
-import { OrganizationId } from "@bitwarden/common/types/guid";
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { FieldType } from "@bitwarden/common/vault/enums/field-type.enum";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
-import { LoginUriView } from "@bitwarden/common/vault/models/view/login-uri.view";
+import { OrganizationId } from "@termivault/common/types/guid";
+import { CipherType } from "@termivault/common/vault/enums";
+import { FieldType } from "@termivault/common/vault/enums/field-type.enum";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
+import { LoginUriView } from "@termivault/common/vault/models/view/login-uri.view";
 import { import_ssh_key, SshKeyView } from "@bitwarden/sdk-internal";
 
 import { ImportResult } from "../../models";

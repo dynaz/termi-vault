@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { UserId } from "@termivault/common/types/guid";
 
 import { Response } from "../../models/response";
 import { MessageResponse } from "../../models/response/message.response";

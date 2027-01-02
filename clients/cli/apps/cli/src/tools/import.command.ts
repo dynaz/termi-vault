@@ -6,21 +6,21 @@ import { firstValueFrom } from "rxjs";
 import {
   OrganizationService,
   getOrganizationById,
-} from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { SyncService } from "@bitwarden/common/vault/abstractions/sync/sync.service.abstraction";
+} from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { SyncService } from "@termivault/common/vault/abstractions/sync/sync.service.abstraction";
 import {
   CredentialKind,
   ImportRecordErrorReason,
   ImportServiceAbstraction,
   ImportType,
   SdkImportCredentials,
-} from "@bitwarden/importer-core";
+} from "@termivault/importer-core";
 
 import { Response } from "../models/response";
 import { MessageResponse } from "../models/response/message.response";

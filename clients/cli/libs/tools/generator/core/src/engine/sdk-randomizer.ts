@@ -1,4 +1,4 @@
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
 import { SdkRandomNumberClient } from "@bitwarden/sdk-internal";
 
 import { Randomizer } from "../abstractions";

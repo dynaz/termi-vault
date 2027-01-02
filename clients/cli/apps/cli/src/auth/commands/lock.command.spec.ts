@@ -1,13 +1,13 @@
 import { mock } from "jest-mock-extended";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { AbstractStorageService } from "@bitwarden/common/platform/abstractions/storage.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { mockAccountServiceWith } from "@bitwarden/common/spec";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { AbstractStorageService } from "@termivault/common/platform/abstractions/storage.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { mockAccountServiceWith } from "@termivault/common/spec";
+import { UserId } from "@termivault/common/types/guid";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
-import { LockService, LockSource } from "@bitwarden/unlock";
+import { EncryptService } from "@termivault/legacy-crypto";
+import { LockService, LockSource } from "@termivault/unlock";
 
 import { NodeEnvSecureStorageService } from "../../platform/services/node-env-secure-storage.service";
 

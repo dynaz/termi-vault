@@ -13,38 +13,38 @@ import {
   SsoLoginCredentials,
   UserApiLoginCredentials,
   UserDecryptionOptionsServiceAbstraction,
-} from "@bitwarden/auth/common";
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
+} from "@termivault/auth/common";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { AuthService } from "@termivault/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
 import {
   isTwoFactorProviderType,
   TwoFactorProviderType,
-} from "@bitwarden/common/auth/enums/two-factor-provider-type";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { AuthResult } from "@bitwarden/common/auth/models/domain/auth-result";
-import { ForceSetPasswordReason } from "@bitwarden/common/auth/models/domain/force-set-password-reason";
-import { TokenTwoFactorRequest } from "@bitwarden/common/auth/models/request/identity-token/token-two-factor.request";
-import { SsoUrlService } from "@bitwarden/common/auth/sso-login";
-import { TwoFactorService, TwoFactorApiService } from "@bitwarden/common/auth/two-factor";
-import { TwoFactorEmailLoginRequest } from "@bitwarden/common/auth/two-factor/request/two-factor-email-login.request";
-import { ClientType } from "@bitwarden/common/enums";
-import { EncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
-import { MasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
-import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { UserId } from "@bitwarden/common/types/guid";
-import { SyncService } from "@bitwarden/common/vault/abstractions/sync/sync.service.abstraction";
-import { PasswordGenerationServiceAbstraction } from "@bitwarden/generator-legacy";
+} from "@termivault/common/auth/enums/two-factor-provider-type";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { AuthResult } from "@termivault/common/auth/models/domain/auth-result";
+import { ForceSetPasswordReason } from "@termivault/common/auth/models/domain/force-set-password-reason";
+import { TokenTwoFactorRequest } from "@termivault/common/auth/models/request/identity-token/token-two-factor.request";
+import { SsoUrlService } from "@termivault/common/auth/sso-login";
+import { TwoFactorService, TwoFactorApiService } from "@termivault/common/auth/two-factor";
+import { TwoFactorEmailLoginRequest } from "@termivault/common/auth/two-factor/request/two-factor-email-login.request";
+import { ClientType } from "@termivault/common/enums";
+import { EncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
+import { MasterPasswordServiceAbstraction } from "@termivault/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { ErrorResponse } from "@termivault/common/models/response/error.response";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { UserId } from "@termivault/common/types/guid";
+import { SyncService } from "@termivault/common/vault/abstractions/sync/sync.service.abstraction";
+import { PasswordGenerationServiceAbstraction } from "@termivault/generator-legacy";
 // eslint-disable-next-line no-restricted-imports
-import { CryptoFunctionService, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
-import { NodeUtils } from "@bitwarden/node/node-utils";
+import { CryptoFunctionService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
+import { NodeUtils } from "@termivault/node/node-utils";
 import { PureCrypto } from "@bitwarden/sdk-internal";
 
 import { ConfirmKeyConnectorDomainCommand } from "../../key-management/confirm-key-connector-domain.command";

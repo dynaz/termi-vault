@@ -4,10 +4,10 @@ import {
   CollectionView,
   Collection,
   CollectionData,
-} from "@bitwarden/common/admin-console/models/collections";
-import { CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { OrgKey } from "@bitwarden/common/types/key";
-import { TreeNode } from "@bitwarden/common/vault/models/domain/tree-node";
+} from "@termivault/common/admin-console/models/collections";
+import { CollectionId, OrganizationId, UserId } from "@termivault/common/types/guid";
+import { OrgKey } from "@termivault/common/types/key";
+import { TreeNode } from "@termivault/common/vault/models/domain/tree-node";
 
 export abstract class CollectionService {
   abstract encryptedCollections$(userId: UserId): Observable<Collection[] | null>;

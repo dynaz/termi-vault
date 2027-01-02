@@ -1,23 +1,23 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { Account, AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { EncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { mockAccountInfoWith } from "@bitwarden/common/spec";
-import { UserKey } from "@bitwarden/common/types/key";
-import { BiometricsStatus } from "@bitwarden/key-management";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { Account, AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { EncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { mockAccountInfoWith } from "@termivault/common/spec";
+import { UserKey } from "@termivault/common/types/key";
+import { BiometricsStatus } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { CsprngArray } from "@bitwarden/legacy-crypto";
-import { ConsoleLogService } from "@bitwarden/logging";
+import { CsprngArray } from "@termivault/legacy-crypto";
+import { ConsoleLogService } from "@termivault/logging";
 import { PureCrypto, SymmetricKey } from "@bitwarden/sdk-internal";
-import { UnlockService } from "@bitwarden/unlock";
-import { UserId } from "@bitwarden/user-core";
+import { UnlockService } from "@termivault/unlock";
+import { UserId } from "@termivault/user-core";
 
 import { MessageResponse } from "../../models/response/message.response";
 import { I18nService } from "../../platform/services/i18n.service";

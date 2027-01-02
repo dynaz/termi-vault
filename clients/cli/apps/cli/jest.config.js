@@ -11,11 +11,11 @@ module.exports = {
   testEnvironment: "node",
   setupFilesAfterEnv: ["<rootDir>/test.setup.ts"],
   moduleNameMapper: {
-    "@bitwarden/common/platform/services/sdk/default-sdk-client-factory":
+    "@termivault/common/platform/services/sdk/default-sdk-client-factory":
       "<rootDir>/../../libs/common/spec/jest-sdk-client-factory",
     ...pathsToModuleNameMapper(
       {
-        "@bitwarden/common/spec": ["libs/common/spec"],
+        "@termivault/common/spec": ["libs/common/spec"],
         ...(compilerOptions?.paths || {}),
       },
       {

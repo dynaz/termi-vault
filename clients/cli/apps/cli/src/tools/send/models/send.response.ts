@@ -1,9 +1,9 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
-import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
-import { SendType } from "@bitwarden/common/tools/send/types/send-type";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { SendView } from "@termivault/common/tools/send/models/view/send.view";
+import { AuthType } from "@termivault/common/tools/send/types/auth-type";
+import { SendType } from "@termivault/common/tools/send/types/send-type";
 
 import { BaseResponse } from "../../../models/response/base.response";
 
@@ -103,7 +103,7 @@ export class SendResponse implements BaseResponse {
     this.id = o.id;
     this.accessId = o.accessId;
     this.accessUrl =
-      (sendUrl ?? "https://send.bitwarden.com/#") + this.accessId + "/" + o.urlB64Key;
+      (sendUrl ?? "https://vault.termivault.invalid/#/send/") + this.accessId + "/" + o.urlB64Key;
     this.name = o.name;
     this.notes = o.notes;
     this.key = Utils.fromBufferToB64(o.key);

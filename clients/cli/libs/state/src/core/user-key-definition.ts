@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { isGuid } from "@bitwarden/guid";
-import { array, record } from "@bitwarden/serialization";
-import { UserId } from "@bitwarden/user-core";
+import { isGuid } from "@termivault/guid";
+import { array, record } from "@termivault/serialization";
+import { UserId } from "@termivault/user-core";
 
 import { StorageKey } from "../types/state";
 

@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { EncString, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { EncString, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 import { PrfKey } from "../../../types/key";
 

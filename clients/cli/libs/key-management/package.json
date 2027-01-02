@@ -1,15 +1,15 @@
 {
-  "name": "@bitwarden/key-management",
+  "name": "@termivault/key-management",
   "version": "0.0.0",
-  "description": "Common code used across Bitwarden JavaScript projects.",
+  "description": "Common code used across TermiVault JavaScript projects.",
   "keywords": [
-    "bitwarden"
+    "termivault"
   ],
-  "author": "Bitwarden Inc.",
-  "homepage": "https://bitwarden.com",
+  "author": "TermiVault",
+  "homepage": "https://github.com/dynaz/termi-vault",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bitwarden/clients"
+    "url": "https://github.com/dynaz/termi-vault"
   },
   "license": "GPL-3.0",
   "scripts": {

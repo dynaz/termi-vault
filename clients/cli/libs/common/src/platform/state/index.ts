@@ -1,6 +1,6 @@
-import { StateUpdateOptions as RequiredStateUpdateOptions } from "@bitwarden/state";
+import { StateUpdateOptions as RequiredStateUpdateOptions } from "@termivault/state";
 
-export * from "@bitwarden/state";
-export { ActiveUserAccessor } from "@bitwarden/state-internal";
+export * from "@termivault/state";
+export { ActiveUserAccessor } from "@termivault/state-internal";
 
 export type StateUpdateOptions<T, TCombine> = Partial<RequiredStateUpdateOptions<T, TCombine>>;

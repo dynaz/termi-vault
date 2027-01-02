@@ -13,7 +13,7 @@ registry publication under inherited technical names.
 
 - Node.js 24.24.0, npm 11.21.3.
 - Lock SHA-256:
-  `259315bfeb1c107b7e14edcc594155bd2cb738af2fe35f846585d408b6e70f9f`.
+  `a08cf3d3cd2c1dca00b48d6868db858eb95be424c888613a474d14b4b87ad230`.
 - GPL SDK dependency: `@bitwarden/sdk-internal@0.2.0-main.1277`; exact upstream
   package integrity retained.
 - Locked non-workspace packages: 723, of which 668 installed for this platform
@@ -64,7 +64,7 @@ No executable or generated bundle is included in this repository.
 ```sh
 npm ci --ignore-scripts
 npm run build:cli
-npm test --workspace @bitwarden/cli -- --runInBand
+npm test --workspace @termivault/cli -- --runInBand
 npm run test:dependency-compatibility
 npm run test:offline
 ```

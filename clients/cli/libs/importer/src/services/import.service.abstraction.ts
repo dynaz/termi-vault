@@ -1,7 +1,7 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
+import { CollectionView } from "@termivault/common/admin-console/models/collections";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
 
 import { Importer } from "../importers/importer";
 import { ImportOption, ImportType } from "../models/import-options";

@@ -1,5 +1,5 @@
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
-import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service.abstraction";
+import { SendService } from "@termivault/common/tools/send/services/send.service.abstraction";
 
 import { Response } from "../../../models/response";
 

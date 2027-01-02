@@ -1,4 +1,4 @@
-import { LogService } from "@bitwarden/logging";
+import { LogService } from "@termivault/logging";
 
 import { MessagingService } from "../../platform/abstractions/messaging.service";
 import { SdkService } from "../../platform/abstractions/sdk/sdk.service";

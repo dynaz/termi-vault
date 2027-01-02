@@ -1,13 +1,13 @@
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { CipherId } from "@bitwarden/common/types/guid";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
-import { CipherAuthorizationService } from "@bitwarden/common/vault/services/cipher-authorization.service";
-import { UserId } from "@bitwarden/user-core";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { CipherId } from "@termivault/common/types/guid";
+import { CipherArchiveService } from "@termivault/common/vault/abstractions/cipher-archive.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { Cipher } from "@termivault/common/vault/models/domain/cipher";
+import { CipherAuthorizationService } from "@termivault/common/vault/services/cipher-authorization.service";
+import { UserId } from "@termivault/user-core";
 
 import { Response } from "../models/response";
 

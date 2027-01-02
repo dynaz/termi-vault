@@ -1,4 +1,4 @@
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 import { UserKey } from "../../../types/key";
 

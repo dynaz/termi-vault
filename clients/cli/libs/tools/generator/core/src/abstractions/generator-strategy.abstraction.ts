@@ -2,12 +2,12 @@
 // @ts-strict-ignore
 import { Observable } from "rxjs";
 
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
+import { PolicyType } from "@termivault/common/admin-console/enums";
 // FIXME: use index.ts imports once policy abstractions and models
 // implement ADR-0002
-import { Policy as AdminPolicy } from "@bitwarden/common/admin-console/models/domain/policy";
-import { SingleUserState } from "@bitwarden/common/platform/state";
-import { UserId } from "@bitwarden/common/types/guid";
+import { Policy as AdminPolicy } from "@termivault/common/admin-console/models/domain/policy";
+import { SingleUserState } from "@termivault/common/platform/state";
+import { UserId } from "@termivault/common/types/guid";
 
 import { PolicyEvaluator } from "./policy-evaluator.abstraction";
 

@@ -1,6 +1,6 @@
 import { Observable } from "rxjs";
 
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 import { DerivedStateDependencies } from "../types/state";
 

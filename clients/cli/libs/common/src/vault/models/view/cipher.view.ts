@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
 import {
   CipherCreateRequest,
   CipherEditRequest,

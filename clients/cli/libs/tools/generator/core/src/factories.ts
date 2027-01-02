@@ -3,14 +3,14 @@
 
 import { firstValueFrom, shareReplay } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { StateProvider } from "@bitwarden/common/platform/state";
-import { LegacyEncryptorProvider } from "@bitwarden/common/tools/cryptography/legacy-encryptor-provider";
-import { RestClient } from "@bitwarden/common/tools/integration/rpc";
-import { SystemServiceProvider } from "@bitwarden/common/tools/providers";
-import { UserStateSubjectDependencyProvider } from "@bitwarden/common/tools/state/user-state-subject-dependency-provider";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { StateProvider } from "@termivault/common/platform/state";
+import { LegacyEncryptorProvider } from "@termivault/common/tools/cryptography/legacy-encryptor-provider";
+import { RestClient } from "@termivault/common/tools/integration/rpc";
+import { SystemServiceProvider } from "@termivault/common/tools/providers";
+import { UserStateSubjectDependencyProvider } from "@termivault/common/tools/state/user-state-subject-dependency-provider";
 
 import { CredentialGeneratorService, Randomizer } from "./abstractions";
 import { SdkRandomizer } from "./engine/sdk-randomizer";

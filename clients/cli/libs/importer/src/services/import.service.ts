@@ -4,35 +4,35 @@ import { firstValueFrom, map, switchMap } from "rxjs";
 
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
-import { CollectionService, CollectionWithIdRequest } from "@bitwarden/admin-console/common";
+import { CollectionService, CollectionWithIdRequest } from "@termivault/admin-console/common";
 import {
   CollectionView,
   CollectionTypes,
-} from "@bitwarden/common/admin-console/models/collections";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { ImportCiphersRequest } from "@bitwarden/common/models/request/import-ciphers.request";
-import { ImportOrganizationCiphersRequest } from "@bitwarden/common/models/request/import-organization-ciphers.request";
-import { KvpRequest } from "@bitwarden/common/models/request/kvp.request";
-import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { asUuid, SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { CipherType, toCipherTypeName } from "@bitwarden/common/vault/enums";
-import { CipherRequest } from "@bitwarden/common/vault/models/request/cipher.request";
-import { FolderWithOptionalIdRequest } from "@bitwarden/common/vault/models/request/folder-with-optional-id.request";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
-import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/admin-console/models/collections";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { ImportCiphersRequest } from "@termivault/common/models/request/import-ciphers.request";
+import { ImportOrganizationCiphersRequest } from "@termivault/common/models/request/import-organization-ciphers.request";
+import { KvpRequest } from "@termivault/common/models/request/kvp.request";
+import { ErrorResponse } from "@termivault/common/models/response/error.response";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { asUuid, SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { OrganizationId, UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { CipherType, toCipherTypeName } from "@termivault/common/vault/enums";
+import { CipherRequest } from "@termivault/common/vault/models/request/cipher.request";
+import { FolderWithOptionalIdRequest } from "@termivault/common/vault/models/request/folder-with-optional-id.request";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
+import { RestrictedItemTypesService } from "@termivault/common/vault/services/restricted-item-types.service";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService, KeyGenerationService } from "@bitwarden/legacy-crypto";
+import { EncryptService, KeyGenerationService } from "@termivault/legacy-crypto";
 import { ImportOptions, ImporterClient } from "@bitwarden/sdk-internal";
 
 import {

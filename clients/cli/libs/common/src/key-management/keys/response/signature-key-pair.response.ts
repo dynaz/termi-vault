@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { VerifyingKey, WrappedSigningKey } from "@bitwarden/legacy-crypto";
+import { VerifyingKey, WrappedSigningKey } from "@termivault/legacy-crypto";
 
 export class SignatureKeyPairResponse {
   readonly wrappedSigningKey: WrappedSigningKey;

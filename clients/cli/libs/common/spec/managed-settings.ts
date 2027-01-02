@@ -1,7 +1,7 @@
 import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject } from "rxjs";
 
-import { ManagedSettingsService } from "@bitwarden/managed-settings";
+import { ManagedSettingsService } from "@termivault/managed-settings";
 import { ManagedSettingsClient } from "@bitwarden/sdk-internal";
 
 /**

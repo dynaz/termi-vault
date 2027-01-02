@@ -63,6 +63,24 @@ must have a documented reason (legal attribution, compatibility, or explicit
 third-party migration instructions). Unreviewed external calls and inherited
 vendor account credentials fail the build review.
 
+## Remaining upstream references
+
+These Bitwarden mentions stay after the TermiVault debrand:
+
+- License, copyright, and trademark notices in `LICENSE`, `clients/cli/LICENSE.txt`,
+  `clients/cli/LICENSE_BITWARDEN.txt`, and package copyright lines.
+- Source provenance in inventory, architecture, validation, and retained
+  upstream Vaultwarden README/SECURITY/THREAT_MODEL documents.
+- Protocol and compatibility identifiers: `Bitwarden-Client-*` headers,
+  `@bitwarden/sdk-internal`,
+  import format names such as `Bitwarden (json)`, hash preset `bitwarden`,
+  icon-service option `bitwarden`, official mobile push relay hosts, CLI
+  `BW_*` environment variables, and the `bw.js` build artifact name.
+- Third-party help and export URLs on `bitwarden.com` used as migration or
+  vendor documentation links.
+- The resource rebranding toolkit and its tests, which take Bitwarden-branded
+  upstream resources as input.
+
 ## Approved artwork
 
 The original approved raster masters are [logo](../assets/TermiVault-logo.png)

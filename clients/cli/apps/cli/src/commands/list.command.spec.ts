@@ -1,9 +1,9 @@
 // @ts-strict-ignore
 import { of } from "rxjs";
 
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { SecureNoteView } from "@bitwarden/common/vault/models/view/secure-note.view";
+import { CipherType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
 
 import { ListCommand } from "./list.command";
 

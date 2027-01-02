@@ -6,8 +6,8 @@ import {
   SingleUserState,
   StateProvider,
   UserKeyDefinition,
-} from "@bitwarden/common/platform/state";
-import { UserId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/platform/state";
+import { UserId } from "@termivault/common/types/guid";
 
 import {
   DefaultPassphraseBoundaries,

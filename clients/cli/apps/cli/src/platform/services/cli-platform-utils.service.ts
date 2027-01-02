@@ -4,8 +4,8 @@ import * as child_process from "child_process";
 
 import open from "open";
 
-import { ClientType, DeviceType } from "@bitwarden/common/enums";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { ClientType, DeviceType } from "@termivault/common/enums";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
 
 export class CliPlatformUtilsService implements PlatformUtilsService {
   clientType: ClientType;

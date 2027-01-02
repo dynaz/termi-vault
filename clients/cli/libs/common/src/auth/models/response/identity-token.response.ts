@@ -8,8 +8,8 @@ import {
   KdfConfig,
   KdfType,
   PBKDF2KdfConfig,
-} from "@bitwarden/legacy-crypto";
-import { KeyConnectorUnlockData } from "@bitwarden/unlock";
+} from "@termivault/legacy-crypto";
+import { KeyConnectorUnlockData } from "@termivault/unlock";
 
 import { PrivateKeysResponseModel } from "../../../key-management/keys/response/private-keys.response";
 import { BaseResponse } from "../../../models/response/base.response";

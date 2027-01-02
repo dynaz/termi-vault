@@ -1,8 +1,8 @@
 import { firstValueFrom } from "rxjs";
 
-import { LogService } from "@bitwarden/logging";
+import { LogService } from "@termivault/logging";
 import { isCryptoError } from "@bitwarden/sdk-internal";
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 import { UserKey } from "../../../types/key";
 import { MasterPasswordUnlockService } from "../abstractions/master-password-unlock.service";

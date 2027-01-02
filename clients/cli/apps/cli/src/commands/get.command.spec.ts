@@ -2,7 +2,7 @@
 import { mock } from "jest-mock-extended";
 import { Observable, of } from "rxjs";
 
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 
 import { GetCommand } from "./get.command";
 

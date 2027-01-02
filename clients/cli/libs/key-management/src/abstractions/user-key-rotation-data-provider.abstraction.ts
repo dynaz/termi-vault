@@ -1,5 +1,5 @@
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
+import { UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
 
 /**
  * Constructs key rotation requests for data encryption by the user key.

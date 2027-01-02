@@ -8,20 +8,20 @@ import {
   switchMap,
 } from "rxjs";
 
-import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
-import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { OrganizationId } from "@bitwarden/common/types/guid";
+import { OrganizationService } from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { CollectionView } from "@termivault/common/admin-console/models/collections";
+import { Organization } from "@termivault/common/admin-console/models/domain/organization";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { OrganizationId } from "@termivault/common/types/guid";
 import {
   RestrictedCipherType,
   RestrictedItemTypesService,
-} from "@bitwarden/common/vault/services/restricted-item-types.service";
+} from "@termivault/common/vault/services/restricted-item-types.service";
 
 import {
   ImportDestinationKind,

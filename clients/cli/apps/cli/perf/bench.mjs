@@ -118,7 +118,7 @@ function run(variant, args, env = {}) {
 async function setup(variant) {
   const dir = join(DATA, variant.label);
   mkdirSync(dir, { recursive: true });
-  variant.env = { BITWARDENCLI_APPDATA_DIR: dir, BW_NOINTERACTION: "true" };
+  variant.env = { TERMIVAULTCLI_APPDATA_DIR: dir, BW_NOINTERACTION: "true" };
 
   // A data dir left over from an earlier run may still be logged in; start clean.
   await run(variant, ["logout"]);

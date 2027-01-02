@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/clients",
+  "name": "@termivault/clients",
   "version": "0.0.0",
   "description": "TermiVault CLI open-source workspace",
   "repository": {
@@ -7,15 +7,15 @@
     "url": "git+https://github.com/dynaz/termi-vault.git",
     "directory": "clients/cli"
   },
-  "author": "Bitwarden Inc. <hello@bitwarden.com> (https://bitwarden.com)",
+  "author": "TermiVault",
   "license": "GPL-3.0",
   "bugs": {
     "url": "https://github.com/dynaz/termi-vault/issues"
   },
   "homepage": "https://github.com/dynaz/termi-vault",
   "scripts": {
-    "build:cli": "npm run build:oss --workspace @bitwarden/cli",
-    "test:cli": "npm test --workspace @bitwarden/cli",
+    "build:cli": "npm run build:oss --workspace @termivault/cli",
+    "test:cli": "npm test --workspace @termivault/cli",
     "test:dependency-compatibility": "node tests/dependency-compatibility.cjs",
     "test:offline": "bash tests/verify-cli.sh"
   },

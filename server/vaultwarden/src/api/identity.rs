@@ -666,7 +666,7 @@ fn client_version_error(
     } else {
         &MIN_V2_CLIENT
     };
-    (version < min_version).then_some(("invalid_client_version", "Please update your app to continue using Bitwarden"))
+    (version < min_version).then_some(("invalid_client_version", "Please update your app to continue using TermiVault"))
 }
 
 // Notify the user that a new device logged in.

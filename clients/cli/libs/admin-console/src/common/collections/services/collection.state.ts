@@ -1,12 +1,12 @@
 import { Jsonify } from "type-fest";
 
-import { CollectionView, CollectionData } from "@bitwarden/common/admin-console/models/collections";
+import { CollectionView, CollectionData } from "@termivault/common/admin-console/models/collections";
 import {
   COLLECTION_DISK,
   COLLECTION_MEMORY,
   UserKeyDefinition,
-} from "@bitwarden/common/platform/state";
-import { CollectionId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/platform/state";
+import { CollectionId } from "@termivault/common/types/guid";
 
 export const ENCRYPTED_COLLECTION_DATA_KEY = UserKeyDefinition.record<CollectionData, CollectionId>(
   COLLECTION_DISK,

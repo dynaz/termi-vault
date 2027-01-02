@@ -4,9 +4,9 @@ import {
   BiometricsService,
   KdfConfigService,
   KeyService,
-} from "@bitwarden/key-management";
-import { LogService, measured, PerfTrackGroup } from "@bitwarden/logging";
-import { UserKeyRotationServiceAbstraction } from "@bitwarden/user-crypto-management";
+} from "@termivault/key-management";
+import { LogService, measured, PerfTrackGroup } from "@termivault/logging";
+import { UserKeyRotationServiceAbstraction } from "@termivault/user-crypto-management";
 
 import { assertNonNullish } from "../../auth/utils";
 import { ClientType } from "../../enums";

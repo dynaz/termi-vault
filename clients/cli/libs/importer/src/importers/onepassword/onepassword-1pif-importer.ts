@@ -1,15 +1,15 @@
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { FieldType, SecureNoteType, CipherType } from "@bitwarden/common/vault/enums";
-import { BankAccountView } from "@bitwarden/common/vault/models/view/bank-account.view";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { DriversLicenseView } from "@bitwarden/common/vault/models/view/drivers-license.view";
-import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
-import { PassportView } from "@bitwarden/common/vault/models/view/passport.view";
-import { PasswordHistoryView } from "@bitwarden/common/vault/models/view/password-history.view";
-import { SecureNoteView } from "@bitwarden/common/vault/models/view/secure-note.view";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { FieldType, SecureNoteType, CipherType } from "@termivault/common/vault/enums";
+import { BankAccountView } from "@termivault/common/vault/models/view/bank-account.view";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { DriversLicenseView } from "@termivault/common/vault/models/view/drivers-license.view";
+import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
+import { PassportView } from "@termivault/common/vault/models/view/passport.view";
+import { PasswordHistoryView } from "@termivault/common/vault/models/view/password-history.view";
+import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
 import {
   BankAccountView as SdkBankAccountView,
   PassportView as SdkPassportView,

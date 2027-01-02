@@ -1,11 +1,11 @@
 import { firstValueFrom, BehaviorSubject } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { UserApiTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/user-api-token.request";
-import { IdentityTokenResponse } from "@bitwarden/common/auth/models/response/identity-token.response";
-import { VaultTimeoutAction } from "@bitwarden/common/key-management/vault-timeout";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UnlockService } from "@bitwarden/unlock";
+import { UserApiTokenRequest } from "@termivault/common/auth/models/request/identity-token/user-api-token.request";
+import { IdentityTokenResponse } from "@termivault/common/auth/models/response/identity-token.response";
+import { VaultTimeoutAction } from "@termivault/common/key-management/vault-timeout";
+import { UserId } from "@termivault/common/types/guid";
+import { UnlockService } from "@termivault/unlock";
 
 import { UserApiLoginCredentials } from "../models/domain/login-credentials";
 import { CacheData } from "../services/login-strategies/login-strategy.state";

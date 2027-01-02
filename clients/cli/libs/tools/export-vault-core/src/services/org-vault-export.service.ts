@@ -3,26 +3,26 @@
 import * as papa from "papaparse";
 import { filter, firstValueFrom, map } from "rxjs";
 
-import { CollectionService } from "@bitwarden/admin-console/common";
+import { CollectionService } from "@termivault/admin-console/common";
 import {
   CollectionView,
   CollectionDetailsResponse,
   Collection,
   CollectionData,
-} from "@bitwarden/common/admin-console/models/collections";
-import { CipherWithIdExport, CollectionWithIdExport } from "@bitwarden/common/models/export";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { CipherData } from "@bitwarden/common/vault/models/data/cipher.data";
-import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
-import { newGuid } from "@bitwarden/guid";
-import { KdfConfigService, KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/admin-console/models/collections";
+import { CipherWithIdExport, CollectionWithIdExport } from "@termivault/common/models/export";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { OrganizationId, UserId } from "@termivault/common/types/guid";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { CipherType } from "@termivault/common/vault/enums";
+import { CipherData } from "@termivault/common/vault/models/data/cipher.data";
+import { Cipher } from "@termivault/common/vault/models/domain/cipher";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { RestrictedItemTypesService } from "@termivault/common/vault/services/restricted-item-types.service";
+import { newGuid } from "@termivault/guid";
+import { KdfConfigService, KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService, KeyGenerationService, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { EncryptService, KeyGenerationService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 import {
   BitwardenCsvOrgExportType,

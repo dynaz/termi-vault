@@ -1,4 +1,4 @@
-import { VendorId } from "@bitwarden/common/tools/extension";
+import { VendorId } from "@termivault/common/tools/extension";
 
 import { AlgorithmsByType, Profile, Type } from "./data";
 

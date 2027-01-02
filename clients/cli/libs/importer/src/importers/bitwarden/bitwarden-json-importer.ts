@@ -4,8 +4,8 @@ import {
   CipherWithIdExport,
   CollectionWithIdExport,
   FolderWithIdExport,
-} from "@bitwarden/common/models/export";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+} from "@termivault/common/models/export";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import {
   BitwardenJsonExport,
   BitwardenUnEncryptedIndividualJsonExport,
@@ -13,7 +13,7 @@ import {
   BitwardenUnEncryptedOrgJsonExport,
   isOrgUnEncrypted,
   isUnencrypted,
-} from "@bitwarden/vault-export-core";
+} from "@termivault/vault-export-core";
 
 import { ImportResult } from "../../models/import-result";
 import { BaseImporter } from "../base-importer";

@@ -7,12 +7,12 @@ import * as inquirer from "inquirer";
 import * as JSZip from "jszip";
 import { firstValueFrom, Observable, of, timeout } from "rxjs";
 
-import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
-import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
-import { NodeUtils } from "@bitwarden/node/node-utils";
+import { CollectionView } from "@termivault/common/admin-console/models/collections";
+import { Organization } from "@termivault/common/admin-console/models/domain/organization";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
+import { NodeUtils } from "@termivault/node/node-utils";
 
 import { Response } from "./models/response";
 import { MessageResponse } from "./models/response/message.response";

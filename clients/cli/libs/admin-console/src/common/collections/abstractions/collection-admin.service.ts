@@ -4,8 +4,8 @@ import {
   CollectionAdminView,
   CollectionAccessSelectionView,
   CollectionDetailsResponse,
-} from "@bitwarden/common/admin-console/models/collections";
-import { UserId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/admin-console/models/collections";
+import { UserId } from "@termivault/common/types/guid";
 
 export abstract class CollectionAdminService {
   abstract collectionAdminViews$(

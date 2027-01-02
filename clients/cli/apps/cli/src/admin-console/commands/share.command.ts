@@ -1,10 +1,10 @@
 import { firstValueFrom, map } from "rxjs";
 
-import { CollectionService } from "@bitwarden/admin-console/common";
-import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { CollectionService } from "@termivault/admin-console/common";
+import { OrganizationService } from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
 
 import { Response } from "../../models/response";
 import { CliUtils } from "../../utils";

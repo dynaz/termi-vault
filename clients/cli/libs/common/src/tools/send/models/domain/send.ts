@@ -4,7 +4,7 @@ import { firstValueFrom } from "rxjs";
 import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
-import { EncString } from "@bitwarden/legacy-crypto";
+import { EncString } from "@termivault/legacy-crypto";
 import {
   AuthType as SdkAuthType,
   Send as SdkSend,

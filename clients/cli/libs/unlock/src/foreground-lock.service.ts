@@ -4,9 +4,9 @@ import {
   CommandDefinition,
   MessageListener,
   MessageSender,
-} from "@bitwarden/common/platform/messaging";
-import { newGuid } from "@bitwarden/guid";
-import { UserId } from "@bitwarden/user-core";
+} from "@termivault/common/platform/messaging";
+import { newGuid } from "@termivault/guid";
+import { UserId } from "@termivault/user-core";
 
 import { LockSource } from "./lock-source.enum";
 import { LockService } from "./lock.service";

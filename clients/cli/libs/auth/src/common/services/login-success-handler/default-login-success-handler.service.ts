@@ -1,8 +1,8 @@
-import { SsoLoginServiceAbstraction } from "@bitwarden/common/auth/abstractions/sso-login.service.abstraction";
-import { EncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
-import { SyncService } from "@bitwarden/common/platform/sync";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserAsymmetricKeysRegenerationService } from "@bitwarden/key-management";
+import { SsoLoginServiceAbstraction } from "@termivault/common/auth/abstractions/sso-login.service.abstraction";
+import { EncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
+import { SyncService } from "@termivault/common/platform/sync";
+import { UserId } from "@termivault/common/types/guid";
+import { UserAsymmetricKeysRegenerationService } from "@termivault/key-management";
 
 import { LoginSuccessHandlerService } from "../../abstractions/login-success-handler.service";
 import { LoginEmailService } from "../login-email/login-email.service";

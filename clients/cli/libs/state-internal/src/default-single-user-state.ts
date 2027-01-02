@@ -1,14 +1,14 @@
 import { Observable, combineLatest, of } from "rxjs";
 
-import { LogService } from "@bitwarden/logging";
+import { LogService } from "@termivault/logging";
 import {
   CombinedState,
   SingleUserState,
   StateEventRegistrarService,
   UserKeyDefinition,
-} from "@bitwarden/state";
-import { AbstractStorageService, ObservableStorageService } from "@bitwarden/storage-core";
-import { UserId } from "@bitwarden/user-core";
+} from "@termivault/state";
+import { AbstractStorageService, ObservableStorageService } from "@termivault/storage-core";
+import { UserId } from "@termivault/user-core";
 
 import { StateBase } from "./state-base";
 

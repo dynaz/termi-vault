@@ -1,5 +1,5 @@
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { Policy as AdminPolicy } from "@bitwarden/common/admin-console/models/domain/policy";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { Policy as AdminPolicy } from "@termivault/common/admin-console/models/domain/policy";
 
 import { PolicyEvaluator } from "../abstractions";
 

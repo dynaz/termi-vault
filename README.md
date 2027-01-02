@@ -39,7 +39,7 @@ Build the CLI in an isolated environment with the locked dependencies:
 cd clients/cli
 npm ci --ignore-scripts
 npm run build:cli
-npm test --workspace @bitwarden/cli -- --runInBand
+npm test --workspace @termivault/cli -- --runInBand
 npm run test:offline
 ```
 

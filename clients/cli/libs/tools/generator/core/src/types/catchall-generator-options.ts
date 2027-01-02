@@ -1,4 +1,4 @@
-import { IntegrationRequest } from "@bitwarden/common/tools/integration/rpc";
+import { IntegrationRequest } from "@termivault/common/tools/integration/rpc";
 
 import { UsernameGenerationMode } from "./generator-options";
 

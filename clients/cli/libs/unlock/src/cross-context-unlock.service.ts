@@ -1,27 +1,27 @@
 import { Subscription, concatMap } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { AccountCryptographicStateService } from "@bitwarden/common/key-management/account-cryptography/account-cryptographic-state.service";
-import { InternalMasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
-import { V2UpgradeTokenStateService } from "@bitwarden/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
-import { RegisterSdkService } from "@bitwarden/common/platform/abstractions/sdk/register-sdk.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { AccountCryptographicStateService } from "@termivault/common/key-management/account-cryptography/account-cryptographic-state.service";
+import { InternalMasterPasswordServiceAbstraction } from "@termivault/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { V2UpgradeTokenStateService } from "@termivault/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
+import { RegisterSdkService } from "@termivault/common/platform/abstractions/sdk/register-sdk.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
 import {
   CommandDefinition,
   MessageListener,
   MessageSender,
-} from "@bitwarden/common/platform/messaging";
+} from "@termivault/common/platform/messaging";
 import {
   BiometricsService,
   BiometricStateService,
   KdfConfigService,
   KeyService,
-} from "@bitwarden/key-management";
+} from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
-import { LogService } from "@bitwarden/logging";
-import { StateProvider } from "@bitwarden/state";
-import { UserId } from "@bitwarden/user-core";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
+import { LogService } from "@termivault/logging";
+import { StateProvider } from "@termivault/state";
+import { UserId } from "@termivault/user-core";
 
 import { AutoUnlockService } from "./auto-unlock.service";
 import { DefaultUnlockService } from "./default-unlock.service";

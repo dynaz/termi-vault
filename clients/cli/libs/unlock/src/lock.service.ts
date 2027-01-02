@@ -1,21 +1,21 @@
 import { combineLatest, filter, firstValueFrom, map, timeout } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { assertNonNullish } from "@bitwarden/common/auth/utils";
-import { ProcessReloadServiceAbstraction } from "@bitwarden/common/key-management/process-reload";
-import { VaultTimeoutSettingsService } from "@bitwarden/common/key-management/vault-timeout";
-import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { SystemService } from "@bitwarden/common/platform/abstractions/system.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { BiometricsService, KeyService } from "@bitwarden/key-management";
-import { LogService } from "@bitwarden/logging";
-import { StateEventRunnerService } from "@bitwarden/state";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { AuthService } from "@termivault/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { assertNonNullish } from "@termivault/common/auth/utils";
+import { ProcessReloadServiceAbstraction } from "@termivault/common/key-management/process-reload";
+import { VaultTimeoutSettingsService } from "@termivault/common/key-management/vault-timeout";
+import { MessagingService } from "@termivault/common/platform/abstractions/messaging.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { SystemService } from "@termivault/common/platform/abstractions/system.service";
+import { UserId } from "@termivault/common/types/guid";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { BiometricsService, KeyService } from "@termivault/key-management";
+import { LogService } from "@termivault/logging";
+import { StateEventRunnerService } from "@termivault/state";
 
 import { LockSource } from "./lock-source.enum";
 

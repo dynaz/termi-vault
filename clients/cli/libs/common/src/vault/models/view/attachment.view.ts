@@ -1,7 +1,7 @@
 import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
-import { DECRYPT_ERROR, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { DECRYPT_ERROR, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 import { AttachmentView as SdkAttachmentView } from "@bitwarden/sdk-internal";
 
 import { View } from "../../../models/view/view";

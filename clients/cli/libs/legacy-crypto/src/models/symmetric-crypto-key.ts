@@ -2,7 +2,7 @@
 // @ts-strict-ignore
 import { Jsonify } from "type-fest";
 
-import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { Utils } from "@termivault/common/platform/misc/utils";
 import { SymmetricKey } from "@bitwarden/sdk-internal";
 
 import { EncryptionType } from "../enums/encryption-type.enum";

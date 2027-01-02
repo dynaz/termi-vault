@@ -1,5 +1,5 @@
-import { SecureNoteType, CipherType } from "@bitwarden/common/vault/enums";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
+import { SecureNoteType, CipherType } from "@termivault/common/vault/enums";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
 
 import { ImportResult } from "../../models/import-result";
 import { BaseImporter } from "../base-importer";

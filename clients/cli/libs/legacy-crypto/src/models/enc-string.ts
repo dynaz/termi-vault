@@ -2,7 +2,7 @@
 // @ts-strict-ignore
 import { Jsonify } from "type-fest";
 
-import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { Utils } from "@termivault/common/platform/misc/utils";
 import { EncString as SdkEncString } from "@bitwarden/sdk-internal";
 
 import {

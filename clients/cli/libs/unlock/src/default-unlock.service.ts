@@ -1,29 +1,29 @@
 import { Observable, Subject, firstValueFrom, map } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { assertNonNullish } from "@bitwarden/common/auth/utils";
-import { AccountCryptographicStateService } from "@bitwarden/common/key-management/account-cryptography/account-cryptographic-state.service";
-import { InternalMasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
-import { V2UpgradeTokenStateService } from "@bitwarden/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
-import { RegisterSdkService } from "@bitwarden/common/platform/abstractions/sdk/register-sdk.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { assertNonNullish } from "@termivault/common/auth/utils";
+import { AccountCryptographicStateService } from "@termivault/common/key-management/account-cryptography/account-cryptographic-state.service";
+import { InternalMasterPasswordServiceAbstraction } from "@termivault/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { V2UpgradeTokenStateService } from "@termivault/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
+import { RegisterSdkService } from "@termivault/common/platform/abstractions/sdk/register-sdk.service";
 import {
   asUuid,
   SdkService,
   SdkUnlockRequest,
-} from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { Ref } from "@bitwarden/common/platform/misc/reference-counting/rc";
-import { USER_EVER_HAD_USER_KEY } from "@bitwarden/common/platform/services/key-state/user-key.state";
-import { UserKey } from "@bitwarden/common/types/key";
+} from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { Ref } from "@termivault/common/platform/misc/reference-counting/rc";
+import { USER_EVER_HAD_USER_KEY } from "@termivault/common/platform/services/key-state/user-key.state";
+import { UserKey } from "@termivault/common/types/key";
 import {
   BiometricsService,
   BiometricStateService,
   KdfConfigService,
   KeyService,
   SdkUnlockData,
-} from "@bitwarden/key-management";
+} from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { KdfConfig, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
-import { LogService, measured, PerfTrackGroup } from "@bitwarden/logging";
+import { KdfConfig, SymmetricCryptoKey } from "@termivault/legacy-crypto";
+import { LogService, measured, PerfTrackGroup } from "@termivault/logging";
 import {
   EncString,
   InitUserCryptoMethod,
@@ -33,8 +33,8 @@ import {
   V2UpgradeToken,
   WrappedAccountCryptographicState,
 } from "@bitwarden/sdk-internal";
-import { StateProvider } from "@bitwarden/state";
-import { UserId } from "@bitwarden/user-core";
+import { StateProvider } from "@termivault/state";
+import { UserId } from "@termivault/user-core";
 
 import { AutoUnlockService } from "./auto-unlock.service";
 import { UnlockMethod } from "./unlock-method.enum";

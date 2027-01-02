@@ -1,1 +1,1 @@
-export * from "@bitwarden/messaging";
+export * from "@termivault/messaging";

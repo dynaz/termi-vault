@@ -7,9 +7,9 @@ import {
   StateDefinition,
   StateEventRunnerService,
   UserKeyDefinition,
-} from "@bitwarden/state";
-import { StorageLocation, StorageServiceProvider } from "@bitwarden/storage-core";
-import { UserId } from "@bitwarden/user-core";
+} from "@termivault/state";
+import { StorageLocation, StorageServiceProvider } from "@termivault/storage-core";
+import { UserId } from "@termivault/user-core";
 
 import {
   STATE_LOCK_EVENT,

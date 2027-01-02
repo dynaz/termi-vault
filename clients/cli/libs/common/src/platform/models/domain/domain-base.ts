@@ -1,7 +1,7 @@
 import { ConditionalExcept, ConditionalKeys } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
-import { DECRYPT_ERROR, EncString, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { DECRYPT_ERROR, EncString, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 import { View } from "../../../models/view/view";
 import { Utils } from "../../misc/utils";

@@ -2,15 +2,15 @@
 // @ts-strict-ignore
 import { mock, MockProxy } from "jest-mock-extended";
 
-import { ContainerService } from "@bitwarden/common/platform/services/container.service";
-import { KeyService } from "@bitwarden/key-management";
+import { ContainerService } from "@termivault/common/platform/services/container.service";
+import { KeyService } from "@termivault/key-management";
 import {
   EncryptionType,
   EncryptService,
   EncString,
   LegacyCompatKeyService,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 
 import { PermissionsApi } from "../src/admin-console/models/api/permissions.api";
 import { OrganizationData } from "../src/admin-console/models/data/organization.data";
@@ -117,4 +117,4 @@ export const mockContainerService = () => {
   return (window as any).bitwardenContainerService;
 };
 
-export { trackEmissions, awaitAsync } from "@bitwarden/core-test-utils";
+export { trackEmissions, awaitAsync } from "@termivault/core-test-utils";

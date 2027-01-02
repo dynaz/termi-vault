@@ -4,16 +4,16 @@ import { of } from "rxjs";
 import {
   OrganizationUserApiService,
   OrganizationUserDetailsResponse,
-} from "@bitwarden/admin-console/common";
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { OrganizationUserStatusType } from "@bitwarden/common/admin-console/enums";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { OrgKey } from "@bitwarden/common/types/key";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/admin-console/common";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { OrganizationUserStatusType } from "@termivault/common/admin-console/enums";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { UserId } from "@termivault/common/types/guid";
+import { OrgKey } from "@termivault/common/types/key";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 
 import { Response } from "../../models/response";
 

@@ -109,7 +109,7 @@ module.exports.buildConfig = function buildConfig(params) {
     externals: [
       nodeExternals({
         modulesDir: params.externalsModulesDir,
-        allowlist: [/@bitwarden/, /^https-proxy-agent$/, /^agent-base$/],
+        allowlist: [/@termivault/, /@bitwarden\/sdk-internal/, /^https-proxy-agent$/, /^agent-base$/],
       }),
     ],
     experiments: {

@@ -1,39 +1,39 @@
 import { BehaviorSubject, filter, firstValueFrom, timeout, Observable } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { TokenService } from "@bitwarden/common/auth/abstractions/token.service";
-import { TwoFactorProviderType } from "@bitwarden/common/auth/enums/two-factor-provider-type";
-import { AuthResult } from "@bitwarden/common/auth/models/domain/auth-result";
-import { ForceSetPasswordReason } from "@bitwarden/common/auth/models/domain/force-set-password-reason";
-import { DeviceRequest } from "@bitwarden/common/auth/models/request/identity-token/device.request";
-import { PasswordTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/password-token.request";
-import { SsoTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/sso-token.request";
-import { TokenTwoFactorRequest } from "@bitwarden/common/auth/models/request/identity-token/token-two-factor.request";
-import { UserApiTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/user-api-token.request";
-import { WebAuthnLoginTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/webauthn-login-token.request";
-import { IdentityDeviceVerificationResponse } from "@bitwarden/common/auth/models/response/identity-device-verification.response";
-import { IdentitySsoRequiredResponse } from "@bitwarden/common/auth/models/response/identity-sso-required.response";
-import { IdentityTokenResponse } from "@bitwarden/common/auth/models/response/identity-token.response";
-import { IdentityTwoFactorResponse } from "@bitwarden/common/auth/models/response/identity-two-factor.response";
-import { TwoFactorService } from "@bitwarden/common/auth/two-factor";
-import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
-import { AccountCryptographicStateService } from "@bitwarden/common/key-management/account-cryptography/account-cryptographic-state.service";
-import { InternalMasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { TokenService } from "@termivault/common/auth/abstractions/token.service";
+import { TwoFactorProviderType } from "@termivault/common/auth/enums/two-factor-provider-type";
+import { AuthResult } from "@termivault/common/auth/models/domain/auth-result";
+import { ForceSetPasswordReason } from "@termivault/common/auth/models/domain/force-set-password-reason";
+import { DeviceRequest } from "@termivault/common/auth/models/request/identity-token/device.request";
+import { PasswordTokenRequest } from "@termivault/common/auth/models/request/identity-token/password-token.request";
+import { SsoTokenRequest } from "@termivault/common/auth/models/request/identity-token/sso-token.request";
+import { TokenTwoFactorRequest } from "@termivault/common/auth/models/request/identity-token/token-two-factor.request";
+import { UserApiTokenRequest } from "@termivault/common/auth/models/request/identity-token/user-api-token.request";
+import { WebAuthnLoginTokenRequest } from "@termivault/common/auth/models/request/identity-token/webauthn-login-token.request";
+import { IdentityDeviceVerificationResponse } from "@termivault/common/auth/models/response/identity-device-verification.response";
+import { IdentitySsoRequiredResponse } from "@termivault/common/auth/models/response/identity-sso-required.response";
+import { IdentityTokenResponse } from "@termivault/common/auth/models/response/identity-token.response";
+import { IdentityTwoFactorResponse } from "@termivault/common/auth/models/response/identity-two-factor.response";
+import { TwoFactorService } from "@termivault/common/auth/two-factor";
+import { BillingAccountProfileStateService } from "@termivault/common/billing/abstractions/account/billing-account-profile-state.service";
+import { AccountCryptographicStateService } from "@termivault/common/key-management/account-cryptography/account-cryptographic-state.service";
+import { InternalMasterPasswordServiceAbstraction } from "@termivault/common/key-management/master-password/abstractions/master-password.service.abstraction";
 import {
   VaultTimeoutAction,
   VaultTimeoutSettingsService,
-} from "@bitwarden/common/key-management/vault-timeout";
-import { AppIdService } from "@bitwarden/common/platform/abstractions/app-id.service";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { KeyService, KdfConfigService } from "@bitwarden/key-management";
+} from "@termivault/common/key-management/vault-timeout";
+import { AppIdService } from "@termivault/common/platform/abstractions/app-id.service";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { MessagingService } from "@termivault/common/platform/abstractions/messaging.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { UserId } from "@termivault/common/types/guid";
+import { KeyService, KdfConfigService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 
 import { InternalUserDecryptionOptionsServiceAbstraction } from "../abstractions/user-decryption-options.service.abstraction";
 import {

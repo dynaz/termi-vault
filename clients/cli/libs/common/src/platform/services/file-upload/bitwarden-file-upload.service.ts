@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { EncArrayBuffer } from "@bitwarden/legacy-crypto";
+import { EncArrayBuffer } from "@termivault/legacy-crypto";
 
 import { Utils } from "../../misc/utils";
 

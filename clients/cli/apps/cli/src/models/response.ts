@@ -1,6 +1,6 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
+import { ErrorResponse } from "@termivault/common/models/response/error.response";
 
 import { BaseResponse } from "./response/base.response";
 

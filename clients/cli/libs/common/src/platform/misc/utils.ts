@@ -12,9 +12,9 @@ import "core-js/proposals/array-buffer-base64";
 
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
-import { KeyService } from "@bitwarden/key-management";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService, LegacyCompatKeyService } from "@bitwarden/legacy-crypto";
+import { EncryptService, LegacyCompatKeyService } from "@termivault/legacy-crypto";
 
 import { I18nService } from "../abstractions/i18n.service";
 
@@ -424,7 +424,7 @@ export class Utils {
   }
 
   // ref: http://stackoverflow.com/a/2117523/1090359
-  /** @deprecated Use newGuid from @bitwarden/guid instead */
+  /** @deprecated Use newGuid from @termivault/guid instead */
   static newGuid(): string {
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
       const r = (Math.random() * 16) | 0;
@@ -433,10 +433,10 @@ export class Utils {
     });
   }
 
-  /** @deprecated Use guidRegex from @bitwarden/guid instead */
+  /** @deprecated Use guidRegex from @termivault/guid instead */
   static guidRegex = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 
-  /** @deprecated Use isGuid from @bitwarden/guid instead */
+  /** @deprecated Use isGuid from @termivault/guid instead */
   static isGuid(id: string) {
     return RegExp(Utils.guidRegex, "i").test(id);
   }

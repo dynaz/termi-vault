@@ -6,7 +6,7 @@ import { OptionValues } from "commander";
 import * as inquirer from "inquirer";
 import { firstValueFrom } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
 import {
   SendTokenService,
   SendAccessToken,
@@ -22,30 +22,30 @@ import {
   TryGetSendAccessTokenError,
   normalizeSendAccessTokenError,
   toSdkSendAccessCredentials,
-} from "@bitwarden/common/auth/send-access";
-import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
-import { AppIdService } from "@bitwarden/common/platform/abstractions/app-id.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { toSdkDevice } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { InsecureUrlNotAllowedError } from "@bitwarden/common/services/api-errors";
-import { SendAccessView } from "@bitwarden/common/tools/send/models/view/send-access.view";
-import { SEND_KDF_ITERATIONS } from "@bitwarden/common/tools/send/send-kdf";
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
-import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
-import { SendType } from "@bitwarden/common/tools/send/types/send-type";
-import { unsafeUrlReason } from "@bitwarden/common/tools/url-safety";
+} from "@termivault/common/auth/send-access";
+import { ErrorResponse } from "@termivault/common/models/response/error.response";
+import { AppIdService } from "@termivault/common/platform/abstractions/app-id.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { toSdkDevice } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { InsecureUrlNotAllowedError } from "@termivault/common/services/api-errors";
+import { SendAccessView } from "@termivault/common/tools/send/models/view/send-access.view";
+import { SEND_KDF_ITERATIONS } from "@termivault/common/tools/send/send-kdf";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service.abstraction";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
+import { AuthType } from "@termivault/common/tools/send/types/auth-type";
+import { SendType } from "@termivault/common/tools/send/types/send-type";
+import { unsafeUrlReason } from "@termivault/common/tools/url-safety";
 // eslint-disable-next-line no-restricted-imports
 import {
   CryptoFunctionService,
   EncArrayBuffer,
   EncryptService,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
-import { NodeUtils } from "@bitwarden/node/node-utils";
+} from "@termivault/legacy-crypto";
+import { NodeUtils } from "@termivault/node/node-utils";
 import {
   SendReceiveClient,
   isAccessSendError,
@@ -53,7 +53,7 @@ import {
 } from "@bitwarden/sdk-internal";
 
 import { DownloadCommand } from "../../../commands/download.command";
-import { normalizeTermiVaultServer } from "@bitwarden/common/platform/misc/termivault-server";
+import { normalizeTermiVaultServer } from "@termivault/common/platform/misc/termivault-server";
 import { Response } from "../../../models/response";
 import { SendAccessResponse } from "../models/send-access.response";
 

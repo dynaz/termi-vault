@@ -2,22 +2,22 @@
 // @ts-strict-ignore
 import { filter, firstValueFrom } from "rxjs";
 
-import { Collection } from "@bitwarden/common/admin-console/models/collections";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { Collection } from "@termivault/common/admin-console/models/collections";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
 import {
   CipherWithIdExport,
   CollectionWithIdExport,
   FolderWithIdExport,
-} from "@bitwarden/common/models/export";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { OrgKey, UserKey } from "@bitwarden/common/types/key";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/models/export";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { OrgKey, UserKey } from "@termivault/common/types/key";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService, EncString } from "@bitwarden/legacy-crypto";
-import { UserId } from "@bitwarden/user-core";
+import { EncryptService, EncString } from "@termivault/legacy-crypto";
+import { UserId } from "@termivault/user-core";
 import {
   BitwardenEncryptedIndividualJsonExport,
   BitwardenEncryptedJsonExport,
@@ -27,7 +27,7 @@ import {
   isOrgEncrypted,
   isPasswordProtected,
   isUnencrypted,
-} from "@bitwarden/vault-export-core";
+} from "@termivault/vault-export-core";
 
 import { ImportResult } from "../../models/import-result";
 import { ImportResultErrorKey, ImportUpgradeResult } from "../../models/import-upgrade-result";

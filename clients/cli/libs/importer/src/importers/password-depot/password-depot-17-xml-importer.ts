@@ -1,16 +1,16 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { CipherType, FieldType, SecureNoteType } from "@bitwarden/common/vault/enums";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
-import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
-import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
-import { SecureNoteView } from "@bitwarden/common/vault/models/view/secure-note.view";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { CipherType, FieldType, SecureNoteType } from "@termivault/common/vault/enums";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
+import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
+import { LoginView } from "@termivault/common/vault/models/view/login.view";
+import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
 import { BankAccountView as SdkBankAccountView } from "@bitwarden/sdk-internal";
 
 import { ImportResult } from "../../models/import-result";

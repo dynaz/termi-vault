@@ -1,9 +1,9 @@
-import { IntegrationId } from "@bitwarden/common/tools/integration";
+import { IntegrationId } from "@termivault/common/tools/integration";
 import {
   ApiSettings,
   IntegrationRequest,
   SelfHostedApiSettings,
-} from "@bitwarden/common/tools/integration/rpc";
+} from "@termivault/common/tools/integration/rpc";
 
 import { EmailDomainSettings, EmailPrefixSettings } from "../engine";
 

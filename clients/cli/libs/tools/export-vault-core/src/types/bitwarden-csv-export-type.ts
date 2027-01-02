@@ -1,4 +1,4 @@
-import { CipherRepromptType } from "@bitwarden/common/vault/enums/cipher-reprompt-type";
+import { CipherRepromptType } from "@termivault/common/vault/enums/cipher-reprompt-type";
 
 export type BitwardenCsvExportType = {
   type: string;

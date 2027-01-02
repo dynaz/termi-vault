@@ -1,4 +1,4 @@
-import { SystemService } from "@bitwarden/common/platform/abstractions/system.service";
+import { SystemService } from "@termivault/common/platform/abstractions/system.service";
 
 /**
  * CLI implementation of SystemService.

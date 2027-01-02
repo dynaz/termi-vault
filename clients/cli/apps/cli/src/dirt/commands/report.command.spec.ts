@@ -1,14 +1,14 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { mockAccountInfoWith } from "@bitwarden/common/spec";
-import { UserId } from "@bitwarden/common/types/guid";
-import { CipherRiskService } from "@bitwarden/common/vault/abstractions/cipher-risk.service";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { mockAccountInfoWith } from "@termivault/common/spec";
+import { UserId } from "@termivault/common/types/guid";
+import { CipherRiskService } from "@termivault/common/vault/abstractions/cipher-risk.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { CipherType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 import { CipherRiskResult } from "@bitwarden/sdk-internal";
 
 import { ListResponse } from "../../models/response/list.response";

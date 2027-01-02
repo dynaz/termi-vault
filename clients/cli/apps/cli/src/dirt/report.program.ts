@@ -1,6 +1,6 @@
 import { program, Command, OptionValues } from "commander";
 
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
 
 import { BaseProgram } from "../base-program";
 import { Response } from "../models/response";

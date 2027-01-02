@@ -1,15 +1,15 @@
 {
-  "name": "@bitwarden/cli",
+  "name": "@termivault/cli",
   "description": "TermiVault experimental self-hosted password manager CLI",
   "version": "2026.11.2",
   "keywords": [
-    "bitwarden",
+    "termivault",
     "password",
     "vault",
     "password manager",
     "cli"
   ],
-  "author": "Bitwarden Inc. <hello@bitwarden.com> (https://bitwarden.com)",
+  "author": "TermiVault",
   "homepage": "https://github.com/dynaz/termi-vault",
   "repository": {
     "type": "git",

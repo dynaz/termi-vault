@@ -1,5 +1,5 @@
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { StateProvider } from "@bitwarden/common/platform/state";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { StateProvider } from "@termivault/common/platform/state";
 
 import { GeneratorStrategy } from "../abstractions";
 import { DefaultPasswordGenerationOptions } from "../data";

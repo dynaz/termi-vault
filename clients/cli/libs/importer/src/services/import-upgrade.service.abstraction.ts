@@ -1,4 +1,4 @@
-import { OrganizationId } from "@bitwarden/common/types/guid";
+import { OrganizationId } from "@termivault/common/types/guid";
 
 import { Importer } from "../importers/importer";
 import { ImportOption } from "../models/import-options";

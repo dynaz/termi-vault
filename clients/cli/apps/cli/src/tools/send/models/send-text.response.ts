@@ -1,6 +1,6 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { SendTextView } from "@bitwarden/common/tools/send/models/view/send-text.view";
+import { SendTextView } from "@termivault/common/tools/send/models/view/send-text.view";
 
 export class SendTextResponse {
   static template(text = "Text contained in the send.", hidden = false): SendTextResponse {

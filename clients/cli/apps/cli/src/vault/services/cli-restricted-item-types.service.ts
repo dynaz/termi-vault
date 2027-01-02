@@ -1,11 +1,11 @@
 import { firstValueFrom } from "rxjs";
 
-import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { Cipher } from "@termivault/common/vault/models/domain/cipher";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 import {
   RestrictedCipherType,
   RestrictedItemTypesService,
-} from "@bitwarden/common/vault/services/restricted-item-types.service";
+} from "@termivault/common/vault/services/restricted-item-types.service";
 
 export class CliRestrictedItemTypesService {
   constructor(private restrictedItemTypesService: RestrictedItemTypesService) {}

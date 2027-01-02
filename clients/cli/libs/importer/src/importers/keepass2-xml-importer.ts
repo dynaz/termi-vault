@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { FieldType } from "@bitwarden/common/vault/enums";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
+import { FieldType } from "@termivault/common/vault/enums";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
 
 import { ImportResult } from "../models/import-result";
 

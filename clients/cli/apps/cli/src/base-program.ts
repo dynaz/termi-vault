@@ -3,9 +3,9 @@
 import * as chalk from "chalk";
 import { firstValueFrom, map } from "rxjs";
 
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { UserId } from "@bitwarden/common/types/guid";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { UserId } from "@termivault/common/types/guid";
 
 import { UnlockCommand } from "./key-management/commands/unlock.command";
 import { Response } from "./models/response";

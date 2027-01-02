@@ -9,9 +9,9 @@ import type { Context, Next } from "koa";
 import * as koaBodyParser from "koa-bodyparser";
 import * as koaJson from "koa-json";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { limitPerformanceMeasurements } from "@bitwarden/logging";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { limitPerformanceMeasurements } from "@termivault/logging";
 
 import { Response } from "../models/response";
 import { OssServeConfigurator } from "../oss-serve-configurator";

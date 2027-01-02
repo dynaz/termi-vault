@@ -10,7 +10,7 @@ const MAX_QUEUE = 1000;
 /**
  * The SDK carries a `Trace` level the clients have no equivalent for.
  *
- * Read at call time: `libs/common` re-exports the `@bitwarden/logging` barrel, so touching
+ * Read at call time: `libs/common` re-exports the `@termivault/logging` barrel, so touching
  * the SDK enum during module evaluation breaks every spec that stubs
  * `@bitwarden/sdk-internal` with a partial mock.
  */

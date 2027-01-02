@@ -5,8 +5,8 @@ import {
   GlobalStateProvider,
   KeyDefinition,
   UserKeyDefinition,
-} from "@bitwarden/state";
-import { PossibleLocation, StorageServiceProvider } from "@bitwarden/storage-core";
+} from "@termivault/state";
+import { PossibleLocation, StorageServiceProvider } from "@termivault/storage-core";
 
 export type StateEventInfo = {
   state: string;

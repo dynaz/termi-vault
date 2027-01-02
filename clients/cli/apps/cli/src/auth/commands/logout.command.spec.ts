@@ -1,8 +1,8 @@
 import { mock, MockProxy } from "jest-mock-extended";
 
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { UserId } from "@termivault/common/types/guid";
 
 import { MessageResponse } from "../../models/response/message.response";
 
