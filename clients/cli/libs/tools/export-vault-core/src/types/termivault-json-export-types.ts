@@ -5,36 +5,36 @@ import {
 } from "@termivault/common/models/export";
 
 // Base
-export type BitwardenJsonExport = BitwardenUnEncryptedJsonExport | BitwardenEncryptedJsonExport;
+export type TermiVaultJsonExport = TermiVaultUnEncryptedJsonExport | TermiVaultEncryptedJsonExport;
 
 // Decrypted
-export type BitwardenUnEncryptedJsonExport =
-  BitwardenUnEncryptedIndividualJsonExport | BitwardenUnEncryptedOrgJsonExport;
+export type TermiVaultUnEncryptedJsonExport =
+  TermiVaultUnEncryptedIndividualJsonExport | TermiVaultUnEncryptedOrgJsonExport;
 
-export type BitwardenUnEncryptedIndividualJsonExport = {
+export type TermiVaultUnEncryptedIndividualJsonExport = {
   encrypted: false;
   items: CipherWithIdExport[];
   folders: FolderWithIdExport[];
 };
 
-export type BitwardenUnEncryptedOrgJsonExport = {
+export type TermiVaultUnEncryptedOrgJsonExport = {
   encrypted: false;
   items: CipherWithIdExport[];
   collections: CollectionWithIdExport[];
 };
 
 // Account-encrypted
-export type BitwardenEncryptedJsonExport =
-  BitwardenEncryptedIndividualJsonExport | BitwardenEncryptedOrgJsonExport;
+export type TermiVaultEncryptedJsonExport =
+  TermiVaultEncryptedIndividualJsonExport | TermiVaultEncryptedOrgJsonExport;
 
-export type BitwardenEncryptedIndividualJsonExport = {
+export type TermiVaultEncryptedIndividualJsonExport = {
   encrypted: true;
   encKeyValidation_DO_NOT_EDIT: string;
   items: CipherWithIdExport[];
   folders: FolderWithIdExport[];
 };
 
-export type BitwardenEncryptedOrgJsonExport = {
+export type TermiVaultEncryptedOrgJsonExport = {
   encrypted: true;
   encKeyValidation_DO_NOT_EDIT: string;
   items: CipherWithIdExport[];
@@ -42,7 +42,7 @@ export type BitwardenEncryptedOrgJsonExport = {
 };
 
 // Password-protected
-export type BitwardenPasswordProtectedFileFormat = {
+export type TermiVaultPasswordProtectedFileFormat = {
   encrypted: true;
   passwordProtected: true;
   salt: string;
@@ -56,32 +56,32 @@ export type BitwardenPasswordProtectedFileFormat = {
 
 // Unencrypted type guards
 export function isUnencrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenUnEncryptedJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultUnEncryptedJsonExport {
   return data != null && (data as { encrypted?: unknown }).encrypted !== true;
 }
 
 export function isIndividualUnEncrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenUnEncryptedIndividualJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultUnEncryptedIndividualJsonExport {
   return isUnencrypted(data) && (data as { folders?: unknown }).folders != null;
 }
 
 export function isOrgUnEncrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenUnEncryptedOrgJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultUnEncryptedOrgJsonExport {
   return isUnencrypted(data) && (data as { collections?: unknown }).collections != null;
 }
 
 // Encrypted type guards
 export function isEncrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenEncryptedJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultEncryptedJsonExport {
   return data != null && (data as { encrypted?: unknown }).encrypted === true;
 }
 export function isPasswordProtected(
-  data: BitwardenPasswordProtectedFileFormat | BitwardenJsonExport | null | undefined,
-): data is BitwardenPasswordProtectedFileFormat {
+  data: TermiVaultPasswordProtectedFileFormat | TermiVaultJsonExport | null | undefined,
+): data is TermiVaultPasswordProtectedFileFormat {
   return (
     data != null &&
     (data as { encrypted?: unknown }).encrypted === true &&
@@ -90,13 +90,13 @@ export function isPasswordProtected(
 }
 
 export function isIndividualEncrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenEncryptedIndividualJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultEncryptedIndividualJsonExport {
   return isEncrypted(data) && (data as { folders?: unknown }).folders != null;
 }
 
 export function isOrgEncrypted(
-  data: BitwardenJsonExport | null | undefined,
-): data is BitwardenEncryptedOrgJsonExport {
+  data: TermiVaultJsonExport | null | undefined,
+): data is TermiVaultEncryptedOrgJsonExport {
   return isEncrypted(data) && (data as { collections?: unknown }).collections != null;
 }

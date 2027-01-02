@@ -58,7 +58,7 @@ impl Fairing for AppHeaders {
         res.set_raw_header("X-XSS-Protection", "0");
 
         // The `Cross-Origin-Resource-Policy` header should not be set on images or on the `icon_external` route.
-        // Otherwise some clients, like the Bitwarden Desktop, will fail to download the icons
+        // Otherwise some clients, like the TermiVault Desktop, will fail to download the icons
         let mut is_image = true;
         if !(res.headers().get_one("Content-Type").is_some_and(|v| v.starts_with("image/"))
             || req.route().is_some_and(|v| v.name.as_deref() == Some("icon_external")))
@@ -69,7 +69,7 @@ impl Fairing for AppHeaders {
 
         // Do not send the Content-Security-Policy (CSP) Header and X-Frame-Options for the *-connector.html files.
         // This can cause issues when some MFA requests needs to open a popup or page within the clients like WebAuthn, or Duo.
-        // This is the same behavior as upstream Bitwarden.
+        // This is the same behavior as upstream TermiVault.
         if req_uri_path.ends_with("connector.html") {
             // It looks like this header get's set somewhere else also, make sure this is not sent for these files, it will cause MFA issues.
             res.remove_header("X-Frame-Options");
@@ -515,7 +515,7 @@ pub fn get_env_bool(key: &'static str) -> Option<bool> {
 // Date util methods
 //
 
-/// Formats a UTC-offset `NaiveDateTime` in the format used by Bitwarden API
+/// Formats a UTC-offset `NaiveDateTime` in the format used by TermiVault API
 /// responses with "date" fields (`CreationDate`, `RevisionDate`, etc.).
 pub fn format_date(dt: &NaiveDateTime) -> String {
     dt.and_utc().to_rfc3339_opts(chrono::SecondsFormat::Micros, true)

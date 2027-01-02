@@ -87,7 +87,7 @@
     "esbuild": "0.28.1"
   },
   "dependencies": {
-    "@bitwarden/sdk-internal": "0.2.0-main.1277",
+    "@termivault/sdk-internal": "file:vendor/sdk-internal",
     "@bufbuild/protobuf": "2.16.0",
     "@koa/multer": "4.0.0",
     "@koa/router": "15.7.0",

@@ -1,7 +1,7 @@
 {
   "scope": "Source-only locked CLI dependency metadata; binary distribution requires full corresponding notices/security review",
   "registry": "https://registry.npmjs.org/",
-  "lock_sha256": "259315bfeb1c107b7e14edcc594155bd2cb738af2fe35f846585d408b6e70f9f",
+  "lock_sha256": "9327cf34fb6b5bb7f44e2b886ada60e790675506be314131c555b4a343138613",
   "records": [
     {
       "package_path": "node_modules/@babel/code-frame",
@@ -526,7 +526,7 @@
       ]
     },
     {
-      "package_path": "node_modules/@bitwarden/sdk-internal",
+      "package_path": "node_modules/@termivault/sdk-internal",
       "version": "0.2.0-main.1277",
       "license": "GPL-3.0",
       "integrity": "sha512-KAhDHZyagcL2aNVraaesBj5KDKl+4Jqu+AJ4clkw3blCxoKhyZ3bcTkFvhOMKjrxemJFEp1xc+o1/ehHNBrfjQ==",
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "package_path": "node_modules/@bitwarden/sdk-internal/node_modules/type-fest",
+      "package_path": "vendor/sdk-internal/node_modules/type-fest",
       "version": "5.10.0",
       "license": "(MIT OR CC0-1.0)",
       "integrity": "sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==",

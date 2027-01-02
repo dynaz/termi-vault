@@ -2,7 +2,7 @@ import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject } from "rxjs";
 
 import { ManagedSettingsService } from "@termivault/managed-settings";
-import { ManagedSettingsClient } from "@bitwarden/sdk-internal";
+import { ManagedSettingsClient } from "@termivault/sdk-internal";
 
 /**
  * A `ManagedSettingsService` whose `client$` emits a mock handle.

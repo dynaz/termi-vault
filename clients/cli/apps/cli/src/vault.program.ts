@@ -608,7 +608,7 @@ export class VaultProgram extends BaseProgram {
         writeLn("\n Examples:");
         writeLn("");
         writeLn("    termivault import --formats");
-        writeLn("    termivault import bitwardencsv ./from/source.csv");
+        writeLn("    termivault import termivaultcsv ./from/source.csv");
         writeLn("    termivault import keepass2xml keepass_backup.xml");
         writeLn(
           `    termivault import ${vfo1Enabled ? "--vaultid" : "--organizationid"} cf14adc3-aca5-4573-890a-f6fa231436d9 keepass2xml keepass_backup.xml`,
@@ -667,7 +667,7 @@ export class VaultProgram extends BaseProgram {
         writeLn("    termivault export myPassword321");
         writeLn("    termivault export myPassword321 --format json");
         writeLn("    termivault export --output ./exp/bw.csv");
-        writeLn("    termivault export myPassword321 --output bw.json --format json");
+        writeLn("    termivault export myPassword321 --output tv.json --format json");
         writeLn(
           `    termivault export myPassword321 ${vfo1Enabled ? "--vaultid" : "--organizationid"} 7063feab-4b10-472e-b64c-785e2b870b92`,
         );

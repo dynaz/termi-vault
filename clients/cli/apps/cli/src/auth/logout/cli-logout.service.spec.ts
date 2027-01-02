@@ -109,12 +109,12 @@ describe("CliLogoutService", () => {
       expect(accountService.switchAccount).toHaveBeenCalledWith(null);
     });
 
-    it("removes the BW_SESSION environment variable", async () => {
-      process.env.BW_SESSION = "session-key";
+    it("removes the TV_SESSION environment variable", async () => {
+      process.env.TV_SESSION = "session-key";
 
       await sut.logout(userId, "userInitiated");
 
-      expect("BW_SESSION" in process.env).toBe(false);
+      expect("TV_SESSION" in process.env).toBe(false);
     });
 
     it("returns undefined because the CLI has no next active user", async () => {

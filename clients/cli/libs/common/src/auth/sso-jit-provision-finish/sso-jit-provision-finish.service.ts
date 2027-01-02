@@ -2,7 +2,7 @@ import {
   JitMasterPasswordRegistrationResponse,
   KeyConnectorRegistrationResult,
   TdeRegistrationResponse,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { OrganizationId } from "../../types/guid";
 

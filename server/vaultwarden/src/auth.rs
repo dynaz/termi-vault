@@ -44,8 +44,8 @@ use crate::{
 
 const JWT_ALGORITHM: Algorithm = Algorithm::RS256;
 
-// Limit when Bitwarden consider the token as expired
-pub static BW_EXPIRATION: TimeDelta = TimeDelta::try_minutes(5).unwrap();
+// Limit when TermiVault consider the token as expired
+pub static TV_EXPIRATION: TimeDelta = TimeDelta::try_minutes(5).unwrap();
 
 pub static DEFAULT_REFRESH_VALIDITY: TimeDelta = TimeDelta::try_days(30).unwrap();
 pub static MOBILE_REFRESH_VALIDITY: TimeDelta = TimeDelta::try_days(90).unwrap();
@@ -214,8 +214,8 @@ pub struct LoginJwtClaims {
 
     // ---
     // Disabled these keys to be added to the JWT since they could cause the JWT to get too large
-    // Also These key/value pairs are not used anywhere by either Vaultwarden or Bitwarden Clients
-    // Because these might get used in the future, and they are added by the Bitwarden Server, lets keep it, but then commented out
+    // Also These key/value pairs are not used anywhere by either Vaultwarden or TermiVault Clients
+    // Because these might get used in the future, and they are added by the TermiVault Server, lets keep it, but then commented out
     // See: https://github.com/dani-garcia/vaultwarden/issues/4156
     // ---
     // pub orgowner: Vec<String>,
@@ -250,8 +250,8 @@ impl LoginJwtClaims {
     ) -> Self {
         // ---
         // Disabled these keys to be added to the JWT since they could cause the JWT to get too large
-        // Also These key/value pairs are not used anywhere by either Vaultwarden or Bitwarden Clients
-        // Because these might get used in the future, and they are added by the Bitwarden Server, lets keep it, but then commented out
+        // Also These key/value pairs are not used anywhere by either Vaultwarden or TermiVault Clients
+        // Because these might get used in the future, and they are added by the TermiVault Server, lets keep it, but then commented out
         // ---
         // fn arg: orgs: Vec<super::UserOrganization>,
         // ---
@@ -260,7 +260,7 @@ impl LoginJwtClaims {
         // let orguser: Vec<_> = orgs.iter().filter(|o| o.atype == 2).map(|o| o.org_uuid.clone()).collect();
         // let orgmanager: Vec<_> = orgs.iter().filter(|o| o.atype == 3).map(|o| o.org_uuid.clone()).collect();
 
-        if exp <= (now + BW_EXPIRATION).timestamp() {
+        if exp <= (now + TV_EXPIRATION).timestamp() {
             warn!("Raise access_token lifetime to more than 5min.");
         }
 
@@ -277,8 +277,8 @@ impl LoginJwtClaims {
 
             // ---
             // Disabled these keys to be added to the JWT since they could cause the JWT to get too large
-            // Also These key/value pairs are not used anywhere by either Vaultwarden or Bitwarden Clients
-            // Because these might get used in the future, and they are added by the Bitwarden Server, lets keep it, but then commented out
+            // Also These key/value pairs are not used anywhere by either Vaultwarden or TermiVault Clients
+            // Because these might get used in the future, and they are added by the TermiVault Server, lets keep it, but then commented out
             // See: https://github.com/dani-garcia/vaultwarden/issues/4156
             // ---
             // orgowner,
@@ -634,7 +634,7 @@ impl<'r> FromRequest<'r> for Host {
 pub struct ClientHeaders {
     pub device_type: i32,
     pub ip: ClientIp,
-    /// `Bitwarden-Client-Version`, `None` when missing or not a version. Unlike the [`ClientVersion`] guard, this
+    /// `TermiVault-Client-Version`, `None` when missing or not a version. Unlike the [`ClientVersion`] guard, this
     /// doesn't log an error, as not every client sends it.
     pub client_version: Option<semver::Version>,
 }
@@ -653,8 +653,11 @@ impl<'r> FromRequest<'r> for ClientHeaders {
             .get_one("device-type")
             .and_then(|d| d.parse().ok())
             .unwrap_or(DeviceType::UnknownBrowser as i32);
-        let client_version =
-            request.headers().get_one("Bitwarden-Client-Version").and_then(|v| semver::Version::parse(v).ok());
+        let client_version = request
+            .headers()
+            .get_one("TermiVault-Client-Version")
+            .or_else(|| request.headers().get_one("Bitwarden-Client-Version"))
+            .and_then(|v| semver::Version::parse(v).ok());
 
         Outcome::Success(Self {
             device_type,
@@ -909,7 +912,7 @@ macro_rules! permission_headers {
                         ip: headers.ip,
                     })
                 } else {
-                    // Forbidden as in Bitwarden's permission requirements
+                    // Forbidden as in TermiVault's permission requirements
                     error!(target: "auth", "The current user is missing the permission for this endpoint");
                     Outcome::Error((rocket::http::Status::Forbidden, "You don't have permission to call this endpoint"))
                 }
@@ -1003,7 +1006,7 @@ pub async fn member_may(action: CollectionAction, member: &Membership, col_id: &
         CollectionAction::Delete => member.has_custom_permission(CustomPermission::DeleteAnyCollection),
         CollectionAction::Edit if member.can_edit_any_collection() => true,
         // Individual access details may be read with Manage users. The separate /users route follows
-        // Bitwarden's ReadAccess operation, which does not grant that permission on its own.
+        // TermiVault's ReadAccess operation, which does not grant that permission on its own.
         CollectionAction::Read if member.can_view_all_collection_access_details() => true,
         CollectionAction::ReadAccess if member.can_view_all_collections() => true,
         CollectionAction::Edit | CollectionAction::Read | CollectionAction::ReadAccess => {
@@ -1030,7 +1033,7 @@ async fn collection_headers(request: &Request<'_>, action: CollectionAction) -> 
     };
 
     if !member_may(action, &headers.membership, &col_id, &conn).await {
-        // NotFound as in Bitwarden, the web vault logs the user out on a 401
+        // NotFound as in TermiVault, the web vault logs the user out on a 401
         error!(target: "auth", "Collection not found. The current user isn't a manager for this collection");
         return Outcome::Error((rocket::http::Status::NotFound, "Collection not found"));
     }
@@ -1099,7 +1102,7 @@ collection_headers!(
     CollectionAction::Delete
 );
 
-/// Whether `member` is let into the ManagerHeadersLoose routes by managing a collection, like in Bitwarden. A User's
+/// Whether `member` is let into the ManagerHeadersLoose routes by managing a collection, like in TermiVault. A User's
 /// access to all collections only extends their own vault, so it never lets them in: these routes would take it for
 /// the organization-wide access of an Admin.
 async fn is_collection_manager(member: &Membership, conn: &DbConn) -> bool {
@@ -1435,12 +1438,15 @@ impl<'r> FromRequest<'r> for ClientVersion {
     async fn from_request(request: &'r Request<'_>) -> Outcome<Self, Self::Error> {
         let headers = request.headers();
 
-        let Some(version) = headers.get_one("Bitwarden-Client-Version") else {
-            err_handler!("No Bitwarden-Client-Version header provided")
+        let Some(version) = headers
+            .get_one("TermiVault-Client-Version")
+            .or_else(|| headers.get_one("Bitwarden-Client-Version"))
+        else {
+            err_handler!("No TermiVault-Client-Version header provided")
         };
 
         let Ok(version) = semver::Version::parse(version) else {
-            err_handler!("Invalid Bitwarden-Client-Version header provided")
+            err_handler!("Invalid TermiVault-Client-Version header provided")
         };
 
         Outcome::Success(Self(version))

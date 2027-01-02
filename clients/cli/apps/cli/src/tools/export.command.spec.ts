@@ -35,13 +35,13 @@ describe("ExportCommand", () => {
   const textExport = () => ({
     type: "text/plain" as const,
     data: "name,login\nexample,user",
-    fileName: "bitwarden_export.csv",
+    fileName: "termivault_export.csv",
   });
 
   const zipExport = () => ({
     type: "application/zip" as const,
     data: new Blob([new Uint8Array([1, 2, 3])]),
-    fileName: "bitwarden_export.zip",
+    fileName: "termivault_export.zip",
   });
 
   beforeEach(() => {
@@ -72,7 +72,7 @@ describe("ExportCommand", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
-    delete process.env.BW_QUIET;
+    delete process.env.TV_QUIET;
   });
 
   describe("personal export", () => {
@@ -84,7 +84,7 @@ describe("ExportCommand", () => {
       expect(CliUtils.saveResultToFile).toHaveBeenCalledWith(
         "name,login\nexample,user",
         "out.csv",
-        "bitwarden_export.csv",
+        "termivault_export.csv",
       );
       expect(response.success).toBe(true);
     });
@@ -226,7 +226,7 @@ describe("ExportCommand", () => {
       expect(CliUtils.saveResultToFile).toHaveBeenCalledWith(
         expect.any(Buffer),
         "out.zip",
-        "bitwarden_export.zip",
+        "termivault_export.zip",
       );
       const savedBuffer = (CliUtils.saveResultToFile as jest.Mock).mock.calls[0][0] as Buffer;
       expect(Array.from(savedBuffer)).toEqual([1, 2, 3]);
@@ -315,8 +315,8 @@ describe("ExportCommand", () => {
       expect(CliUtils.writeLn).not.toHaveBeenCalled();
     });
 
-    it("suppresses the deprecation warning when BW_QUIET is true", async () => {
-      process.env.BW_QUIET = "true";
+    it("suppresses the deprecation warning when TV_QUIET is true", async () => {
+      process.env.TV_QUIET = "true";
 
       await command.run({ organizationid: orgId });
 

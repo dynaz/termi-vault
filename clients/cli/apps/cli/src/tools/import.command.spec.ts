@@ -20,7 +20,7 @@ import {
   ImportServiceAbstraction,
   SdkImportSummary,
 } from "@termivault/importer-core";
-import { OrganizationUserType } from "@bitwarden/sdk-internal";
+import { OrganizationUserType } from "@termivault/sdk-internal";
 
 import { Response } from "../models/response";
 import { MessageResponse } from "../models/response/message.response";
@@ -139,11 +139,11 @@ describe("ImportCommand", () => {
     });
 
     it("resolves the password from --passwordenv/--passwordfile via CliUtils.getPassword", async () => {
-      await command.run("keepasskdbx", "db.kdbx", { passwordenv: "BW_KDBX_PW" });
+      await command.run("keepasskdbx", "db.kdbx", { passwordenv: "TV_KDBX_PW" });
 
       expect(CliUtils.getPassword).toHaveBeenCalledWith(
         null,
-        { passwordFile: undefined, passwordEnv: "BW_KDBX_PW" },
+        { passwordFile: undefined, passwordEnv: "TV_KDBX_PW" },
         logService,
         "Import file password:",
       );
@@ -228,7 +228,7 @@ describe("ImportCommand", () => {
     importService.getImporter.mockReturnValue(importerStub());
     importService.import.mockResolvedValue(successResult());
 
-    await command.run("bitwardencsv", "data.csv", {});
+    await command.run("termivaultcsv", "data.csv", {});
 
     expect(readFileSpy).toHaveBeenCalledWith("data.csv");
     expect(importService.importWithSdk).not.toHaveBeenCalled();
@@ -243,7 +243,7 @@ describe("ImportCommand", () => {
     ];
     importService.import.mockResolvedValue(result);
 
-    const response = await command.run("bitwardencsv", "data.csv", {});
+    const response = await command.run("termivaultcsv", "data.csv", {});
 
     expect(response.success).toBe(true);
     const message = (response.data as MessageResponse).message;
@@ -272,7 +272,7 @@ describe("ImportCommand", () => {
       it("returns the organization error when the organization is not found", async () => {
         organizationService.organizations$.mockReturnValue(of([]));
 
-        const response = await command.run("bitwardencsv", "data.csv", {
+        const response = await command.run("termivaultcsv", "data.csv", {
           organizationid: orgId,
         });
 
@@ -286,7 +286,7 @@ describe("ImportCommand", () => {
       it("returns the organization error when the user cannot import into the organization", async () => {
         organizationService.organizations$.mockReturnValue(of([orgWithoutImportAccess()]));
 
-        const response = await command.run("bitwardencsv", "data.csv", {
+        const response = await command.run("termivaultcsv", "data.csv", {
           organizationid: orgId,
         });
 
@@ -306,7 +306,7 @@ describe("ImportCommand", () => {
       it("returns the vault error when the vault is not found", async () => {
         organizationService.organizations$.mockReturnValue(of([]));
 
-        const response = await command.run("bitwardencsv", "data.csv", { vaultid: orgId });
+        const response = await command.run("termivaultcsv", "data.csv", { vaultid: orgId });
 
         expect(response.success).toBe(false);
         expect(response.message).toBe(
@@ -318,7 +318,7 @@ describe("ImportCommand", () => {
       it("returns the vault error when the user cannot import into the vault", async () => {
         organizationService.organizations$.mockReturnValue(of([orgWithoutImportAccess()]));
 
-        const response = await command.run("bitwardencsv", "data.csv", { vaultid: orgId });
+        const response = await command.run("termivaultcsv", "data.csv", { vaultid: orgId });
 
         expect(response.success).toBe(false);
         expect(response.message).toBe("You are not authorized to import into the provided vault.");

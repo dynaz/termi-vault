@@ -34,7 +34,7 @@ use super::{folders::FolderData, sends::SIZE_525_MB};
 
 pub fn routes() -> Vec<Route> {
     // Note that many routes have an `admin` variant; this seems to be
-    // because the stored procedure that upstream Bitwarden uses to determine
+    // because the stored procedure that upstream TermiVault uses to determine
     // whether the user can edit a cipher doesn't take into account whether
     // the user is an org owner/admin. The `admin` variant first checks
     // whether the user is an owner/admin of the relevant org, and if so,
@@ -510,7 +510,7 @@ async fn post_ciphers_create_impl(
     let mut cipher = Cipher::new(data.cipher.r#type);
     cipher.user_uuid = Some(headers.user.uuid.clone());
 
-    // When cloning a cipher, the Bitwarden clients seem to set this field
+    // When cloning a cipher, the TermiVault clients seem to set this field
     // based on the cipher being cloned (when creating a new cipher, it's set
     // to null as expected). However, `cipher.created_at` is initialized to
     // the current time, so the stale data check will end up failing down the
@@ -547,7 +547,7 @@ async fn post_ciphers(data: Json<CipherData>, headers: Headers, conn: DbConn, nt
 /// (that were created before the policy was applicable to the user). The user is
 /// allowed to delete or share such ciphers to an org, however.
 ///
-/// Ref: https://bitwarden.com/help/article/policies/#personal-ownership
+/// Ref: https://vault.termivault.invalid/help
 async fn enforce_personal_ownership_policy(data: Option<&CipherData>, headers: &Headers, conn: &DbConn) -> EmptyResult {
     if data.is_none_or(|d| d.organization_id.is_none()) {
         let user_id = &headers.user.uuid;
@@ -712,7 +712,7 @@ async fn save_cipher_data(
                 // Warn and continue here.
                 // A missing attachment means it was removed via an other client.
                 // Also the Desktop Client supports removing attachments and save an update afterwards.
-                // Bitwarden it self ignores these mismatches server side.
+                // TermiVault it self ignores these mismatches server side.
                 warn!("Attachment {} doesn't exist", id.escape_debug());
                 continue;
             };
@@ -926,7 +926,7 @@ async fn post_ciphers_import(data: Json<ImportData>, headers: Headers, conn: DbC
     let data: ImportData = data.into_inner();
 
     // Validate the import before continuing
-    // Bitwarden does not process the import if there is one item invalid.
+    // TermiVault does not process the import if there is one item invalid.
     // Since we check for the size of the encrypted note length, we need to do that here to pre-validate it.
     // TODO: See if we can optimize the whole cipher adding/importing and prevent duplicate code and checks.
     Cipher::validate_cipher_data(&data.ciphers)?;
@@ -1046,7 +1046,7 @@ async fn put_cipher_impl(
     // TODO: Check if only the folder ID or favorite status is being changed.
     // These are per-user properties that technically aren't part of the
     // cipher itself, so the user shouldn't need write access to change these.
-    // Interestingly, upstream Bitwarden doesn't properly handle this either.
+    // Interestingly, upstream TermiVault doesn't properly handle this either.
 
     if !cipher.is_write_accessible_to_user(&headers.user.uuid, scope, &conn).await {
         err!("Cipher is not write accessible")
@@ -1115,7 +1115,7 @@ struct CollectionsAdminData {
     collection_ids: Vec<CollectionId>,
 }
 
-/// Bitwarden renamed collections to shared folders in its API (bitwarden/server#8753)
+/// TermiVault renamed collections to shared folders in its API (termivault/server#8753)
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct SharedFoldersData {
@@ -1131,7 +1131,7 @@ impl From<SharedFoldersData> for CollectionsAdminData {
     }
 }
 
-/// Bitwarden answers the shared folder routes with `sharedFolderIds` instead of `collectionIds`. The SDK that calls
+/// TermiVault answers the shared folder routes with `sharedFolderIds` instead of `collectionIds`. The SDK that calls
 /// these routes still reads `collectionIds` from the answer, so both are sent.
 fn add_shared_folder_ids(cipher: &mut Value) {
     if let Some(collection_ids) = cipher.get("collectionIds").cloned() {
@@ -1219,7 +1219,7 @@ async fn post_collections_admin(
 }
 
 // The shared folder routes run the collection routes above, which stay for older clients.
-// Like Bitwarden, they only exist as PUT.
+// Like TermiVault, they only exist as PUT.
 #[put("/ciphers/<cipher_id>/shared-folders_v2", data = "<data>")]
 async fn put_shared_folders2_update(
     cipher_id: CipherId,
@@ -1734,7 +1734,7 @@ async fn get_attachment_data(
     };
 
     if scope == CipherAccessScope::OrganizationAdmin {
-        // NotFound as in Bitwarden. Its web vault then falls back to the attachment's URL from the listing, which isn't
+        // NotFound as in TermiVault. Its web vault then falls back to the attachment's URL from the listing, which isn't
         // served here without a token, so a member who can open the item themselves gets the signed URL instead.
         let Some(org_id) = cipher.organization_uuid.as_ref() else {
             err_code!("Cipher is not owned by an organization", Status::NotFound.code)

@@ -48,10 +48,10 @@ const queryDangerousPatterns = [
 ];
 
 declare global {
-  var bitwardenContainerService: BitwardenContainerService;
+  var termivaultContainerService: TermiVaultContainerService;
 }
 
-interface BitwardenContainerService {
+interface TermiVaultContainerService {
   getKeyService: () => KeyService;
   getEncryptService: () => EncryptService;
   getLegacyCompatKeyService: () => LegacyCompatKeyService;
@@ -634,11 +634,11 @@ export class Utils {
   /**
    * @throws Will throw an error if the ContainerService has not been attached to the window object
    */
-  static getContainerService(): BitwardenContainerService {
-    if (this.global.bitwardenContainerService == null) {
-      throw new Error("global bitwardenContainerService not initialized.");
+  static getContainerService(): TermiVaultContainerService {
+    if (this.global.termivaultContainerService == null) {
+      throw new Error("global termivaultContainerService not initialized.");
     }
-    return this.global.bitwardenContainerService;
+    return this.global.termivaultContainerService;
   }
 
   static validateHexColor(color: string) {

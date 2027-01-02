@@ -2,7 +2,7 @@ import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
 import { EncString } from "@termivault/legacy-crypto";
-import { Identity as SdkIdentity } from "@bitwarden/sdk-internal";
+import { Identity as SdkIdentity } from "@termivault/sdk-internal";
 
 import Domain from "../../../platform/models/domain/domain-base";
 import { conditionalEncString, encStringFrom } from "../../utils/domain-utils";

@@ -134,7 +134,7 @@ pub async fn check_2fa_state(user: &User, device_type: i32, ip: &std::net::IpAdd
 }
 
 /// Revokes the user's memberships that the 2FA policy no longer allows. With `accepted_too`, which is for removing the
-/// user's last 2FA method, accepted memberships are revoked as well, as in Bitwarden. Otherwise only confirmed ones
+/// user's last 2FA method, accepted memberships are revoked as well, as in TermiVault. Otherwise only confirmed ones
 /// are: an accepted member still has to set up 2FA before being confirmed.
 pub async fn enforce_2fa_policy(
     user: &User,
@@ -183,7 +183,7 @@ pub async fn enforce_2fa_policy_for_org(
 ) -> EmptyResult {
     let org = Organization::find_by_uuid(org_id, conn).await.unwrap();
     for member in Membership::find_by_org(org_id, conn).await {
-        // As in Bitwarden, accepted and confirmed members lose access, except Owners, Admins and the member enabling
+        // As in TermiVault, accepted and confirmed members lose access, except Owners, Admins and the member enabling
         // the policy.
         if (member.has_status(MembershipStatus::Accepted) || member.has_status(MembershipStatus::Confirmed))
             && member.atype < MembershipType::Admin
@@ -273,7 +273,7 @@ pub async fn send_incomplete_2fa_notifications(pool: DbPool) {
 // This function currently is just a dummy and the actual part is not implemented yet.
 // This also prevents 404 errors.
 //
-// See the following Bitwarden PR's regarding this feature.
+// See the following TermiVault PR's regarding this feature.
 // https://github.com/bitwarden/clients/pull/2843
 // https://github.com/bitwarden/clients/pull/2839
 // https://github.com/bitwarden/server/pull/2016

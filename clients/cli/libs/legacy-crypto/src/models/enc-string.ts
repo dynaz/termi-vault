@@ -3,7 +3,7 @@
 import { Jsonify } from "type-fest";
 
 import { Utils } from "@termivault/common/platform/misc/utils";
-import { EncString as SdkEncString } from "@bitwarden/sdk-internal";
+import { EncString as SdkEncString } from "@termivault/sdk-internal";
 
 import {
   EncryptionType,

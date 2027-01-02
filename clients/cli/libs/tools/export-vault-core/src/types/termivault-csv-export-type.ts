@@ -1,6 +1,6 @@
 import { CipherRepromptType } from "@termivault/common/vault/enums/cipher-reprompt-type";
 
-export type BitwardenCsvExportType = {
+export type TermiVaultCsvExportType = {
   type: string;
   name: string;
   notes: string;
@@ -15,10 +15,10 @@ export type BitwardenCsvExportType = {
   archivedDate: string | null;
 };
 
-export type BitwardenCsvIndividualExportType = BitwardenCsvExportType & {
+export type TermiVaultCsvIndividualExportType = TermiVaultCsvExportType & {
   folder: string | null;
 };
 
-export type BitwardenCsvOrgExportType = BitwardenCsvExportType & {
+export type TermiVaultCsvOrgExportType = TermiVaultCsvExportType & {
   collections: string[] | null;
 };

@@ -3,7 +3,7 @@
 import { Jsonify } from "type-fest";
 
 import { Utils } from "@termivault/common/platform/misc/utils";
-import { SymmetricKey } from "@bitwarden/sdk-internal";
+import { SymmetricKey } from "@termivault/sdk-internal";
 
 import { EncryptionType } from "../enums/encryption-type.enum";
 

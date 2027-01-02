@@ -55,7 +55,7 @@ module.exports.buildConfig = function buildConfig(params) {
       patterns: [{ from: params.localesPath, to: "locales" }],
     }),
     new webpack.DefinePlugin({
-      "process.env.BWCLI_ENV": JSON.stringify(ENV),
+      "process.env.TVCLI_ENV": JSON.stringify(ENV),
     }),
     new webpack.BannerPlugin({
       banner: "#!/usr/bin/env node",
@@ -67,7 +67,7 @@ module.exports.buildConfig = function buildConfig(params) {
     }),
     new webpack.EnvironmentPlugin({
       ENV: ENV,
-      BWCLI_ENV: ENV,
+      TVCLI_ENV: ENV,
       FLAGS: envConfig.flags,
       DEV_FLAGS: envConfig.devFlags,
     }),
@@ -86,7 +86,7 @@ module.exports.buildConfig = function buildConfig(params) {
       __filename: false,
     },
     entry: {
-      bw: params.entry,
+      tv: params.entry,
     },
     optimization: {
       minimize: false,
@@ -109,7 +109,7 @@ module.exports.buildConfig = function buildConfig(params) {
     externals: [
       nodeExternals({
         modulesDir: params.externalsModulesDir,
-        allowlist: [/@termivault/, /@bitwarden\/sdk-internal/, /^https-proxy-agent$/, /^agent-base$/],
+        allowlist: [/@termivault/, /@termivault\/sdk-internal/, /^https-proxy-agent$/, /^agent-base$/],
       }),
     ],
     experiments: {

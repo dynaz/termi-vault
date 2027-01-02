@@ -1,6 +1,6 @@
 import { firstValueFrom, map, Observable } from "rxjs";
 
-import { PasswordManagerClient, UserId as SdkUserId } from "@bitwarden/sdk-internal";
+import { PasswordManagerClient, UserId as SdkUserId } from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 
 import { assertNonNullish } from "../auth/utils";

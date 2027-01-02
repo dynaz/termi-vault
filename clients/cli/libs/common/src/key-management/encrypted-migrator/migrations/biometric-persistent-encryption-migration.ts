@@ -3,7 +3,7 @@ import { firstValueFrom } from "rxjs";
 // eslint-disable-next-line no-restricted-imports
 import { BiometricStateService, BiometricsService, KeyService } from "@termivault/key-management";
 import { LogService } from "@termivault/logging";
-import { CryptoClient } from "@bitwarden/sdk-internal";
+import { CryptoClient } from "@termivault/sdk-internal";
 
 import { I18nService } from "../../../platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "../../../platform/abstractions/platform-utils.service";

@@ -28,7 +28,7 @@ They describe V2 encryption support. This is published compatibility
 information, not a successful TermiVault interoperability test.
 
 The Android catalog pins SDK artifact `4.0.0-10849-569e7756`.
-The Web lockfile declares the GPL-only `@bitwarden/sdk-internal`
+The Web lockfile declares the GPL-only `@termivault/sdk-internal`
 package version `0.2.0-main.1277` with integrity:
 
 ```

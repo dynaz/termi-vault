@@ -1,7 +1,7 @@
-//! `UserDecryptionOptions` (login) and `userDecryption` (sync) payloads for Bitwarden-compatible clients.
+//! `UserDecryptionOptions` (login) and `userDecryption` (sync) payloads for TermiVault-compatible clients.
 //!
-//! References: Bitwarden `UserDecryptionOptionsBuilder`, `TrustedDeviceUserDecryptionOption`, and
-//! `libs/common/.../user-decryption-options.response.ts` in bitwarden/clients.
+//! References: TermiVault `UserDecryptionOptionsBuilder`, `TrustedDeviceUserDecryptionOption`, and
+//! `libs/common/.../user-decryption-options.response.ts` in termivault/clients.
 
 use serde_json::{Value, json};
 
@@ -16,7 +16,7 @@ pub async fn build_sync_user_decryption(user: &User, device: &Device, conn: &DbC
     build_token_user_decryption_options(user, device, with_trusted, conn).await
 }
 
-// Bitwarden only builds trusted-device options when SSO Identity context exists (authorization_code grant).
+// TermiVault only builds trusted-device options when SSO Identity context exists (authorization_code grant).
 // Do not return the Trusted information if there is no master password (otherwise onboarding does not allow setting one)
 pub async fn build_token_user_decryption_options(
     user: &User,

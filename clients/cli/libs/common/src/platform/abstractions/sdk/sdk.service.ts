@@ -6,7 +6,7 @@ import {
   Uuid,
   DeviceType as SdkDeviceType,
   UnsignedSharedKey,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { DeviceType } from "../../../enums";
 import { OrganizationId, UserId } from "../../../types/guid";

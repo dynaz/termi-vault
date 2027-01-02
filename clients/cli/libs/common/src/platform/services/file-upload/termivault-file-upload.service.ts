@@ -3,7 +3,7 @@ import { EncArrayBuffer } from "@termivault/legacy-crypto";
 
 import { Utils } from "../../misc/utils";
 
-export class BitwardenFileUploadService {
+export class TermiVaultFileUploadService {
   async upload(
     encryptedFileName: string,
     encryptedFileData: EncArrayBuffer,

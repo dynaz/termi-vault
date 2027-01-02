@@ -4,7 +4,7 @@ import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
 import { EncString, SymmetricCryptoKey } from "@termivault/legacy-crypto";
-import { SendFile as SdkSendFile } from "@bitwarden/sdk-internal";
+import { SendFile as SdkSendFile } from "@termivault/sdk-internal";
 
 import Domain from "../../../../platform/models/domain/domain-base";
 import { SendFileData } from "../data/send-file.data";

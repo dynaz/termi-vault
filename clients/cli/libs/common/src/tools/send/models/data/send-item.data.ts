@@ -1,4 +1,4 @@
-import { SendEncryptionType } from "@bitwarden/sdk-internal";
+import { SendEncryptionType } from "@termivault/sdk-internal";
 
 import { SendItemApi } from "../api/send-item.api";
 

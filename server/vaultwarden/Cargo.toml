@@ -405,7 +405,7 @@ verbose_file_reads = "deny"
 
 # Pedantic Opt-Outs
 inline_always = "allow" # We use this sparsely
-struct_field_names = "allow" # Noisy and some items are Bitwarden controlled
+struct_field_names = "allow" # Noisy and some items are TermiVault controlled
 large_futures = "allow" # Causes a fail in some Rocket macro's, since we experience no issues, allow it
 too_many_lines = "allow" # For now, allow this, good to enable in the future and see if we can refactor
 unnecessary_wraps = "allow" # Too much false positives because of Rocket integrations

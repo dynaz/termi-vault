@@ -2,7 +2,7 @@
 set -eu
 umask 077
 base="$(cd "$(dirname "$0")" && pwd)"
-bundle="${TERMIVAULT_TEST_BUNDLE:-$base/../apps/cli/build/bw.js}"
+bundle="${TERMIVAULT_TEST_BUNDLE:-$base/../apps/cli/build/tv.js}"
 server="http://127.0.0.1:${1:?loopback port}"
 isolation="$(mktemp -d "$base/loopback.XXXXXX")"
 trap 'rm -rf "$isolation"' EXIT

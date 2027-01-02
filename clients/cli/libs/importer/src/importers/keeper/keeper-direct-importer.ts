@@ -6,7 +6,7 @@ import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 import { FieldView } from "@termivault/common/vault/models/view/field.view";
 import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
 import { LoginUriView } from "@termivault/common/vault/models/view/login-uri.view";
-import { import_ssh_key, SshKeyView } from "@bitwarden/sdk-internal";
+import { import_ssh_key, SshKeyView } from "@termivault/sdk-internal";
 
 import { ImportResult } from "../../models";
 import { ImportRecordError, ImportRecordErrorReason } from "../../models/import-record-error";
@@ -118,7 +118,7 @@ export class KeeperDirectImporter extends BaseImporter {
         });
         break;
       case "sshKeys":
-        // In Bitwarden the ssh key is supposed to be valid.
+        // In TermiVault the ssh key is supposed to be valid.
         // So we only set the type if we can actually import the key.
         if (!this.importSshKey(item, cipher, consumedFieldIndices)) {
           // Otherwise, fall back to a secure note.

@@ -2,7 +2,7 @@ import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
 import { EncString } from "@termivault/legacy-crypto";
-import { SshKey as SdkSshKey } from "@bitwarden/sdk-internal";
+import { SshKey as SdkSshKey } from "@termivault/sdk-internal";
 
 import Domain from "../../../platform/models/domain/domain-base";
 import { SshKeyData } from "../data/ssh-key.data";

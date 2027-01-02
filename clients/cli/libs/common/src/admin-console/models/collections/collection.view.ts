@@ -2,7 +2,7 @@ import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
 import { DECRYPT_ERROR, EncryptService, EncString } from "@termivault/legacy-crypto";
-import { CollectionView as SdkCollectionView } from "@bitwarden/sdk-internal";
+import { CollectionView as SdkCollectionView } from "@termivault/sdk-internal";
 
 import { View } from "../../../models/view/view";
 import { asUuid, uuidAsString } from "../../../platform/abstractions/sdk/sdk.service";

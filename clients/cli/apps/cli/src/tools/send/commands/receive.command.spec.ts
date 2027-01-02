@@ -32,14 +32,14 @@ import {
   LegacyCompatKeyService,
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
-import { SendReceiveClient, SendType as SdkSendType } from "@bitwarden/sdk-internal";
+import { SendReceiveClient, SendType as SdkSendType } from "@termivault/sdk-internal";
 
 import { Response } from "../../../models/response";
 
 import { SendReceiveCommand } from "./receive.command";
 
-jest.mock("@bitwarden/sdk-internal", () => ({
-  ...jest.requireActual("@bitwarden/sdk-internal"),
+jest.mock("@termivault/sdk-internal", () => ({
+  ...jest.requireActual("@termivault/sdk-internal"),
   SendReceiveClient: jest.fn(),
 }));
 
@@ -117,7 +117,7 @@ describe("SendReceiveCommand", () => {
     });
 
     it("should refuse a mismatched domain in non-interactive mode", async () => {
-      process.env.BW_NOINTERACTION = "true";
+      process.env.TV_NOINTERACTION = "true";
 
       const response = await command.run("https://send.example.com/#/send/abc123/key456", {});
 
@@ -125,7 +125,7 @@ describe("SendReceiveCommand", () => {
       expect(response.message).toContain("does not match the configured TermiVault server");
       expect(sendTokenService.tryGetSendAccessToken$).not.toHaveBeenCalled();
 
-      delete process.env.BW_NOINTERACTION;
+      delete process.env.TV_NOINTERACTION;
     });
 
     it("should return error when URL is missing send ID or key", async () => {
@@ -206,7 +206,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("should return error for invalid password", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -233,12 +233,12 @@ describe("SendReceiveCommand", () => {
         expect(response.success).toBe(false);
         expect(response.message).toContain("Invalid password");
 
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.TV_NOINTERACTION;
       });
 
       it("should work with --passwordenv option", async () => {
         process.env.TEST_SEND_PASSWORD = "env-password";
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -259,13 +259,13 @@ describe("SendReceiveCommand", () => {
         expect(response.success).toBe(true);
 
         delete process.env.TEST_SEND_PASSWORD;
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.TV_NOINTERACTION;
       });
     });
 
     describe("Email OTP Authentication (V2)", () => {
       it("should return error in non-interactive mode for email OTP", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -283,7 +283,7 @@ describe("SendReceiveCommand", () => {
         expect(response.message).toContain("Email verification required");
         expect(response.message).toContain("interactive mode");
 
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.TV_NOINTERACTION;
       });
 
       it("should handle email submission and OTP prompt flow", async () => {
@@ -699,7 +699,7 @@ describe("SendReceiveCommand", () => {
       expect(isConfiguredServer).toBe(true);
     });
 
-    it("trusts another Bitwarden region but does not treat it as the configured server", async () => {
+    it("trusts another TermiVault region but does not treat it as the configured server", async () => {
       // Configured for US cloud; this link is EU. No trust prompt is warranted, but the token must
       // still be minted at EU's identity server rather than at api.test-eu.example.com with a US token.
       const sendUrl = "https://vault.test-eu.example.com/#/send/abc123/key456";
@@ -998,7 +998,7 @@ describe("SendReceiveCommand", () => {
 
     afterEach(() => {
       stdoutSpy.mockRestore();
-      delete process.env.BW_NOINTERACTION;
+      delete process.env.TV_NOINTERACTION;
     });
 
     describe("configured-server isolation", () => {
@@ -1069,7 +1069,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("reports a rejected password", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
         receiveClient.request_send_access_token
           .mockRejectedValueOnce(
             expectedTokenError("invalid_request", "password_hash_b64_required"),
@@ -1084,7 +1084,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("requires a password when none is given non-interactively", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
         receiveClient.request_send_access_token.mockRejectedValueOnce(
           expectedTokenError("invalid_request", "password_hash_b64_required"),
         );
@@ -1133,7 +1133,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("refuses the email flow non-interactively", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.TV_NOINTERACTION = "true";
         receiveClient.request_send_access_token.mockRejectedValueOnce(
           expectedTokenError("invalid_request", "email_required"),
         );

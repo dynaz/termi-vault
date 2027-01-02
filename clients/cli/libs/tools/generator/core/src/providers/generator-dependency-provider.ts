@@ -1,6 +1,6 @@
 import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
 import { RestClient } from "@termivault/common/tools/integration/rpc";
-import { PasswordManagerClient } from "@bitwarden/sdk-internal";
+import { PasswordManagerClient } from "@termivault/sdk-internal";
 
 import { Randomizer } from "../abstractions";
 

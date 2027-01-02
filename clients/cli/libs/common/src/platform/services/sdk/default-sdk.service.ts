@@ -33,7 +33,7 @@ import {
   WrappedAccountCryptographicState,
   Kdf,
   V2UpgradeToken,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { ApiService } from "../../../abstractions/api.service";
 import { AccountInfo, AccountService } from "../../../auth/abstractions/account.service";

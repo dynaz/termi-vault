@@ -10,7 +10,7 @@ import {
   Send as SdkSend,
   SendId as SdkSendId,
   SendType as SdkSendType,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { asUuid, uuidAsString } from "../../../../platform/abstractions/sdk/sdk.service";
 import { Utils } from "../../../../platform/misc/utils";

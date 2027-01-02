@@ -1,4 +1,4 @@
-import { KeyRotationMethod, UpgradeTokenAction } from "@bitwarden/sdk-internal";
+import { KeyRotationMethod, UpgradeTokenAction } from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 import {
   TrustVerificationResult,

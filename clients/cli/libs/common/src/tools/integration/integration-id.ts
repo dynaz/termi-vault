@@ -9,5 +9,5 @@ export const IntegrationIds = [
   "simplelogin",
 ] as const;
 
-/** Identifies a vendor integrated into bitwarden */
+/** Identifies a vendor integrated into termivault */
 export type IntegrationId = Opaque<string, "IntegrationId">;

@@ -1,7 +1,7 @@
 import { firstValueFrom } from "rxjs";
 
 import { LogService } from "@termivault/logging";
-import { isKeyIdBackfillError } from "@bitwarden/sdk-internal";
+import { isKeyIdBackfillError } from "@termivault/sdk-internal";
 
 import { assertNonNullish } from "../../../auth/utils";
 import { SdkService } from "../../../platform/abstractions/sdk/sdk.service";

@@ -1,5 +1,5 @@
 import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
-import { SdkRandomNumberClient } from "@bitwarden/sdk-internal";
+import { SdkRandomNumberClient } from "@termivault/sdk-internal";
 
 import { Randomizer } from "../abstractions";
 import { WordOptions } from "../types";

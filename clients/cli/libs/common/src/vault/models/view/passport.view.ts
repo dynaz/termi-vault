@@ -1,6 +1,6 @@
 import { Jsonify } from "type-fest";
 
-import { PassportView as SdkPassportView } from "@bitwarden/sdk-internal";
+import { PassportView as SdkPassportView } from "@termivault/sdk-internal";
 
 import { ItemView } from "./item.view";
 

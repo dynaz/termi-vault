@@ -1,5 +1,5 @@
 import { asUuid } from "@termivault/common/platform/abstractions/sdk/sdk.service";
-import { ImportOptions, PasswordManagerClient, isImportError } from "@bitwarden/sdk-internal";
+import { ImportOptions, PasswordManagerClient, isImportError } from "@termivault/sdk-internal";
 
 import { toSdkCipherType } from "../sdk-cipher-type";
 import { toSdkCollectionType } from "../sdk-collection-type";

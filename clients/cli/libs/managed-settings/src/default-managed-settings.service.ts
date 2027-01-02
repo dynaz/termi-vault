@@ -1,6 +1,6 @@
 import { BehaviorSubject, defer, distinctUntilChanged, map, Observable } from "rxjs";
 
-import { ManagedSettingsClient, ManagementProfile } from "@bitwarden/sdk-internal";
+import { ManagedSettingsClient, ManagementProfile } from "@termivault/sdk-internal";
 
 import { ManagedSettingsService } from "./managed-settings.service";
 

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Runs the live-server end-to-end tests of bitwarden/sdk-internal (e2e/wasm) against vaultwarden.
+# Runs the live-server end-to-end tests of termivault/sdk-internal (e2e/wasm) against vaultwarden.
 #
 # Usage: tools/sdk-live-tests/run.sh --sdk-dir <path> [--skip-sdk-build] [--mode vectors|seeder] [-- <vitest args>]
 #
 # --skip-sdk-build uses the package already in the SDK's crates/bitwarden-wasm-internal/npm: an earlier build, or a
-# published @bitwarden/sdk-internal unpacked there.
+# published @termivault/sdk-internal unpacked there.
 #
 # The server is built with `unsafe_test_mode`, whose test seeder (src/api/test_seeder.rs) creates the test accounts.
 # - vectors: for SDK versions whose live tests log in to one given account. Every user test vector with a master
 #   password gets a fresh server, is seeded there with its vault, and the tests run on it (they rotate its keys).
-# - seeder: for SDK versions whose tests seed their own accounts through BW_LIVE_SEEDER_URL. One server, one run.
+# - seeder: for SDK versions whose tests seed their own accounts through TV_LIVE_SEEDER_URL. One server, one run.
 # The mode follows what the SDK's e2e/wasm/live/config.ts reads, unless --mode says otherwise. Arguments after `--` go
 # to vitest, e.g. `-- tests/user-crypto-management/rotate-user-keys.live.test.ts` to run one file.
 #
 # Every vector runs even after a failure; a summary follows, and the exit code is 1 if any failed. The server logs are
-# in <target dir>/sdk-live-tests/. BW_LIVE_CLIENT_VERSION defaults to 2026.10.1, the minimum for V2 accounts.
+# in <target dir>/sdk-live-tests/. TV_LIVE_CLIENT_VERSION defaults to 2026.10.1, the minimum for V2 accounts.
 #
 # Needs: Node.js >= 22.12, curl, python3, and to build the SDK its Rust toolchain with the wasm32-unknown-unknown target
 # and rust-src.
@@ -30,7 +30,7 @@ SEEDER_URL="${URL}/test/seeder"
 SEEDER_USERNAME="sdk-live-tests"
 SEEDER_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
 SKIP=3 # seed_vector.py's exit code for a vector the tests can't use
-export BW_LIVE_CLIENT_VERSION="${BW_LIVE_CLIENT_VERSION:-2026.10.1}"
+export TV_LIVE_CLIENT_VERSION="${TV_LIVE_CLIENT_VERSION:-2026.10.1}"
 
 SDK_DIR=""
 BUILD_SDK=1
@@ -49,10 +49,10 @@ done
 TESTS_DIR="${SDK_DIR}/e2e/wasm"
 [[ -f "${TESTS_DIR}/live/config.ts" ]] || { echo "${TESTS_DIR}/live/config.ts not found: no live tests in this SDK" >&2; exit 2; }
 if [[ -z "${MODE}" ]]; then
-  if grep -q BW_LIVE_SEEDER_URL "${TESTS_DIR}/live/config.ts"; then MODE=seeder; else MODE=vectors; fi
+  if grep -Eq "TV_LIVE_SEEDER_URL|BW_LIVE_SEEDER_URL" "${TESTS_DIR}/live/config.ts"; then MODE=seeder; else MODE=vectors; fi
 fi
 [[ "${MODE}" == vectors || "${MODE}" == seeder ]] || { echo "--mode must be vectors or seeder" >&2; exit 2; }
-echo "Mode: ${MODE}, client version ${BW_LIVE_CLIENT_VERSION}"
+echo "Mode: ${MODE}, client version ${TV_LIVE_CLIENT_VERSION}"
 
 (cd "${VW_DIR}" && cargo build --features sqlite,unsafe_test_mode)
 if [[ ${BUILD_SDK} -eq 1 ]]; then
@@ -114,7 +114,7 @@ stop_server() {
 }
 
 run_tests() {
-  (cd "${TESTS_DIR}" && BW_LIVE_SERVER_URL="${URL}" "$@" npm run test:live -- "${VITEST_ARGS[@]}")
+  (cd "${TESTS_DIR}" && BW_LIVE_SERVER_URL="${TV_LIVE_SERVER_URL:-$URL}" "$@" npm run test:live -- "${VITEST_ARGS[@]}")
 }
 
 results=()

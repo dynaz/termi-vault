@@ -1,7 +1,7 @@
 import { RangeWithDefault } from "@termivault/common/platform/misc/range-with-default";
 // eslint-disable-next-line no-restricted-imports
 import { Argon2KdfConfig, KdfConfig, KdfType, PBKDF2KdfConfig } from "@termivault/legacy-crypto";
-import { BitwardenPasswordProtectedFileFormat } from "@termivault/vault-export-core";
+import { TermiVaultPasswordProtectedFileFormat } from "@termivault/vault-export-core";
 
 /**
  * Floor for PBKDF2 iteration counts accepted on password-protected import files.
@@ -63,7 +63,7 @@ const ARGON2_IMPORT_PARALLELISM = new RangeWithDefault(
 
 /**
  * Builds the KDF configuration for a password-protected export, rejecting parameters outside the
- * range Bitwarden clients produce.
+ * range TermiVault clients produce.
  *
  * Import files come from wherever the user obtained them, so the parameters are attacker
  * controlled. Argon2 in particular allocates `kdfMemory` MiB up front, so an unbounded value is a
@@ -72,7 +72,7 @@ const ARGON2_IMPORT_PARALLELISM = new RangeWithDefault(
  * @returns the configuration, or `null` if any parameter is out of bounds or the KDF type is unknown.
  */
 export function kdfConfigFromPasswordProtectedExport(
-  jdoc: BitwardenPasswordProtectedFileFormat,
+  jdoc: TermiVaultPasswordProtectedFileFormat,
 ): KdfConfig | null {
   switch (jdoc.kdfType) {
     case KdfType.PBKDF2_SHA256:

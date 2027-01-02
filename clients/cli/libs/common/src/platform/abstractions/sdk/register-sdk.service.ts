@@ -1,6 +1,6 @@
 import { Observable } from "rxjs";
 
-import { BitwardenClient, Uuid } from "@bitwarden/sdk-internal";
+import { TermiVaultClient, Uuid } from "@termivault/sdk-internal";
 
 import { UserId } from "../../../types/guid";
 import { Rc } from "../../misc/reference-counting/rc";
@@ -52,5 +52,5 @@ export abstract class RegisterSdkService {
    *
    * @param userId The user id for which to retrieve the client
    */
-  abstract registerClient$(userId: UserId): Observable<Rc<BitwardenClient>>;
+  abstract registerClient$(userId: UserId): Observable<Rc<TermiVaultClient>>;
 }

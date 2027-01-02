@@ -12,7 +12,7 @@ import {
   EncString,
   MasterPasswordUnlockData as SdkMasterPasswordUnlockData,
   MasterPasswordAuthenticationData as SdkMasterPasswordAuthenticationData,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 /**
  * The Base64-encoded master password authentication hash, that is sent to the server for authentication.

@@ -2,7 +2,7 @@ import { Jsonify } from "type-fest";
 
 import { assertNonNullish } from "@termivault/common/auth/utils";
 import { RangeWithDefault } from "@termivault/common/platform/misc/range-with-default";
-import { Kdf } from "@bitwarden/sdk-internal";
+import { Kdf } from "@termivault/sdk-internal";
 
 import { KdfType } from "../enums/kdf-type.enum";
 

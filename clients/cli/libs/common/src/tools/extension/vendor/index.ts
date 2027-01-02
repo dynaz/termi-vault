@@ -1,7 +1,7 @@
 import { deepFreeze } from "../../util";
 
 import { AddyIo, AddyIoExtensions } from "./addyio";
-import { Bitwarden } from "./bitwarden";
+import { TermiVault } from "./termivault";
 import { DuckDuckGo, DuckDuckGoExtensions } from "./duckduckgo";
 import { Fastmail, FastmailExtensions } from "./fastmail";
 import { ForwardEmail, ForwardEmailExtensions } from "./forwardemail";
@@ -10,7 +10,7 @@ import { SimpleLogin, SimpleLoginExtensions } from "./simplelogin";
 
 export const Vendors = deepFreeze([
   AddyIo,
-  Bitwarden,
+  TermiVault,
   DuckDuckGo,
   Fastmail,
   ForwardEmail,

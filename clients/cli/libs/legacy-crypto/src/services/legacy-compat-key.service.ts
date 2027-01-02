@@ -12,7 +12,7 @@ import { OrgKey, UserKey, MasterKey, ProviderKey } from "@termivault/common/type
 // Type-only: @termivault/key-management re-exports this package, so a value import would be circular.
 import type { KdfConfigService, KeyService } from "@termivault/key-management";
 import { LogService, measured, PerfTrackGroup } from "@termivault/logging";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 
 import { CryptoFunctionService } from "../abstractions/crypto-function.service";
 import { EncryptService } from "../abstractions/encrypt.service";

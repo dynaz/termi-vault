@@ -1,0 +1,35 @@
+{
+  "name": "@termivault/sdk-internal",
+  "version": "0.2.0-main.1277",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dynaz/termi-vault.git"
+  },
+  "files": [
+    "termivault_wasm_internal_bg.js",
+    "termivault_wasm_internal_bg.wasm.d.ts",
+    "termivault_wasm_internal_bg.wasm.js",
+    "termivault_wasm_internal_bg.wasm",
+    "termivault_wasm_internal_bg.mvp.wasm.d.ts",
+    "termivault_wasm_internal_bg.mvp.wasm",
+    "termivault_wasm_internal.d.ts",
+    "termivault_wasm_internal.js",
+    "index.js",
+    "node/termivault_wasm_internal_bg.wasm.d.ts",
+    "node/termivault_wasm_internal_bg.wasm",
+    "node/termivault_wasm_internal.d.ts",
+    "node/termivault_wasm_internal.js",
+    "VERSION"
+  ],
+  "main": "node/termivault_wasm_internal.js",
+  "module": "index.js",
+  "types": "termivault_wasm_internal.d.ts",
+  "scripts": {},
+  "sideEffects": [
+    "./termivault_wasm_internal.js"
+  ],
+  "dependencies": {
+    "type-fest": "^5.0.0"
+  }
+}

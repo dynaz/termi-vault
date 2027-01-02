@@ -16,7 +16,7 @@ import {
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
 import { measured, PerfTrackGroup } from "@termivault/logging";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 
 import { AccountService } from "../../../auth/abstractions/account.service";
 import { DeviceResponse } from "../../../auth/abstractions/devices/responses/device.response";

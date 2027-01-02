@@ -6,7 +6,7 @@ import {
   PasswordReuseMap,
   CipherRiskResult,
   CipherId as SdkCipherId,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { SdkService, asUuid } from "../../platform/abstractions/sdk/sdk.service";
 import { UserId, CipherId } from "../../types/guid";

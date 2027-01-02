@@ -10,7 +10,7 @@ import { DriversLicenseView } from "@termivault/common/vault/models/view/drivers
 import { FieldView } from "@termivault/common/vault/models/view/field.view";
 import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
 import { PassportView } from "@termivault/common/vault/models/view/passport.view";
-import { import_ssh_key, SshKeyView } from "@bitwarden/sdk-internal";
+import { import_ssh_key, SshKeyView } from "@termivault/sdk-internal";
 
 import { ImportResult } from "../../models/import-result";
 import { Importer } from "../importer";
@@ -85,7 +85,7 @@ export class KeeperJsonImporter extends KeeperImporter implements Importer {
           this.importPassport(record, cipher, useNewDedicatedTypes);
           break;
         case "sshKeys":
-          // In Bitwarden the ssh key is supposed to be valid.
+          // In TermiVault the ssh key is supposed to be valid.
           // So we only set the type if we can actually import a key.
           if (!this.importSshKey(record, cipher)) {
             // Otherwise, fallback to secure note
@@ -715,7 +715,7 @@ export class KeeperJsonImporter extends KeeperImporter implements Importer {
   }
 
   private sanitizeFolderName(name: string): string {
-    // `\` and `/` are reserved characters in Bitwarden, but valid in Keeper, replace them with `-`.
+    // `\` and `/` are reserved characters in TermiVault, but valid in Keeper, replace them with `-`.
     return name.replaceAll("\\\\", "-").replaceAll("/", "-");
   }
 }

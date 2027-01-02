@@ -13,18 +13,18 @@ import { LogService } from "../../abstractions/log.service";
 import { FileUploadType } from "../../enums";
 
 import { AzureFileUploadService } from "./azure-file-upload.service";
-import { BitwardenFileUploadService } from "./bitwarden-file-upload.service";
+import { TermiVaultFileUploadService } from "./termivault-file-upload.service";
 
 export class FileUploadService implements FileUploadServiceAbstraction {
   private azureFileUploadService: AzureFileUploadService;
-  private bitwardenFileUploadService: BitwardenFileUploadService;
+  private termivaultFileUploadService: TermiVaultFileUploadService;
 
   constructor(
     protected logService: LogService,
     apiService: ApiService,
   ) {
     this.azureFileUploadService = new AzureFileUploadService(logService, apiService);
-    this.bitwardenFileUploadService = new BitwardenFileUploadService();
+    this.termivaultFileUploadService = new TermiVaultFileUploadService();
   }
 
   async upload(
@@ -37,7 +37,7 @@ export class FileUploadService implements FileUploadServiceAbstraction {
     try {
       switch (uploadData.fileUploadType) {
         case FileUploadType.Direct:
-          await this.bitwardenFileUploadService.upload(
+          await this.termivaultFileUploadService.upload(
             fileName.encryptedString,
             encryptedFileData,
             (fd) => fileUploadMethods.postDirect(fd),

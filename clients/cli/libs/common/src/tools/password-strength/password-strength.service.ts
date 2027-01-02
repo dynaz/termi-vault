@@ -29,9 +29,9 @@ export class PasswordStrengthService implements PasswordStrengthServiceAbstracti
       return null;
     }
     const globalUserInputs = [
-      "bitwarden",
-      "bit",
-      "warden",
+      "termivault",
+      "termi",
+      "vault",
       ...(userInputs ?? []),
       ...this.emailToUserInputs(emailInput),
     ];

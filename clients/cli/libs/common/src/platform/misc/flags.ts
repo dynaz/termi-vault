@@ -13,7 +13,7 @@ export type SharedDevFlags = {
   configRetrievalIntervalMs: number;
   showRiskInsightsDebug: boolean;
   fillAssistDevTools: boolean;
-  useBitwardenAutofillAttributes: boolean;
+  useTermiVaultAutofillAttributes: boolean;
   testPhishingUrls: string[];
   /** Nested settings object standing in for a device-management profile the host cannot supply. */
   managedSettingsDevSource?: Record<string, unknown>;

@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { UserId } from "../../types/guid";
 
 /**
- * Holds state that represents a user's account with Bitwarden.
+ * Holds state that represents a user's account with TermiVault.
  * Any additions here should be added to the equality check in the AccountService
  * to ensure that emissions are done on every change.
  *

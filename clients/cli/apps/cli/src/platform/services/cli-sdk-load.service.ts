@@ -1,6 +1,6 @@
 import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
 import { importSdkWasm } from "@termivault/common/platform/services/sdk/wasm-simd";
-import * as sdk from "@bitwarden/sdk-internal";
+import * as sdk from "@termivault/sdk-internal";
 
 export class CliSdkLoadService extends SdkLoadService {
   async load(): Promise<void> {

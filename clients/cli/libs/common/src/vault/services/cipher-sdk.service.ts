@@ -9,7 +9,7 @@ import {
   CreatedAttachment,
   DecryptCipherResult,
   isEditCipherError,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { LogService } from "../../platform/abstractions/log.service";
 import { SdkService, asUuid } from "../../platform/abstractions/sdk/sdk.service";

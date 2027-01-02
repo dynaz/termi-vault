@@ -14,7 +14,7 @@ import {
   BankAccountView as SdkBankAccountView,
   PassportView as SdkPassportView,
   DriversLicenseView as SdkDriversLicenseView,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { ImportResult } from "../../models/import-result";
 import { BaseImporter } from "../base-importer";

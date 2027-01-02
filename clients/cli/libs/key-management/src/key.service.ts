@@ -49,7 +49,7 @@ import {
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
 import { measured, PerfTrackGroup } from "@termivault/logging";
-import { UnsignedSharedKey, WrappedAccountCryptographicState } from "@bitwarden/sdk-internal";
+import { UnsignedSharedKey, WrappedAccountCryptographicState } from "@termivault/sdk-internal";
 
 import {
   CipherDecryptionKeys,

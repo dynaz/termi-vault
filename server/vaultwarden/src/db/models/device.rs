@@ -72,7 +72,7 @@ impl Device {
         crypto::encode_random_bytes::<64>(&BASE64URL)
     }
 
-    /// The last time this device logged in or refreshed its token, Bitwarden's `LastActivityDate`. The clients
+    /// The last time this device logged in or refreshed its token, TermiVault's `LastActivityDate`. The clients
     /// show it as "Recently active" and sort the device list by it. `updated_at` is set when the device is created,
     /// on every login and token refresh, and when the device registers a push token, so it serves as the same
     /// timestamp, as it already does for the admin panel's "Last active".

@@ -7,30 +7,26 @@ import { CipherService } from "@termivault/common/vault/abstractions/cipher.serv
 import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import {
-  Argon2KdfConfig,
   EncryptService,
   EncString,
   KdfConfig,
-  KdfType,
   KeyGenerationService,
-  PBKDF2KdfConfig,
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
 import {
-  BitwardenJsonExport,
-  BitwardenPasswordProtectedFileFormat,
+  TermiVaultJsonExport,
+  TermiVaultPasswordProtectedFileFormat,
   isPasswordProtected,
 } from "@termivault/vault-export-core";
 
 import { ImportResult } from "../../models/import-result";
-import { ImportResultErrorKey, ImportUpgradeResult } from "../../models/import-upgrade-result";
 import { Importer } from "../importer";
 
-import { UpgradeBitwardenEncryptedJsonImporter } from "./upgrade-bitwarden-encrypted-json-importer";
+import { TermiVaultEncryptedJsonImporter } from "./termivault-encrypted-json-importer";
+import { kdfConfigFromPasswordProtectedExport } from "./password-protected-kdf-config";
 
-// TODO: remove once pm-35053-import-upgrade is retired
-export class UpgradeBitwardenPasswordProtectedImporter
-  extends UpgradeBitwardenEncryptedJsonImporter
+export class TermiVaultPasswordProtectedImporter
+  extends TermiVaultEncryptedJsonImporter
   implements Importer
 {
   private key: SymmetricCryptoKey;
@@ -49,8 +45,8 @@ export class UpgradeBitwardenPasswordProtectedImporter
   }
 
   async parse(data: string): Promise<ImportResult> {
-    const result = new ImportUpgradeResult();
-    const parsedData: BitwardenPasswordProtectedFileFormat | BitwardenJsonExport = JSON.parse(data);
+    const result = new ImportResult();
+    const parsedData: TermiVaultPasswordProtectedFileFormat | TermiVaultJsonExport = JSON.parse(data);
 
     if (!parsedData) {
       result.success = false;
@@ -66,12 +62,19 @@ export class UpgradeBitwardenPasswordProtectedImporter
       return result;
     }
 
+    // Bound the attacker-controlled KDF parameters before any key derivation allocates for them.
+    const kdfConfig = kdfConfigFromPasswordProtectedExport(parsedData);
+    if (kdfConfig == null) {
+      result.success = false;
+      result.errorMessage = this.i18nService.t("importUnsupportedKdfSettings");
+      return result;
+    }
+
     // File is password-protected
     const password = await this.promptForPassword_callback();
-    if (!(await this.checkPassword(parsedData, password))) {
+    if (!(await this.checkPassword(parsedData, password, kdfConfig))) {
       result.success = false;
       result.errorMessage = this.i18nService.t("invalidFilePassword");
-      result.errorKey = ImportResultErrorKey.InvalidFilePassword;
       return result;
     }
 
@@ -81,17 +84,13 @@ export class UpgradeBitwardenPasswordProtectedImporter
   }
 
   private async checkPassword(
-    jdoc: BitwardenPasswordProtectedFileFormat,
+    jdoc: TermiVaultPasswordProtectedFileFormat,
     password: string,
+    kdfConfig: KdfConfig,
   ): Promise<boolean> {
     if (this.isNullOrWhitespace(password)) {
       return false;
     }
-
-    const kdfConfig: KdfConfig =
-      jdoc.kdfType === KdfType.PBKDF2_SHA256
-        ? new PBKDF2KdfConfig(jdoc.kdfIterations)
-        : new Argon2KdfConfig(jdoc.kdfIterations, jdoc.kdfMemory, jdoc.kdfParallelism);
 
     this.key = await this.keyGenerationService.deriveVaultExportKey(password, jdoc.salt, kdfConfig);
 
@@ -105,16 +104,16 @@ export class UpgradeBitwardenPasswordProtectedImporter
     }
   }
 
-  private cannotParseFile(jdoc: BitwardenPasswordProtectedFileFormat): boolean {
+  /**
+   * Checks the fields that are not KDF parameters; those are validated by
+   * {@link kdfConfigFromPasswordProtectedExport}.
+   */
+  private cannotParseFile(jdoc: TermiVaultPasswordProtectedFileFormat): boolean {
     return (
       !jdoc ||
       !jdoc.encrypted ||
       !jdoc.passwordProtected ||
       !jdoc.salt ||
-      !jdoc.kdfIterations ||
-      typeof jdoc.kdfIterations !== "number" ||
-      jdoc.kdfType == null ||
-      KdfType[jdoc.kdfType] == null ||
       !jdoc.encKeyValidation_DO_NOT_EDIT ||
       !jdoc.data
     );

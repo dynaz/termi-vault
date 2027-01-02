@@ -40,7 +40,7 @@ static ANON_PUSH_DEVICE: LazyLock<Device> = LazyLock::new(|| {
     }
 });
 
-// The max file size allowed by Bitwarden clients and add an extra 5% to avoid issues
+// The max file size allowed by TermiVault clients and add an extra 5% to avoid issues
 pub(crate) const SIZE_525_MB: i64 = 550_502_400;
 
 pub fn routes() -> Vec<rocket::Route> {
@@ -320,7 +320,7 @@ async fn post_send_file_v2(data: Json<SendData>, headers: Headers, conn: DbConn)
 }
 
 #[derive(Deserialize)]
-#[expect(non_snake_case, reason = "Bitwarden clients use this format")]
+#[expect(non_snake_case, reason = "TermiVault clients use this format")]
 pub struct SendFileData {
     id: SendFileId,
     size: u64,

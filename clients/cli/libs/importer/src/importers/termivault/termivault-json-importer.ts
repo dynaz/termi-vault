@@ -7,10 +7,10 @@ import {
 } from "@termivault/common/models/export";
 import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import {
-  BitwardenJsonExport,
-  BitwardenUnEncryptedIndividualJsonExport,
-  BitwardenUnEncryptedJsonExport,
-  BitwardenUnEncryptedOrgJsonExport,
+  TermiVaultJsonExport,
+  TermiVaultUnEncryptedIndividualJsonExport,
+  TermiVaultUnEncryptedJsonExport,
+  TermiVaultUnEncryptedOrgJsonExport,
   isOrgUnEncrypted,
   isUnencrypted,
 } from "@termivault/vault-export-core";
@@ -19,13 +19,13 @@ import { ImportResult } from "../../models/import-result";
 import { BaseImporter } from "../base-importer";
 import { Importer } from "../importer";
 
-export class BitwardenJsonImporter extends BaseImporter implements Importer {
+export class TermiVaultJsonImporter extends BaseImporter implements Importer {
   protected constructor(logService: LogService) {
     super(logService);
   }
 
   async parse(data: string): Promise<ImportResult> {
-    const results: BitwardenJsonExport = JSON.parse(data);
+    const results: TermiVaultJsonExport = JSON.parse(data);
     if (results == null || results.items == null) {
       const result = new ImportResult();
       result.success = false;
@@ -33,12 +33,12 @@ export class BitwardenJsonImporter extends BaseImporter implements Importer {
     }
 
     if (!isUnencrypted(results)) {
-      throw new Error("Data is encrypted. Use BitwardenEncryptedJsonImporter instead.");
+      throw new Error("Data is encrypted. Use TermiVaultEncryptedJsonImporter instead.");
     }
     return await this.parseDecrypted(results);
   }
 
-  private async parseDecrypted(results: BitwardenUnEncryptedJsonExport): Promise<ImportResult> {
+  private async parseDecrypted(results: TermiVaultUnEncryptedJsonExport): Promise<ImportResult> {
     const importResult = new ImportResult();
 
     const groupingsMap = isOrgUnEncrypted(results)
@@ -83,7 +83,7 @@ export class BitwardenJsonImporter extends BaseImporter implements Importer {
   }
 
   private async parseFolders(
-    data: BitwardenUnEncryptedIndividualJsonExport,
+    data: TermiVaultUnEncryptedIndividualJsonExport,
     importResult: ImportResult,
   ): Promise<Map<string, number>> {
     const groupingsMap = new Map<string, number>();
@@ -102,7 +102,7 @@ export class BitwardenJsonImporter extends BaseImporter implements Importer {
   }
 
   private async parseCollections(
-    data: BitwardenUnEncryptedOrgJsonExport,
+    data: TermiVaultUnEncryptedOrgJsonExport,
     importResult: ImportResult,
   ): Promise<Map<string, number>> {
     const groupingsMap = new Map<string, number>();

@@ -65,19 +65,25 @@ vendor account credentials fail the build review.
 
 ## Remaining upstream references
 
-These Bitwarden mentions stay after the TermiVault debrand:
+These Bitwarden mentions stay because they are legal text, real upstream
+locations, compatibility checks, or compiled SDK ABI:
 
-- License, copyright, and trademark notices in `LICENSE`, `clients/cli/LICENSE.txt`,
-  `clients/cli/LICENSE_BITWARDEN.txt`, and package copyright lines.
-- Source provenance in inventory, architecture, validation, and retained
-  upstream Vaultwarden README/SECURITY/THREAT_MODEL documents.
-- Protocol and compatibility identifiers: `Bitwarden-Client-*` headers,
-  `@bitwarden/sdk-internal`,
-  import format names such as `Bitwarden (json)`, hash preset `bitwarden`,
-  icon-service option `bitwarden`, official mobile push relay hosts, CLI
-  `BW_*` environment variables, and the `bw.js` build artifact name.
-- Third-party help and export URLs on `bitwarden.com` used as migration or
-  vendor documentation links.
+- License, copyright, trademark, and non-affiliation notices in `LICENSE`,
+  `clients/cli/LICENSE.txt`, `clients/cli/LICENSE_BITWARDEN.txt`, the
+  Chocolatey copyright line, and the README/store non-affiliation sentences.
+- Source provenance URLs that identify real upstream repositories, including
+  `github.com/bitwarden` and the published npm package URL.
+- Vendor-host rejection for `bitwarden.com`, `bitwarden.net`, and
+  `bitwarden.eu`, plus historical Fill Assist URLs those policies still
+  recognize.
+- Compiled SDK ABI fields `bitwardenClientVersion` and
+  `bitwardenPackageType`, wasm-bindgen symbols, and the compiled WASM header
+  strings. The vendored JS glue rewrites those request headers to
+  `TermiVault-Client-*` before fetch. The backend still accepts the compiled
+  header names as a fallback.
+- The HKDF info string `bitwarden-send`, which existing Send keys depend on.
+- The external SDK live-test suite still reads `BW_LIVE_*`. Our runner uses
+  `TV_LIVE_*` and maps those values onto the suite's required names.
 - The resource rebranding toolkit and its tests, which take Bitwarden-branded
   upstream resources as input.
 

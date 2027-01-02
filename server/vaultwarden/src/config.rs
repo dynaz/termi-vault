@@ -582,12 +582,12 @@ make_config! {
         /// Enable push notifications
         push_enabled:           bool,   false,  def,    false;
         /// Push relay uri
-        push_relay_uri:         String, false,  def,    "https://push.bitwarden.com".to_owned();
+        push_relay_uri:         String, false,  def,    "https://push.termivault.invalid".to_owned();
         /// Push identity uri
-        push_identity_uri:      String, false,  def,    "https://identity.bitwarden.com".to_owned();
-        /// Installation id |> The installation id from https://bitwarden.com/host
+        push_identity_uri:      String, false,  def,    "https://identity.termivault.invalid".to_owned();
+        /// Installation id |> The installation id from the TermiVault push installation
         push_installation_id:   Pass,   false,  def,    String::new();
-        /// Installation key |> The installation key from https://bitwarden.com/host
+        /// Installation key |> The installation key from the TermiVault push installation
         push_installation_key:  Pass,   false,  def,    String::new();
     },
     jobs {
@@ -741,7 +741,7 @@ make_config! {
         /// client IP is the rightmost address that isn't a trusted proxy, so list every proxy in the chain.
         /// "local" also trusts 6to4, Teredo and local-use NAT64 addresses, which can carry clients from anywhere.
         ip_header_trusted_proxies: String, true, def,    "local".to_owned();
-        /// Icon service |> The predefined icon services are: internal, bitwarden, duckduckgo, google.
+        /// Icon service |> The predefined icon services are: internal, termivault, duckduckgo, google.
         /// To specify a custom icon service, set a URL template with exactly one instance of `{}`,
         /// which is replaced with the domain. For example: `https://icon.example.com/domain/{}`.
         /// `internal` refers to Vaultwarden's built-in icon fetching implementation. If an external
@@ -1158,7 +1158,7 @@ fn validate_config(cfg: &ConfigItems, on_update: bool) -> Result<(), Error> {
             "Misconfigured Push Notification service\n\
             ########################################################################################\n\
             # It looks like you enabled Push Notification feature, but didn't configure it         #\n\
-            # properly. Make sure the installation id and key from https://bitwarden.com/host are  #\n\
+            # properly. Make sure the installation id and key from the TermiVault push installation are  #\n\
             # added to your configuration.                                                         #\n\
             ########################################################################################\n"
         )
@@ -1335,7 +1335,7 @@ fn validate_config(cfg: &ConfigItems, on_update: bool) -> Result<(), Error> {
     // Check if the icon service is valid
     let icon_service = cfg.icon_service.as_str();
     match icon_service {
-        "internal" | "bitwarden" | "duckduckgo" | "google" => (),
+        "internal" | "termivault" | "duckduckgo" | "google" => (),
         _ => {
             if !icon_service.starts_with("http") {
                 err!(format!("Icon service URL `{icon_service}` must start with \"http\""))
@@ -1523,7 +1523,7 @@ fn generate_sso_callback_path(domain: &str) -> String {
 fn generate_icon_service_url(icon_service: &str) -> String {
     match icon_service {
         "internal" => String::new(),
-        "bitwarden" => "https://icons.bitwarden.net/{}/icon.png".to_owned(),
+        "termivault" => String::new(),
         "duckduckgo" => "https://icons.duckduckgo.com/ip3/{}.ico".to_owned(),
         "google" => "https://www.google.com/s2/favicons?domain={}&sz=32".to_owned(),
         _ => icon_service.to_owned(),

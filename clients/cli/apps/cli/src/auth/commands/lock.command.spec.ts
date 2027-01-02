@@ -23,7 +23,7 @@ describe("LockCommand", () => {
   let lockCommand: LockCommand;
 
   beforeEach(() => {
-    process.env.BW_SESSION = validSessionKey;
+    process.env.TV_SESSION = validSessionKey;
 
     lockService = mock<LockService>();
     logService = mock<LogService>();
@@ -39,7 +39,7 @@ describe("LockCommand", () => {
   });
 
   afterEach(() => {
-    delete process.env.BW_SESSION;
+    delete process.env.TV_SESSION;
   });
 
   it("locks the active user", async () => {
@@ -48,10 +48,10 @@ describe("LockCommand", () => {
     expect(lockService.lock).toHaveBeenCalledWith(userId, LockSource.Manual);
   });
 
-  it("removes BW_SESSION from the environment", async () => {
+  it("removes TV_SESSION from the environment", async () => {
     await lockCommand.run();
 
-    expect("BW_SESSION" in process.env).toBe(false);
+    expect("TV_SESSION" in process.env).toBe(false);
   });
 
   it("leaves secure storage with no session key to decode", async () => {

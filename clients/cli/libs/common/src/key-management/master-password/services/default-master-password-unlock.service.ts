@@ -1,7 +1,7 @@
 import { firstValueFrom } from "rxjs";
 
 import { LogService } from "@termivault/logging";
-import { isCryptoError } from "@bitwarden/sdk-internal";
+import { isCryptoError } from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 
 import { UserKey } from "../../../types/key";

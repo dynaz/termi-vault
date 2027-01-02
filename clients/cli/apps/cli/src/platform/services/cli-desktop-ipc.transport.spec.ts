@@ -6,7 +6,7 @@ import { PassThrough } from "stream";
 import { mock } from "jest-mock-extended";
 
 import { LogService } from "@termivault/common/platform/abstractions/log.service";
-import { IncomingMessage, OutgoingMessage } from "@bitwarden/sdk-internal";
+import { IncomingMessage, OutgoingMessage } from "@termivault/sdk-internal";
 
 import { CliDesktopIpcTransport, encodeNativeMessagingFrame } from "./cli-desktop-ipc.transport";
 
@@ -65,7 +65,7 @@ describe("CliDesktopIpcTransport", () => {
 
     expect(written).toHaveLength(1);
     expect(JSON.parse(written[0].subarray(4).toString("utf8"))).toEqual({
-      type: "bitwarden-ipc-message",
+      type: "termivault-ipc-message",
       message: {
         destination: "DesktopRenderer",
         payload: [1, 2, 3],
@@ -124,11 +124,11 @@ describe("CliDesktopIpcTransport", () => {
       transport as unknown as { processIncomingData(data: Buffer): void }
     ).processIncomingData.bind(transport);
     const first = encodeNativeMessagingFrame({
-      type: "bitwarden-ipc-message",
+      type: "termivault-ipc-message",
       message: { destination: "DesktopRenderer", payload: [1], topic: "first" },
     });
     const second = encodeNativeMessagingFrame({
-      type: "bitwarden-ipc-message",
+      type: "termivault-ipc-message",
       message: { destination: "DesktopRenderer", payload: [2], topic: "second" },
     });
 

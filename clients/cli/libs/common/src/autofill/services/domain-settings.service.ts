@@ -175,7 +175,7 @@ export abstract class DomainSettingsService {
 
   /**
    * The effective fill assist rules-feed URL, in priority order: org policy's
-   * custom URL (if it differs from the Bitwarden default) → server config's
+   * custom URL (if it differs from the TermiVault default) → server config's
    * URL. Emits `undefined` when neither source supplies a URL. When defined,
    * always ends with a trailing slash.
    */

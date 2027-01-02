@@ -1,4 +1,4 @@
-import { SendAccessTokenApiErrorResponse } from "@bitwarden/sdk-internal";
+import { SendAccessTokenApiErrorResponse } from "@termivault/sdk-internal";
 
 export type InvalidGrant = Extract<SendAccessTokenApiErrorResponse, { error: "invalid_grant" }>;
 

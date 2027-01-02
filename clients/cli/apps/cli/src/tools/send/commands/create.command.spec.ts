@@ -371,7 +371,7 @@ describe("SendCreateCommand", () => {
           type: PolicyType.SendControls,
           data: {
             whoCanAccess: WhoCanAccessType.SpecificPeople,
-            allowedDomains: "bitwarden.com",
+            allowedDomains: "termivault.com",
           },
         } as any as Policy,
       ]),
@@ -393,7 +393,7 @@ describe("SendCreateCommand", () => {
     const response = await command.run(requestJson, {});
     expect(response.success).toEqual(false);
     expect(response.message).toEqual(
-      "Organization policy restricts email domains. The following emails are not allowed: user@badguys.com. Allowed domains: bitwarden.com.",
+      "Organization policy restricts email domains. The following emails are not allowed: user@badguys.com. Allowed domains: termivault.com.",
     );
   });
 

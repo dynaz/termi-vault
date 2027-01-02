@@ -119,20 +119,20 @@ export const BrowserClientVendors = {
 
 export const BrowserShortcutsUris = {
   Chrome: "chrome://extensions/shortcuts",
-  Firefox: "https://bitwarden.com/help/keyboard-shortcuts",
+  Firefox: "https://vault.termivault.invalid/help",
   Opera: "opera://extensions/shortcuts",
   Edge: "edge://extensions/shortcuts",
   Vivaldi: "vivaldi://extensions/shortcuts",
-  Unknown: "https://bitwarden.com/help/keyboard-shortcuts",
+  Unknown: "https://vault.termivault.invalid/help",
 } as const;
 
 export const DisablePasswordManagerUris = {
   Chrome: "chrome://password-manager/settings",
-  Firefox: "https://bitwarden.com/help/disable-browser-autofill/",
+  Firefox: "https://vault.termivault.invalid/help",
   Opera: "opera://settings/autofill",
   Edge: "edge://settings/autofill/passwords/settings",
   Vivaldi: "vivaldi://settings/autofill",
-  Unknown: "https://bitwarden.com/help/disable-browser-autofill/",
+  Unknown: "https://vault.termivault.invalid/help",
 } as const;
 
 export const ExtensionCommand = {

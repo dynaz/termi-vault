@@ -134,7 +134,7 @@ export class CliPlatformUtilsService implements PlatformUtilsService {
   }
 
   isDev(): boolean {
-    return process.env.BWCLI_ENV === "development";
+    return process.env.TVCLI_ENV === "development";
   }
 
   isSelfHost(): boolean {

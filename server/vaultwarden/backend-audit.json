@@ -18,7 +18,7 @@
     "selected_sdk_dependency_references": [
       {
         "project": "src/Core/Core.csproj",
-        "package": "Bitwarden.Server.Sdk.PasswordHashing",
+        "package": "TermiVault.Server.Sdk.PasswordHashing",
         "version": "[0.1.0]"
       },
       {

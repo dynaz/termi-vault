@@ -1,6 +1,6 @@
 import { distinctUntilChanged, Observable } from "rxjs";
 
-import { WrappedAccountCryptographicState } from "@bitwarden/sdk-internal";
+import { WrappedAccountCryptographicState } from "@termivault/sdk-internal";
 import { StateProvider } from "@termivault/state";
 import { UserId } from "@termivault/user-core";
 

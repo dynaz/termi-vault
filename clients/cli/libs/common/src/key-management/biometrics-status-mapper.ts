@@ -3,7 +3,7 @@
 
 // eslint-disable-next-line no-restricted-imports
 import { BiometricsStatus } from "@termivault/key-management";
-import { BiometricsStatus as SdkBiometricsStatus } from "@bitwarden/sdk-internal";
+import { BiometricsStatus as SdkBiometricsStatus } from "@termivault/sdk-internal";
 
 export function toSdkBiometricsStatus(status: BiometricsStatus): SdkBiometricsStatus {
   switch (status) {

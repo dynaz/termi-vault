@@ -1,4 +1,4 @@
-import { type FlightRecorderClient, LogLevel as SdkLogLevel } from "@bitwarden/sdk-internal";
+import { type FlightRecorderClient, LogLevel as SdkLogLevel } from "@termivault/sdk-internal";
 
 import { LogLevel } from "./log-level";
 import { LogRecorder } from "./log-recorder";
@@ -12,7 +12,7 @@ const MAX_QUEUE = 1000;
  *
  * Read at call time: `libs/common` re-exports the `@termivault/logging` barrel, so touching
  * the SDK enum during module evaluation breaks every spec that stubs
- * `@bitwarden/sdk-internal` with a partial mock.
+ * `@termivault/sdk-internal` with a partial mock.
  */
 function toSdkLevel(level: LogLevel): SdkLogLevel {
   switch (level) {
