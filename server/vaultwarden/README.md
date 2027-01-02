@@ -1,6 +1,6 @@
 ![Vaultwarden Logo](./resources/vaultwarden-logo-auto.svg)
 
-An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with [official Bitwarden clients](https://bitwarden.com/download/) [[disclaimer](#disclaimer)], perfect for self-hosted deployment where running the official resource-heavy service might not be ideal.
+An alternative server implementation of the TermiVault Client API, written in Rust and compatible with [official TermiVault clients](https://bitwarden.com/download/) [[disclaimer](#disclaimer)], perfect for self-hosted deployment where running the official resource-heavy service might not be ideal.
 
 ---
 
@@ -22,35 +22,35 @@ An alternative server implementation of the Bitwarden Client API, written in Rus
 [![Discourse Discussions](https://img.shields.io/discourse/topics?server=https%3A%2F%2Fvaultwarden.discourse.group%2F&style=flat-square&logo=discourse&color=953B00)](https://vaultwarden.discourse.group/)
 
 > [!IMPORTANT]
-> **When using this server, please report any bugs or suggestions directly to us (see [Get in touch](#get-in-touch)), regardless of whatever clients you are using (mobile, desktop, browser...). DO NOT use the official Bitwarden support channels.**
+> **When using this server, please report any bugs or suggestions directly to us (see [Get in touch](#get-in-touch)), regardless of whatever clients you are using (mobile, desktop, browser...). DO NOT use the official TermiVault support channels.**
 
 <br>
 
 ## Features
 
-A nearly complete implementation of the Bitwarden Client API is provided, including:
+A nearly complete implementation of the TermiVault Client API is provided, including:
 
- * [Personal Vault](https://bitwarden.com/help/managing-items/)
- * [Send](https://bitwarden.com/help/about-send/)
- * [Attachments](https://bitwarden.com/help/attachments/)
- * [Website icons](https://bitwarden.com/help/website-icons/)
- * [Personal API Key](https://bitwarden.com/help/personal-api-key/)
- * [Organizations](https://bitwarden.com/help/getting-started-organizations/)
-   - [Collections](https://bitwarden.com/help/about-collections/),
-     [Password Sharing](https://bitwarden.com/help/sharing/),
-     [Member Roles](https://bitwarden.com/help/user-types-access-control/),
-     [Groups](https://bitwarden.com/help/about-groups/),
-     [Event Logs](https://bitwarden.com/help/event-logs/),
-     [Admin Password Reset](https://bitwarden.com/help/admin-reset/),
-     [Directory Connector](https://bitwarden.com/help/directory-sync/),
-     [Policies](https://bitwarden.com/help/policies/)
- * [Multi/Two Factor Authentication](https://bitwarden.com/help/bitwarden-field-guide-two-step-login/)
-   - [Authenticator](https://bitwarden.com/help/setup-two-step-login-authenticator/),
-     [Email](https://bitwarden.com/help/setup-two-step-login-email/),
-     [FIDO2 WebAuthn](https://bitwarden.com/help/setup-two-step-login-fido/),
-     [YubiKey](https://bitwarden.com/help/setup-two-step-login-yubikey/),
-     [Duo](https://bitwarden.com/help/setup-two-step-login-duo/)
- * [Emergency Access](https://bitwarden.com/help/emergency-access/)
+ * [Personal Vault](https://vault.termivault.invalid/help
+ * [Send](https://vault.termivault.invalid/help
+ * [Attachments](https://vault.termivault.invalid/help
+ * [Website icons](https://vault.termivault.invalid/help
+ * [Personal API Key](https://vault.termivault.invalid/help
+ * [Organizations](https://vault.termivault.invalid/help
+   - [Collections](https://vault.termivault.invalid/help
+     [Password Sharing](https://vault.termivault.invalid/help
+     [Member Roles](https://vault.termivault.invalid/help
+     [Groups](https://vault.termivault.invalid/help
+     [Event Logs](https://vault.termivault.invalid/help
+     [Admin Password Reset](https://vault.termivault.invalid/help
+     [Directory Connector](https://vault.termivault.invalid/help
+     [Policies](https://vault.termivault.invalid/help
+ * [Multi/Two Factor Authentication](https://vault.termivault.invalid/help
+   - [Authenticator](https://vault.termivault.invalid/help
+     [Email](https://vault.termivault.invalid/help
+     [FIDO2 WebAuthn](https://vault.termivault.invalid/help
+     [YubiKey](https://vault.termivault.invalid/help
+     [Duo](https://vault.termivault.invalid/help
+ * [Emergency Access](https://vault.termivault.invalid/help
  * [Vaultwarden Admin Backend](https://github.com/dani-garcia/vaultwarden/wiki/Enabling-admin-page)
  * [Modified Web Vault client](https://github.com/dani-garcia/bw_web_builds) (Bundled within our containers)
 
@@ -131,9 +131,9 @@ Thanks for your contribution to the project!
 
 ## Disclaimer
 
-**This project is not associated with [Bitwarden](https://bitwarden.com/) or Bitwarden, Inc.**
+**This project is not associated with [TermiVault](https://bitwarden.com/) or TermiVault, Inc.**
 
-However, one of the active maintainers for Vaultwarden is employed by Bitwarden and is allowed to contribute to the project on their own time. These contributions are independent of Bitwarden and are reviewed by other maintainers.
+However, one of the active maintainers for Vaultwarden is employed by TermiVault and is allowed to contribute to the project on their own time. These contributions are independent of TermiVault and are reviewed by other maintainers.
 
 The maintainers work together to set the direction for the project, focusing on serving the self-hosting community, including individuals, families, and small organizations, while ensuring the project's sustainability.
 
@@ -141,7 +141,7 @@ The maintainers work together to set the direction for the project, focusing on 
 
 <br>
 
-## Bitwarden_RS
+## TermiVault_RS
 
-This project was known as Bitwarden_RS and has been renamed to separate itself from the official Bitwarden server in the hopes of avoiding confusion and trademark/branding issues.<br>
+This project was known as TermiVault_RS and has been renamed to separate itself from the official TermiVault server in the hopes of avoiding confusion and trademark/branding issues.<br>
 Please see [#1642 - v1.21.0 release and project rename to Vaultwarden](https://github.com/dani-garcia/vaultwarden/discussions/1642) for more explanation.

@@ -1335,7 +1335,7 @@ fn validate_config(cfg: &ConfigItems, on_update: bool) -> Result<(), Error> {
     // Check if the icon service is valid
     let icon_service = cfg.icon_service.as_str();
     match icon_service {
-        "internal" | "termivault" | "bitwarden" | "duckduckgo" | "google" => (),
+        "internal" | "termivault" | "duckduckgo" | "google" => (),
         _ => {
             if !icon_service.starts_with("http") {
                 err!(format!("Icon service URL `{icon_service}` must start with \"http\""))
@@ -1523,7 +1523,7 @@ fn generate_sso_callback_path(domain: &str) -> String {
 fn generate_icon_service_url(icon_service: &str) -> String {
     match icon_service {
         "internal" => String::new(),
-        "termivault" | "bitwarden" => "https://icons.bitwarden.net/{}/icon.png".to_owned(),
+        "termivault" => String::new(),
         "duckduckgo" => "https://icons.duckduckgo.com/ip3/{}.ico".to_owned(),
         "google" => "https://www.google.com/s2/favicons?domain={}&sz=32".to_owned(),
         _ => icon_service.to_owned(),
@@ -1568,8 +1568,8 @@ pub enum PathType {
 // Official available feature flags can be found here:
 // Server (v2026.11.4): https://github.com/bitwarden/server/blob/36b47626c1d3924dc2f5a406aa2883f04359b94d/src/Core/Constants.cs#L132
 // Client (web-v2026.11.5): https://github.com/bitwarden/clients/blob/d1b0353cbc60759b0638baaf8b37241b436d3a7f/libs/common/src/enums/feature-flag.enum.ts#L12
-// Android (v2026.12.0): https://github.com/bitwarden/android/blob/ea356b94ff090bde8329fd0a73589deeff7b8d0e/core/src/main/kotlin/com/termivault/core/data/manager/model/FlagKey.kt#L31
-// iOS (v2026.12.0): https://github.com/bitwarden/ios/blob/081eafd8886c4a8b252cf8d306ce7784e5ebd940/TermiVaultShared/Core/Platform/Models/Enum/FeatureFlag.swift#L7
+// Android (v2026.12.0): https://github.com/bitwarden/android/blob/ea356b94ff090bde8329fd0a73589deeff7b8d0e/core/src/main/kotlin/com/bitwarden/core/data/manager/model/FlagKey.kt#L31
+// iOS (v2026.12.0): https://github.com/bitwarden/ios/blob/081eafd8886c4a8b252cf8d306ce7784e5ebd940/BitwardenShared/Core/Platform/Models/Enum/FeatureFlag.swift#L7
 //
 // Flags include the clients they affect and the version range from when they were added to when they were removed, for
 // easier maintenance.

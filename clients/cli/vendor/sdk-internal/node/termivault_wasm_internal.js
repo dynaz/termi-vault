@@ -1,4 +1,4 @@
-/* @ts-self-types="./bitwarden_wasm_internal.d.ts" */
+/* @ts-self-types="./termivault_wasm_internal.d.ts" */
 
 /**
  * Wrapper for attachment admin operations. Uses the admin server API endpoints and does
@@ -10158,6 +10158,36 @@ function registerAutotypeRenderHandlers(ipc_client, driver) {
     return takeObject(ret);
 }
 exports.registerAutotypeRenderHandlers = registerAutotypeRenderHandlers;
+
+function rewriteTermiVaultRequestHeaders(input) {
+    if (input == null || typeof Headers === "undefined") {
+        return input;
+    }
+    const rename = {
+        "bitwarden-client-version": "TermiVault-Client-Version",
+        "bitwarden-client-name": "TermiVault-Client-Name",
+        "bitwarden-package-type": "TermiVault-Package-Type",
+    };
+    const apply = (headers) => {
+        const next = new Headers(headers);
+        for (const [from, to] of Object.entries(rename)) {
+            if (next.has(from)) {
+                const value = next.get(from);
+                next.delete(from);
+                next.set(to, value);
+            }
+        }
+        return next;
+    };
+    if (typeof Request !== "undefined" && input instanceof Request) {
+        return new Request(input, { headers: apply(input.headers) });
+    }
+    if (input.headers) {
+        input.headers = apply(input.headers);
+    }
+    return input;
+}
+
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -10475,11 +10505,11 @@ function __wbg_get_imports() {
             console.error(getObject(arg0));
         },
         __wbg_fetch_41d29a2b2428e0c7: function(arg0, arg1) {
-            const ret = getObject(arg0).fetch(getObject(arg1));
+            const ret = getObject(arg0).fetch(rewriteTermiVaultRequestHeaders(getObject(arg1)));
             return addHeapObject(ret);
         },
         __wbg_fetch_7a37768ab67c5bd8: function(arg0) {
-            const ret = fetch(getObject(arg0));
+            const ret = fetch(rewriteTermiVaultRequestHeaders(getObject(arg0)));
             return addHeapObject(ret);
         },
         __wbg_folder_d21591d154d6ae37: function(arg0) {
@@ -11920,7 +11950,7 @@ function __wbg_get_imports() {
     };
     return {
         __proto__: null,
-        "./bitwarden_wasm_internal_bg.js": import0,
+        "./termivault_wasm_internal_bg.js": import0,
     };
 }
 
@@ -12551,7 +12581,7 @@ if (!('encodeInto' in cachedTextEncoder)) {
 
 let WASM_VECTOR_LEN = 0;
 
-const wasmPath = `${__dirname}/bitwarden_wasm_internal_bg.wasm`;
+const wasmPath = `${__dirname}/termivault_wasm_internal_bg.wasm`;
 const wasmBytes = require('fs').readFileSync(wasmPath);
 const wasmModule = new WebAssembly.Module(wasmBytes);
 let wasmInstance = new WebAssembly.Instance(wasmModule, __wbg_get_imports());

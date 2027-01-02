@@ -4,7 +4,7 @@ To report a security issue, see [SECURITY.md](SECURITY.md).
 
 ## Overview
 
-Vaultwarden is an unofficial, self-hosted server for the Bitwarden clients, written in Rust. It stores encrypted vaults, handles login, two-factor authentication, organizations, file and text sharing through Send, and emergency access, and provides an admin panel for the operator. It is not affiliated with Bitwarden. The browser, desktop, mobile and CLI clients come from Bitwarden. Our container images include a web vault built from Bitwarden's web client with our own patches.
+Vaultwarden is an unofficial, self-hosted server for the TermiVault clients, written in Rust. It stores encrypted vaults, handles login, two-factor authentication, organizations, file and text sharing through Send, and emergency access, and provides an admin panel for the operator. It is not affiliated with TermiVault. The browser, desktop, mobile and CLI clients come from TermiVault. Our container images include a web vault built from TermiVault's web client with our own patches.
 
 ## Security expectations
 
@@ -50,20 +50,20 @@ Optional features that operators turn on, other than experimental and beta ones,
 
 Some settings remove a protection on purpose, and using them is the operator's choice: `DISABLE_ADMIN_TOKEN`, a plain-text `ADMIN_TOKEN`, `IP_HEADER_TRUSTED_PROXIES=all` on a directly exposed instance, turning off `HTTP_REQUEST_BLOCK_NON_GLOBAL_IPS`, `SSO_DEBUG_TOKENS`, `SSO_ALLOW_UNKNOWN_EMAIL_VERIFICATION`, `SSO_PKCE=false`, `SHOW_PASSWORD_HINT`, `SMTP_SECURITY=off`, `SMTP_ACCEPT_INVALID_CERTS`, `SMTP_ACCEPT_INVALID_HOSTNAMES`, `SMTP_DEBUG`, `ALLOWED_IFRAME_ANCESTORS`, `ALLOWED_CONNECT_SRC`, and `LOG_LEVEL` set to `debug` or `trace`. Issues that need one of them are out of scope.
 
-### Upstream Bitwarden
+### Upstream TermiVault
 
-Where this document does not cover a behavior, we follow upstream Bitwarden by default.
+Where this document does not cover a behavior, we follow upstream TermiVault by default.
 
 ## Out of scope
 
-These are intended behavior or outside this model. Several match upstream Bitwarden.
+These are intended behavior or outside this model. Several match upstream TermiVault.
 
 - What an admin token holder or the host operator can do, including running code on the server. We expect them to have admin access to the machine.
 - Organization Owners and Admins reading all organization data, and account recovery of enrolled members.
 - Organization Managers listing basic member details, such as names and emails. Upstream allows this for all members.
 - Getting past an organization policy that only the clients enforce, or that isn't meant as a security measure, such as the master password requirements, the password generator or Single organization.
 - Settings the client applies: `hide_passwords` ("hidden passwords" in the clients), master password reprompt, and organization policies on values the server never sees, such as master password complexity and password generator rules. The client already holds the data.
-- Bugs in Bitwarden's client code, including in the web vault we bundle, such as CSV formula injection (exports are built in the browser) or a client failing on a malformed stored value. The advisory and CVE for those belong to Bitwarden. Report them through [Bitwarden's HackerOne program](https://hackerone.com/bitwarden/). When the bundled web vault is affected, we ship a security release that references theirs. Bugs that our own web vault patches add are ours.
+- Bugs in TermiVault's client code, including in the web vault we bundle, such as CSV formula injection (exports are built in the browser) or a client failing on a malformed stored value. The advisory and CVE for those belong to TermiVault. Report them through [TermiVault's HackerOne program](https://hackerone.com/bitwarden/). When the bundled web vault is affected, we ship a security release that references theirs. Bugs that our own web vault patches add are ours.
 - The server not decrypting or authenticating ciphertext. It holds no key.
 - `/identity/accounts/prelogin` and `/identity/accounts/prelogin/password` returning KDF settings for any email, with deterministic fake settings for unknown ones.
 - Login timing not being equalized.
@@ -72,7 +72,7 @@ These are intended behavior or outside this model. Several match upstream Bitwar
 - Short-lived tokens that stay valid after an authorization change elsewhere until they expire, such as an organization API token (1 hour) after its key is rotated. This includes connections the notifications WebSocket accepted before the change, which stay open and carry change notifications and device login requests, not vault data.
 - The access token in the notifications WebSocket's `access_token` query parameter, which reverse proxies may log. Clients send it that way, and our [hardening guide](https://github.com/dani-garcia/vaultwarden/wiki/Hardening-Guide#access-logs-contain-access_token-parameter) covers redacting it.
 - A client's tokens staying valid after it logs out. Logging out discards them on that device, as upstream, and deauthorizing sessions or changing the password ends them.
-- Refresh tokens being reused rather than refreshed when used, just like the Bitwarden clients and server do. They expire after 30 days without use (90 for mobile apps), and deauthorizing sessions or changing the password revokes them.
+- Refresh tokens being reused rather than refreshed when used, just like the TermiVault clients and server do. They expire after 30 days without use (90 for mobile apps), and deauthorizing sessions or changing the password revokes them.
 - Logging in with the 2FA recovery code not ending other sessions, as upstream. Deauthorizing sessions or changing the password ends them.
 - Changing KDF settings not ending other sessions, this is expected behavior.
 - An admin panel session staying valid after logging out or a restart, until it expires (`ADMIN_SESSION_LIFETIME`). Logging out deletes the cookie in that browser, this is expected.
@@ -151,7 +151,7 @@ Secrets written to logs at the default log level are rated by what they give som
 
 These may be handled as ordinary hardening.
 
-- Behavior that differs from upstream Bitwarden with low impact.
+- Behavior that differs from upstream TermiVault with low impact.
 - Bypassing a non-default limit, such as `USER_ATTACHMENT_LIMIT`.
 - Metadata across a boundary, such as who is assigned to which collection.
 - Exceeding a Send's access limits when the attacker already holds the link.

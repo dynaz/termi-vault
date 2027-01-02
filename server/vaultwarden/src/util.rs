@@ -991,7 +991,7 @@ pub async fn save_temp_file(
 /// type and its number of `|` pieces like the clients' `UnsignedSharedKey` parser, and each piece canonical, padded
 /// base64, which is what the clients send.
 ///
-/// Ref: <https://github.com/bitwarden/sdk-internal/blob/6238472451e4fa7b5c592b4b24a84e950a258957/crates/termivault-crypto/src/enc_string/asymmetric.rs#L85-L119>
+/// Ref: <https://github.com/bitwarden/sdk-internal/blob/6238472451e4fa7b5c592b4b24a84e950a258957/crates/bitwarden-crypto/src/enc_string/asymmetric.rs#L85-L119>
 pub fn is_valid_rsa_encrypted_string(value: &str) -> bool {
     let (pieces, rest) = match value.split_once('.') {
         Some(("3" | "4", rest)) => (1, rest),

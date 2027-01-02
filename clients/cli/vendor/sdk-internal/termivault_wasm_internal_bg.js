@@ -1,3 +1,33 @@
+
+function rewriteTermiVaultRequestHeaders(input) {
+    if (input == null || typeof Headers === "undefined") {
+        return input;
+    }
+    const rename = {
+        "bitwarden-client-version": "TermiVault-Client-Version",
+        "bitwarden-client-name": "TermiVault-Client-Name",
+        "bitwarden-package-type": "TermiVault-Package-Type",
+    };
+    const apply = (headers) => {
+        const next = new Headers(headers);
+        for (const [from, to] of Object.entries(rename)) {
+            if (next.has(from)) {
+                const value = next.get(from);
+                next.delete(from);
+                next.set(to, value);
+            }
+        }
+        return next;
+    };
+    if (typeof Request !== "undefined" && input instanceof Request) {
+        return new Request(input, { headers: apply(input.headers) });
+    }
+    if (input.headers) {
+        input.headers = apply(input.headers);
+    }
+    return input;
+}
+
 /**
  * Wrapper for attachment admin operations. Uses the admin server API endpoints and does
  * not modify local state.
@@ -10252,11 +10282,11 @@ export function __wbg_error_d1fc0193610e0e39(arg0) {
     console.error(getObject(arg0));
 }
 export function __wbg_fetch_41d29a2b2428e0c7(arg0, arg1) {
-    const ret = getObject(arg0).fetch(getObject(arg1));
+    const ret = getObject(arg0).fetch(rewriteTermiVaultRequestHeaders(getObject(arg1)));
     return addHeapObject(ret);
 }
 export function __wbg_fetch_7a37768ab67c5bd8(arg0) {
-    const ret = fetch(getObject(arg0));
+    const ret = fetch(rewriteTermiVaultRequestHeaders(getObject(arg0)));
     return addHeapObject(ret);
 }
 export function __wbg_folder_d21591d154d6ae37(arg0) {

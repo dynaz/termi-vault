@@ -26,7 +26,7 @@ type ViewEncryptableKeys<V extends View> = {
   [key in ConditionalKeys<V, string | null | undefined>]?: string | null | undefined;
 };
 
-// https://contributing.bitwarden.com/architecture/clients/data-model#domain
+// https://vault.termivault.invalid/architecture/clients/data-model#domain
 export default class Domain {
   protected buildDomainModel<D extends Domain>(
     domain: D,

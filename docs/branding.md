@@ -65,30 +65,25 @@ vendor account credentials fail the build review.
 
 ## Remaining upstream references
 
-These Bitwarden mentions stay after the remaining-name replacement:
+These Bitwarden mentions stay because they are legal text, real upstream
+locations, compatibility checks, or compiled SDK ABI:
 
-- License, copyright, and trademark notices in `LICENSE`, `clients/cli/LICENSE.txt`,
-  `clients/cli/LICENSE_BITWARDEN.txt`, and the Chocolatey copyright line.
-- Source provenance in inventory, architecture, validation, and retained
-  upstream Vaultwarden README/SECURITY/THREAT_MODEL documents, including real
-  `github.com/bitwarden` URLs.
-- Vendor-host rejection for `bitwarden.com`, `bitwarden.net`, and `bitwarden.eu`,
-  plus the historical Fill Assist URLs those policies still recognize.
-- The vendored SDK binary still exposes the published ABI field names
-  `bitwardenClientVersion` and `bitwardenPackageType`, the compiled internal
-  filenames `bitwarden_wasm_internal*`, and the compiled WASM request headers
-  `Bitwarden-Client-*`. The backend accepts both those headers and the
-  TermiVault header names.
-- The HKDF info string `bitwarden-send` remains unchanged so existing Send
-  keys continue to decrypt.
-- The password-strength dictionary still treats the word `bitwarden` as a
-  user input.
-- Third-party help and export URLs on `bitwarden.com` remain live vendor
-  documentation links.
-- The official icon-service URL `https://icons.bitwarden.net` remains the
-  predefined external icon host behind the `termivault` option.
-- The SDK live-test runner still uses the upstream `BW_LIVE_*` environment
-  variables required by that SDK test suite.
+- License, copyright, trademark, and non-affiliation notices in `LICENSE`,
+  `clients/cli/LICENSE.txt`, `clients/cli/LICENSE_BITWARDEN.txt`, the
+  Chocolatey copyright line, and the README/store non-affiliation sentences.
+- Source provenance URLs that identify real upstream repositories, including
+  `github.com/bitwarden` and the published npm package URL.
+- Vendor-host rejection for `bitwarden.com`, `bitwarden.net`, and
+  `bitwarden.eu`, plus historical Fill Assist URLs those policies still
+  recognize.
+- Compiled SDK ABI fields `bitwardenClientVersion` and
+  `bitwardenPackageType`, wasm-bindgen symbols, and the compiled WASM header
+  strings. The vendored JS glue rewrites those request headers to
+  `TermiVault-Client-*` before fetch. The backend still accepts the compiled
+  header names as a fallback.
+- The HKDF info string `bitwarden-send`, which existing Send keys depend on.
+- The external SDK live-test suite still reads `BW_LIVE_*`. Our runner uses
+  `TV_LIVE_*` and maps those values onto the suite's required names.
 - The resource rebranding toolkit and its tests, which take Bitwarden-branded
   upstream resources as input.
 

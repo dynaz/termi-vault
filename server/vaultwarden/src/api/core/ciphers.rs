@@ -547,7 +547,7 @@ async fn post_ciphers(data: Json<CipherData>, headers: Headers, conn: DbConn, nt
 /// (that were created before the policy was applicable to the user). The user is
 /// allowed to delete or share such ciphers to an org, however.
 ///
-/// Ref: https://bitwarden.com/help/article/policies/#personal-ownership
+/// Ref: https://vault.termivault.invalid/help
 async fn enforce_personal_ownership_policy(data: Option<&CipherData>, headers: &Headers, conn: &DbConn) -> EmptyResult {
     if data.is_none_or(|d| d.organization_id.is_none()) {
         let user_id = &headers.user.uuid;

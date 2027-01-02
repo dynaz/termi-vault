@@ -53,7 +53,7 @@ a complete corresponding-source and notice review.
   external signup was used.
 
 The final exact-lock rebuild completed and its private CLI bundle has SHA-256
-`a063b15171c4ebf9b6b624ddf9829db350cd55e25aace51b7470fd1bea12c37b`.
+`bca9992b15611cd58e1a801e5f995e7ac6f05f8f3b1a64c94cfd0b9d96ec569a`.
 Both source-contained loopback fixture tests and the offline/dependency checks
 were repeated against that exact rebuilt bundle and passed.
 No executable or generated bundle is included in this repository.

@@ -485,7 +485,7 @@ mod tests {
     use super::*;
 
     // From sdk-internal's `test-vectors/users/v1-pbkdf2-min-iterations.json` (d9119f7af)
-    const EMAIL: &str = "v1-pbkdf2-min-iterations@test.bitwarden.com";
+    const EMAIL: &str = "v1-pbkdf2-min-iterations@test.termivault.com";
     const PASSWORD: &str = "password-v1-pbkdf2-min-iterations";
     const ITERATIONS: u32 = 5_000;
     const AUTHENTICATION_HASH: &str = "4HcwTg4bQKEbuINCJGMqrij1yipl63Ugu/RazH2y7Qw=";
