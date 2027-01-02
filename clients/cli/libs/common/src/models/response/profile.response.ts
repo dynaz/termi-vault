@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { EncString } from "@bitwarden/legacy-crypto";
+import { EncString } from "@termivault/legacy-crypto";
 
 import { ProfileOrganizationResponse } from "../../admin-console/models/response/profile-organization.response";
 import { PrivateKeysResponseModel } from "../../key-management/keys/response/private-keys.response";

@@ -1,13 +1,13 @@
 import { Observable, map, BehaviorSubject } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { AuthResult } from "@bitwarden/common/auth/models/domain/auth-result";
-import { PasswordTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/password-token.request";
-import { TokenTwoFactorRequest } from "@bitwarden/common/auth/models/request/identity-token/token-two-factor.request";
-import { IdentityTokenResponse } from "@bitwarden/common/auth/models/response/identity-token.response";
-import { DeviceTrustServiceAbstraction } from "@bitwarden/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UnlockService } from "@bitwarden/unlock";
+import { AuthResult } from "@termivault/common/auth/models/domain/auth-result";
+import { PasswordTokenRequest } from "@termivault/common/auth/models/request/identity-token/password-token.request";
+import { TokenTwoFactorRequest } from "@termivault/common/auth/models/request/identity-token/token-two-factor.request";
+import { IdentityTokenResponse } from "@termivault/common/auth/models/response/identity-token.response";
+import { DeviceTrustServiceAbstraction } from "@termivault/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
+import { UserId } from "@termivault/common/types/guid";
+import { UnlockService } from "@termivault/unlock";
 
 import { AuthRequestLoginCredentials } from "../models/domain/login-credentials";
 import { CacheData } from "../services/login-strategies/login-strategy.state";

@@ -1,1 +1,1 @@
-export { StateDefinition } from "@bitwarden/state";
+export { StateDefinition } from "@termivault/state";

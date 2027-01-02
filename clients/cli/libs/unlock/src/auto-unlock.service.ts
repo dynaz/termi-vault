@@ -1,7 +1,7 @@
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
+import { UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 /**
  * The auto unlock service is responsible for the never-lock key

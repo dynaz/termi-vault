@@ -1,10 +1,10 @@
 import { firstValueFrom, Observable } from "rxjs";
 
-import { KDF_CONFIG } from "@bitwarden/common/key-management/state-definitions";
-import { StateProvider } from "@bitwarden/common/platform/state";
-import { UserId } from "@bitwarden/common/types/guid";
+import { KDF_CONFIG } from "@termivault/common/key-management/state-definitions";
+import { StateProvider } from "@termivault/common/platform/state";
+import { UserId } from "@termivault/common/types/guid";
 // eslint-disable-next-line no-restricted-imports
-import { KdfConfig } from "@bitwarden/legacy-crypto";
+import { KdfConfig } from "@termivault/legacy-crypto";
 
 import { KdfConfigService } from "./abstractions/kdf-config.service";
 

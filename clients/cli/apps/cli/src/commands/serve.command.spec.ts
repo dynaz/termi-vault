@@ -1,7 +1,7 @@
 import { mock } from "jest-mock-extended";
 import type { Context, Next } from "koa";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 
 import { buildOriginProtectionMiddleware, buildServeAllowedHosts } from "./serve.command";
 

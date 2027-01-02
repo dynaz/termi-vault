@@ -3,22 +3,22 @@
 import { map, of } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { SingleUserState, StateProvider } from "@bitwarden/common/platform/state";
-import { UserKeyEncryptor } from "@bitwarden/common/tools/cryptography/user-key-encryptor";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { SingleUserState, StateProvider } from "@termivault/common/platform/state";
+import { UserKeyEncryptor } from "@termivault/common/tools/cryptography/user-key-encryptor";
 import {
   ApiSettings,
   IntegrationRequest,
   RestClient,
-} from "@bitwarden/common/tools/integration/rpc";
-import { BufferedState } from "@bitwarden/common/tools/state/buffered-state";
-import { PaddedDataPacker } from "@bitwarden/common/tools/state/padded-data-packer";
-import { SecretKeyDefinition } from "@bitwarden/common/tools/state/secret-key-definition";
-import { SecretState } from "@bitwarden/common/tools/state/secret-state";
-import { UserId } from "@bitwarden/common/types/guid";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/tools/integration/rpc";
+import { BufferedState } from "@termivault/common/tools/state/buffered-state";
+import { PaddedDataPacker } from "@termivault/common/tools/state/padded-data-packer";
+import { SecretKeyDefinition } from "@termivault/common/tools/state/secret-key-definition";
+import { SecretState } from "@termivault/common/tools/state/secret-state";
+import { UserId } from "@termivault/common/types/guid";
+import { KeyService } from "@termivault/key-management";
 
 import { GeneratorStrategy } from "../abstractions";
 import { ForwarderConfiguration, AccountRequest, ForwarderContext } from "../engine";

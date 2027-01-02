@@ -1,4 +1,4 @@
-import { IntegrationId } from "@bitwarden/common/tools/integration";
+import { IntegrationId } from "@termivault/common/tools/integration";
 
 export type ForwarderId = IntegrationId;
 

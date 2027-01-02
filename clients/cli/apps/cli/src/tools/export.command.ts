@@ -4,21 +4,21 @@ import { OptionValues } from "commander";
 import * as inquirer from "inquirer";
 import { firstValueFrom, switchMap } from "rxjs";
 
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { isGuid } from "@bitwarden/guid";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { EventCollectionService, EventType } from "@termivault/common/dirt/event-logs";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { isGuid } from "@termivault/guid";
 import {
   ExportFormat,
   EXPORT_FORMATS,
   VaultExportServiceAbstraction,
   ExportedVault,
   ExportedVaultAsBlob,
-} from "@bitwarden/vault-export-core";
+} from "@termivault/vault-export-core";
 
 import { Response } from "../models/response";
 import { CliUtils } from "../utils";

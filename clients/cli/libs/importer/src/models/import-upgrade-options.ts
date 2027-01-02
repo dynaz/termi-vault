@@ -1,4 +1,4 @@
-import { deepFreeze } from "@bitwarden/common/tools/util";
+import { deepFreeze } from "@termivault/common/tools/util";
 
 import { Loader } from "../metadata/data";
 

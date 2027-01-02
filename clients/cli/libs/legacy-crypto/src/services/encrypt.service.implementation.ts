@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { LogService, measured, PerfTrackGroup } from "@bitwarden/logging";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { LogService, measured, PerfTrackGroup } from "@termivault/logging";
 import { PureCrypto } from "@bitwarden/sdk-internal";
 
 import { CryptoFunctionService } from "../abstractions/crypto-function.service";

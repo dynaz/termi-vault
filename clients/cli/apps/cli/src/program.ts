@@ -4,8 +4,8 @@ import * as chalk from "chalk";
 import { program, Command, OptionValues } from "commander";
 import { firstValueFrom, of, switchMap } from "rxjs";
 
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { normalizeTermiVaultServer } from "@bitwarden/common/platform/misc/termivault-server";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { normalizeTermiVaultServer } from "@termivault/common/platform/misc/termivault-server";
 
 import { LockCommand } from "./auth/commands/lock.command";
 import { LoginCommand } from "./auth/commands/login.command";

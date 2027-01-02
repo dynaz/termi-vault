@@ -1,17 +1,17 @@
 import { firstValueFrom, Observable, map, BehaviorSubject } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { AuthResult } from "@bitwarden/common/auth/models/domain/auth-result";
-import { ForceSetPasswordReason } from "@bitwarden/common/auth/models/domain/force-set-password-reason";
-import { SsoTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/sso-token.request";
-import { AuthRequestResponse } from "@bitwarden/common/auth/models/response/auth-request.response";
-import { IdentityTokenResponse } from "@bitwarden/common/auth/models/response/identity-token.response";
-import { HttpStatusCode } from "@bitwarden/common/enums";
-import { DeviceTrustServiceAbstraction } from "@bitwarden/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
-import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UnlockService } from "@bitwarden/unlock";
+import { AuthResult } from "@termivault/common/auth/models/domain/auth-result";
+import { ForceSetPasswordReason } from "@termivault/common/auth/models/domain/force-set-password-reason";
+import { SsoTokenRequest } from "@termivault/common/auth/models/request/identity-token/sso-token.request";
+import { AuthRequestResponse } from "@termivault/common/auth/models/response/auth-request.response";
+import { IdentityTokenResponse } from "@termivault/common/auth/models/response/identity-token.response";
+import { HttpStatusCode } from "@termivault/common/enums";
+import { DeviceTrustServiceAbstraction } from "@termivault/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
+import { ErrorResponse } from "@termivault/common/models/response/error.response";
+import { UserId } from "@termivault/common/types/guid";
+import { UnlockService } from "@termivault/unlock";
 
 import { AuthRequestServiceAbstraction } from "../abstractions";
 import { SsoLoginCredentials } from "../models/domain/login-credentials";

@@ -1,13 +1,13 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { UserId } from "@bitwarden/common/types/guid";
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { KdfConfigService } from "@bitwarden/key-management";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { UserId } from "@termivault/common/types/guid";
+import { CipherType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { KdfConfigService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService, KdfConfig, KdfType, KeyGenerationService } from "@bitwarden/legacy-crypto";
+import { EncryptService, KdfConfig, KdfType, KeyGenerationService } from "@termivault/legacy-crypto";
 import { SdkRandomNumberClient } from "@bitwarden/sdk-internal";
 
 import { BitwardenCsvExportType, BitwardenPasswordProtectedFileFormat } from "../types";

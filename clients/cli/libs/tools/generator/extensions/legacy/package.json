@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/generator-legacy",
+  "name": "@termivault/generator-legacy",
   "version": "0.0.0",
   "description": "Deprecated TermiVault credential generation services",
   "keywords": [

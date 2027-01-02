@@ -4,18 +4,18 @@ import {
   OrganizationUserApiService,
   OrganizationUserConfirmRequest,
   OrganizationUserDetailsResponse,
-} from "@bitwarden/admin-console/common";
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { OrganizationUserStatusType } from "@bitwarden/common/admin-console/enums";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { OrganizationId } from "@bitwarden/common/types/guid";
-import { OrgKey } from "@bitwarden/common/types/key";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/admin-console/common";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { OrganizationUserStatusType } from "@termivault/common/admin-console/enums";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { OrganizationId } from "@termivault/common/types/guid";
+import { OrgKey } from "@termivault/common/types/key";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 import { EncString } from "@bitwarden/sdk-internal";
 
 import { Response } from "../../models/response";

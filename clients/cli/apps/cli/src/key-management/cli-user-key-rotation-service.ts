@@ -1,9 +1,9 @@
 import { KeyRotationMethod, UpgradeTokenAction } from "@bitwarden/sdk-internal";
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 import {
   TrustVerificationResult,
   UserKeyRotationServiceAbstraction,
-} from "@bitwarden/user-crypto-management";
+} from "@termivault/user-crypto-management";
 
 /**
  * CLI stub for {@link UserKeyRotationServiceAbstraction}. The CLI does not run

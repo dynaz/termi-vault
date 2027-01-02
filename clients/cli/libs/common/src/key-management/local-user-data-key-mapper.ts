@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
-import { LocalUserDataKey } from "@bitwarden/legacy-crypto";
+import { LocalUserDataKey } from "@termivault/legacy-crypto";
 import { LocalUserDataKeyState } from "@bitwarden/sdk-internal";
 
 import { LOCAL_USER_DATA_KEY } from "../platform/services/key-state/local-user-data-key.state";

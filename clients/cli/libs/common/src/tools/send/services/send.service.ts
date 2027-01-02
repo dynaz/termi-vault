@@ -4,7 +4,7 @@ import { Observable, concatMap, distinctUntilChanged, firstValueFrom, map } from
 
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
-import { KeyService } from "@bitwarden/key-management";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import {
   EncArrayBuffer,
@@ -13,7 +13,7 @@ import {
   KeyGenerationService,
   PBKDF2KdfConfig,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 
 import { AccountService } from "../../../auth/abstractions/account.service";
 import { I18nService } from "../../../platform/abstractions/i18n.service";

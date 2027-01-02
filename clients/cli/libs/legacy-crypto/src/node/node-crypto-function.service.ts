@@ -1,7 +1,7 @@
 import * as crypto from "crypto";
 
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
 import { PureCrypto } from "@bitwarden/sdk-internal";
 
 import { CryptoFunctionService } from "../abstractions/crypto-function.service";

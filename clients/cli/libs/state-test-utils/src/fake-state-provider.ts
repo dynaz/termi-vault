@@ -17,8 +17,8 @@ import {
   DeriveDefinition,
   DerivedStateProvider,
   UserKeyDefinition,
-} from "@bitwarden/state";
-import { UserId } from "@bitwarden/user-core";
+} from "@termivault/state";
+import { UserId } from "@termivault/user-core";
 
 import {
   FakeActiveUserState,

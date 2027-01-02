@@ -1,4 +1,4 @@
-import { I18nKeyOrLiteral } from "@bitwarden/common/tools/types";
+import { I18nKeyOrLiteral } from "@termivault/common/tools/types";
 
 import { CredentialAlgorithm, CredentialType } from "./type";
 

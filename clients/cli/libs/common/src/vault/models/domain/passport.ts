@@ -1,7 +1,7 @@
 import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
-import { EncString } from "@bitwarden/legacy-crypto";
+import { EncString } from "@termivault/legacy-crypto";
 import { Passport as SdkPassport } from "@bitwarden/sdk-internal";
 
 import Domain from "../../../platform/models/domain/domain-base";

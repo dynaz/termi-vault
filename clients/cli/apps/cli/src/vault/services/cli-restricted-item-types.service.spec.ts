@@ -1,11 +1,11 @@
 import { BehaviorSubject, of } from "rxjs";
 
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { CipherType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 import {
   RestrictedItemTypesService,
   RestrictedCipherType,
-} from "@bitwarden/common/vault/services/restricted-item-types.service";
+} from "@termivault/common/vault/services/restricted-item-types.service";
 
 import { CliRestrictedItemTypesService } from "./cli-restricted-item-types.service";
 

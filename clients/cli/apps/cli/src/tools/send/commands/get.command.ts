@@ -3,18 +3,18 @@
 import { OptionValues } from "commander";
 import { firstValueFrom } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
-import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
-import { SearchService } from "@bitwarden/common/vault/abstractions/search.service";
-import { isGuid } from "@bitwarden/guid";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { SendView } from "@termivault/common/tools/send/models/view/send.view";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
+import { SendService } from "@termivault/common/tools/send/services/send.service.abstraction";
+import { SearchService } from "@termivault/common/vault/abstractions/search.service";
+import { isGuid } from "@termivault/guid";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 
 import { DownloadCommand } from "../../../commands/download.command";
 import { Response } from "../../../models/response";

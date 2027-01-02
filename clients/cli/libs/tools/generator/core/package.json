@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/generator-core",
+  "name": "@termivault/generator-core",
   "version": "0.0.0",
   "description": "Common TermiVault credential generation logic",
   "keywords": [

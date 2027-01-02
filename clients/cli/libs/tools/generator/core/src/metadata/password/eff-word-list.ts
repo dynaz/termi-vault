@@ -1,7 +1,7 @@
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { GENERATOR_DISK } from "@bitwarden/common/platform/state";
-import { PublicClassifier } from "@bitwarden/common/tools/public-classifier";
-import { ObjectKey } from "@bitwarden/common/tools/state/object-key";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { GENERATOR_DISK } from "@termivault/common/platform/state";
+import { PublicClassifier } from "@termivault/common/tools/public-classifier";
+import { ObjectKey } from "@termivault/common/tools/state/object-key";
 
 import { SdkPasswordRandomizer } from "../../engine";
 import { passphraseLeastPrivilege, PassphrasePolicyConstraints } from "../../policies";

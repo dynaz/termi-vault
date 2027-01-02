@@ -1,5 +1,5 @@
-import { CollectionExport } from "@bitwarden/common/models/export/collection.export";
-import { OrganizationId } from "@bitwarden/common/types/guid";
+import { CollectionExport } from "@termivault/common/models/export/collection.export";
+import { OrganizationId } from "@termivault/common/types/guid";
 
 import { SelectionReadOnly } from "../selection-read-only";
 

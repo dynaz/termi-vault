@@ -5,7 +5,7 @@ import { PassThrough } from "stream";
 
 import { mock } from "jest-mock-extended";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import { IncomingMessage, OutgoingMessage } from "@bitwarden/sdk-internal";
 
 import { CliDesktopIpcTransport, encodeNativeMessagingFrame } from "./cli-desktop-ipc.transport";

@@ -2,16 +2,16 @@
 // @ts-strict-ignore
 import { firstValueFrom, of, switchMap } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { TokenService } from "@bitwarden/common/auth/abstractions/token.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { TokenService } from "@termivault/common/auth/abstractions/token.service";
 import {
   DefaultPasswordGenerationOptions,
   DefaultPassphraseGenerationOptions,
-} from "@bitwarden/generator-core";
+} from "@termivault/generator-core";
 import {
   PasswordGeneratorOptions,
   PasswordGenerationServiceAbstraction,
-} from "@bitwarden/generator-legacy";
+} from "@termivault/generator-legacy";
 
 import { Response } from "../models/response";
 import { StringResponse } from "../models/response/string.response";

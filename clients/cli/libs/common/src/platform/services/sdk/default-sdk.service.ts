@@ -20,11 +20,11 @@ import {
 
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
-import { KeyService, KdfConfigService } from "@bitwarden/key-management";
+import { KeyService, KdfConfigService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncString } from "@bitwarden/legacy-crypto";
-import { PerfTrackGroup } from "@bitwarden/logging";
-import { ManagedSettingsService } from "@bitwarden/managed-settings";
+import { EncString } from "@termivault/legacy-crypto";
+import { PerfTrackGroup } from "@termivault/logging";
+import { ManagedSettingsService } from "@termivault/managed-settings";
 import {
   PasswordManagerClient,
   ClientSettings,

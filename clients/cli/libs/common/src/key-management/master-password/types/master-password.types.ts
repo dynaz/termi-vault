@@ -7,7 +7,7 @@ import {
   KdfConfig,
   KdfType,
   PBKDF2KdfConfig,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 import {
   EncString,
   MasterPasswordUnlockData as SdkMasterPasswordUnlockData,

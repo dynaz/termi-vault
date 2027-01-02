@@ -1,5 +1,5 @@
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { importSdkWasm } from "@bitwarden/common/platform/services/sdk/wasm-simd";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { importSdkWasm } from "@termivault/common/platform/services/sdk/wasm-simd";
 import * as sdk from "@bitwarden/sdk-internal";
 
 export class CliSdkLoadService extends SdkLoadService {

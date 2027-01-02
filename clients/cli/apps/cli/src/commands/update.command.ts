@@ -1,5 +1,5 @@
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
 
 import { Response } from "../models/response";
 import { CliLicenseType } from "../platform/cli-license-type";

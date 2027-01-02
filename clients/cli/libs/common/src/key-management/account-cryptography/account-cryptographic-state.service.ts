@@ -1,7 +1,7 @@
 import { Observable } from "rxjs";
 
 import { WrappedAccountCryptographicState } from "@bitwarden/sdk-internal";
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 export abstract class AccountCryptographicStateService {
   /**

@@ -1,7 +1,7 @@
 import { catchError, concatMap, firstValueFrom } from "rxjs";
 
 // eslint-disable-next-line no-restricted-imports
-import { EncArrayBuffer } from "@bitwarden/legacy-crypto";
+import { EncArrayBuffer } from "@termivault/legacy-crypto";
 import {
   AuthEdit,
   PasswordManagerClient,

@@ -1,10 +1,10 @@
 import { Observable } from "rxjs";
 
-import { AdminAuthRequestStorable } from "@bitwarden/common/auth/models/domain/admin-auth-req-storable";
-import { AuthRequestResponse } from "@bitwarden/common/auth/models/response/auth-request.response";
-import { AuthRequestPushNotification } from "@bitwarden/common/models/response/notification.response";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
+import { AdminAuthRequestStorable } from "@termivault/common/auth/models/domain/admin-auth-req-storable";
+import { AuthRequestResponse } from "@termivault/common/auth/models/response/auth-request.response";
+import { AuthRequestPushNotification } from "@termivault/common/models/response/notification.response";
+import { UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
 
 export abstract class AuthRequestServiceAbstraction {
   /** Emits an auth request id when an auth request has been approved. */

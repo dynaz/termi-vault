@@ -2,15 +2,15 @@
 // @ts-strict-ignore
 import { firstValueFrom } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderApiServiceAbstraction } from "@bitwarden/common/vault/abstractions/folder/folder-api.service.abstraction";
-import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { CipherAuthorizationService } from "@bitwarden/common/vault/services/cipher-authorization.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { BillingAccountProfileStateService } from "@termivault/common/billing/abstractions/account/billing-account-profile-state.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderApiServiceAbstraction } from "@termivault/common/vault/abstractions/folder/folder-api.service.abstraction";
+import { FolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { CipherAuthorizationService } from "@termivault/common/vault/services/cipher-authorization.service";
 
 import { Response } from "../models/response";
 import { CliUtils } from "../utils";

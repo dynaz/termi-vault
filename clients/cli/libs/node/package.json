@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/node",
+  "name": "@termivault/node",
   "version": "0.0.0",
   "description": "Common code used across TermiVault JavaScript projects.",
   "keywords": [

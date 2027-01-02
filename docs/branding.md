@@ -72,7 +72,7 @@ These Bitwarden mentions stay after the TermiVault debrand:
 - Source provenance in inventory, architecture, validation, and retained
   upstream Vaultwarden README/SECURITY/THREAT_MODEL documents.
 - Protocol and compatibility identifiers: `Bitwarden-Client-*` headers,
-  `@bitwarden/sdk-internal`, internal `@bitwarden/*` workspace package names,
+  `@bitwarden/sdk-internal`,
   import format names such as `Bitwarden (json)`, hash preset `bitwarden`,
   icon-service option `bitwarden`, official mobile push relay hosts, CLI
   `BW_*` environment variables, and the `bw.js` build artifact name.

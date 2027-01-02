@@ -1,27 +1,27 @@
 import { firstValueFrom, map } from "rxjs";
 
-import { OrganizationUserApiService, CollectionService } from "@bitwarden/admin-console/common";
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { OrganizationUserApiService, CollectionService } from "@termivault/admin-console/common";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { OrganizationService } from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
 import {
   CollectionData,
   Collection,
   CollectionDetailsResponse as ApiCollectionDetailsResponse,
   CollectionResponse as ApiCollectionResponse,
-} from "@bitwarden/common/admin-console/models/collections";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ListResponse as ApiListResponse } from "@bitwarden/common/models/response/list.response";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { SearchService } from "@bitwarden/common/vault/abstractions/search.service";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/admin-console/models/collections";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { EventCollectionService, EventType } from "@termivault/common/dirt/event-logs";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ListResponse as ApiListResponse } from "@termivault/common/models/response/list.response";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { CipherArchiveService } from "@termivault/common/vault/abstractions/cipher-archive.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { SearchService } from "@termivault/common/vault/abstractions/search.service";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { KeyService } from "@termivault/key-management";
 
 import { CollectionResponse } from "../admin-console/models/response/collection.response";
 import { OrganizationUserResponse } from "../admin-console/models/response/organization-user.response";

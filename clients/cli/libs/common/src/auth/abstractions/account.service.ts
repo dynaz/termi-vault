@@ -39,7 +39,7 @@ export abstract class AccountService {
    * return a logged-out account.
    *
    * @deprecated To choose an account to switch to, use `AccountSwitcherService.nextSwitchableAccount$`
-   * from `@bitwarden/common/auth/account-switcher`, which never returns a logged-out account.
+   * from `@termivault/common/auth/account-switcher`, which never returns a logged-out account.
    */
   abstract nextUpAccount$: Observable<Account>;
   /** Observable to display the header */

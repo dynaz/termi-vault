@@ -1,10 +1,10 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { FieldType, SecureNoteType, CipherType } from "@bitwarden/common/vault/enums";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { SecureNoteView } from "@bitwarden/common/vault/models/view/secure-note.view";
+import { FieldType, SecureNoteType, CipherType } from "@termivault/common/vault/enums";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
 
 import { ImportResult } from "../models/import-result";
 

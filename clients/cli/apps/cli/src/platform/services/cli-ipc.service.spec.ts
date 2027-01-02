@@ -1,6 +1,6 @@
 import { mock } from "jest-mock-extended";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import { IpcClient, ipcRequestDiscover } from "@bitwarden/sdk-internal";
 
 import { CliDesktopIpcTransport } from "./cli-desktop-ipc.transport";

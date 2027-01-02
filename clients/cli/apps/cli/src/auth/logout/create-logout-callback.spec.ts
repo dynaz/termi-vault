@@ -1,8 +1,8 @@
 import { mock, MockProxy } from "jest-mock-extended";
 
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { FakeAccountService, mockAccountServiceWith } from "@bitwarden/common/spec";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { FakeAccountService, mockAccountServiceWith } from "@termivault/common/spec";
+import { UserId } from "@termivault/common/types/guid";
 
 import { createLogoutCallback } from "./create-logout-callback";
 

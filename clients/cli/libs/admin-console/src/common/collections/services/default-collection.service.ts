@@ -18,19 +18,19 @@ import {
   CollectionView,
   Collection,
   CollectionData,
-} from "@bitwarden/common/admin-console/models/collections";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { SingleUserState, StateProvider } from "@bitwarden/common/platform/state";
-import { CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { OrgKey } from "@bitwarden/common/types/key";
-import { TreeNode } from "@bitwarden/common/vault/models/domain/tree-node";
-import { ServiceUtils } from "@bitwarden/common/vault/service-utils";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/admin-console/models/collections";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { SingleUserState, StateProvider } from "@termivault/common/platform/state";
+import { CollectionId, OrganizationId, UserId } from "@termivault/common/types/guid";
+import { OrgKey } from "@termivault/common/types/key";
+import { TreeNode } from "@termivault/common/vault/models/domain/tree-node";
+import { ServiceUtils } from "@termivault/common/vault/service-utils";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
-import { PerfTrackGroup } from "@bitwarden/logging";
+import { EncryptService } from "@termivault/legacy-crypto";
+import { PerfTrackGroup } from "@termivault/logging";
 
 import { CollectionEncryptionService } from "../abstractions/collection-encryption.service";
 import { CollectionService } from "../abstractions/collection.service";

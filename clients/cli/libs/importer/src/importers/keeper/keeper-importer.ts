@@ -1,8 +1,8 @@
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { FieldType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { FieldType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
 
 import { BaseImporter } from "../base-importer";
 

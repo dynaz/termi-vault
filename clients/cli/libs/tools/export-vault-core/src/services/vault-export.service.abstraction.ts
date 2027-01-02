@@ -1,6 +1,6 @@
 import { Observable } from "rxjs";
 
-import { UserId, OrganizationId } from "@bitwarden/common/types/guid";
+import { UserId, OrganizationId } from "@termivault/common/types/guid";
 
 import { ExportedVault } from "../types";
 

@@ -1,14 +1,14 @@
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { toTsBiometricsStatus } from "@bitwarden/common/key-management/biometrics-status-mapper";
-import { fromTsUserId } from "@bitwarden/common/key-management/utils";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
-import { BiometricsService, BiometricsStatus, KeyService } from "@bitwarden/key-management";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { toTsBiometricsStatus } from "@termivault/common/key-management/biometrics-status-mapper";
+import { fromTsUserId } from "@termivault/common/key-management/utils";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
+import { BiometricsService, BiometricsStatus, KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
 import {
   ipcRequestAuthenticateBiometrics,
   ipcRequestGetBiometricsStatus,

@@ -1,8 +1,8 @@
-import { SessionTimeoutTypeService } from "@bitwarden/common/key-management/session-timeout";
+import { SessionTimeoutTypeService } from "@termivault/common/key-management/session-timeout";
 import {
   VaultTimeout,
   VaultTimeoutStringType,
-} from "@bitwarden/common/key-management/vault-timeout";
+} from "@termivault/common/key-management/vault-timeout";
 
 export class CliSessionTimeoutTypeService implements SessionTimeoutTypeService {
   async isAvailable(timeout: VaultTimeout): Promise<boolean> {

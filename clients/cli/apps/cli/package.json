@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/cli",
+  "name": "@termivault/cli",
   "description": "TermiVault experimental self-hosted password manager CLI",
   "version": "2026.11.2",
   "keywords": [

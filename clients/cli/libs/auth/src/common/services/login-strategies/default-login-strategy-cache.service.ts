@@ -1,7 +1,7 @@
 import { Observable } from "rxjs";
 
-import { AuthenticationType } from "@bitwarden/common/auth/enums/authentication-type";
-import { GlobalState, GlobalStateProvider } from "@bitwarden/common/platform/state";
+import { AuthenticationType } from "@termivault/common/auth/enums/authentication-type";
+import { GlobalState, GlobalStateProvider } from "@termivault/common/platform/state";
 
 import { LoginStrategyCacheService } from "../../abstractions/login-strategy-cache.service";
 

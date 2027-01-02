@@ -4,16 +4,16 @@ import * as FormData from "form-data";
 import * as fe from "node-fetch";
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { TokenService } from "@bitwarden/common/auth/abstractions/token.service";
-import { LogoutReason } from "@bitwarden/common/auth/logout";
-import { VaultTimeoutSettingsService } from "@bitwarden/common/key-management/vault-timeout";
-import { AppIdService } from "@bitwarden/common/platform/abstractions/app-id.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { ApiService } from "@bitwarden/common/services/api.service";
-import { normalizeTermiVaultServer } from "@bitwarden/common/platform/misc/termivault-server";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { TokenService } from "@termivault/common/auth/abstractions/token.service";
+import { LogoutReason } from "@termivault/common/auth/logout";
+import { VaultTimeoutSettingsService } from "@termivault/common/key-management/vault-timeout";
+import { AppIdService } from "@termivault/common/platform/abstractions/app-id.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { ApiService } from "@termivault/common/services/api.service";
+import { normalizeTermiVaultServer } from "@termivault/common/platform/misc/termivault-server";
 
 (global as any).fetch = fe.default;
 (global as any).Request = fe.Request;

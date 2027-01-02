@@ -1,8 +1,8 @@
 import {
   OrganizationUserStatusType,
   OrganizationUserType,
-} from "@bitwarden/common/admin-console/enums";
-import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
+} from "@termivault/common/admin-console/enums";
+import { Organization } from "@termivault/common/admin-console/models/domain/organization";
 
 import { BaseResponse } from "../../../models/response/base.response";
 

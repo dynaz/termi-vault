@@ -1,19 +1,19 @@
 import { filter, firstValueFrom } from "rxjs";
 
-import { ClientType } from "@bitwarden/client-type";
+import { ClientType } from "@termivault/client-type";
 import {
   VAULT_TIMEOUT,
   VaultTimeoutStringType,
-} from "@bitwarden/common/key-management/vault-timeout";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { UserKey } from "@bitwarden/common/types/key";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/key-management/vault-timeout";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { UserKey } from "@termivault/common/types/key";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
-import { LogService } from "@bitwarden/logging";
-import { StateProvider, StateService } from "@bitwarden/state";
-import { UserId } from "@bitwarden/user-core";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
+import { LogService } from "@termivault/logging";
+import { StateProvider, StateService } from "@termivault/state";
+import { UserId } from "@termivault/user-core";
 
 import { AutoUnlockService } from "./auto-unlock.service";
 

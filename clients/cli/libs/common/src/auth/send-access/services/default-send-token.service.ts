@@ -5,7 +5,7 @@ import {
   SendAccessTokenRequest,
   SendAccessTokenResponse,
 } from "@bitwarden/sdk-internal";
-import { GlobalState, GlobalStateProvider } from "@bitwarden/state";
+import { GlobalState, GlobalStateProvider } from "@termivault/state";
 
 import { SendPasswordService } from "../../../key-management/sends/abstractions/send-password.service";
 import {

@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/admin-console",
+  "name": "@termivault/admin-console",
   "version": "0.0.0",
   "description": "Common code used across TermiVault JavaScript projects.",
   "keywords": [

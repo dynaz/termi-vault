@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/generator-navigation",
+  "name": "@termivault/generator-navigation",
   "version": "0.0.0",
   "description": "TermiVault credential generator selection settings service",
   "keywords": [

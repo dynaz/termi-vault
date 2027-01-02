@@ -1,7 +1,7 @@
-import { RangeWithDefault } from "@bitwarden/common/platform/misc/range-with-default";
+import { RangeWithDefault } from "@termivault/common/platform/misc/range-with-default";
 // eslint-disable-next-line no-restricted-imports
-import { Argon2KdfConfig, KdfConfig, KdfType, PBKDF2KdfConfig } from "@bitwarden/legacy-crypto";
-import { BitwardenPasswordProtectedFileFormat } from "@bitwarden/vault-export-core";
+import { Argon2KdfConfig, KdfConfig, KdfType, PBKDF2KdfConfig } from "@termivault/legacy-crypto";
+import { BitwardenPasswordProtectedFileFormat } from "@termivault/vault-export-core";
 
 /**
  * Floor for PBKDF2 iteration counts accepted on password-protected import files.

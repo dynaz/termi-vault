@@ -1,4 +1,4 @@
-import { EFFLongWordList } from "@bitwarden/common/platform/misc/wordlist";
+import { EFFLongWordList } from "@termivault/common/platform/misc/wordlist";
 
 import {
   CredentialGenerator,

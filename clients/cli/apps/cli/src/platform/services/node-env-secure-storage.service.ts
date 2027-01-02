@@ -2,11 +2,11 @@
 // @ts-strict-ignore
 import { throwError } from "rxjs";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { AbstractStorageService } from "@bitwarden/common/platform/abstractions/storage.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { AbstractStorageService } from "@termivault/common/platform/abstractions/storage.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
 // eslint-disable-next-line no-restricted-imports
-import { EncArrayBuffer, EncryptService, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { EncArrayBuffer, EncryptService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 export class NodeEnvSecureStorageService implements AbstractStorageService {
   constructor(

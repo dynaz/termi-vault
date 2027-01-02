@@ -1,4 +1,4 @@
-import { CipherType } from "@bitwarden/common/vault/enums";
+import { CipherType } from "@termivault/common/vault/enums";
 import { CipherType as SdkCipherType } from "@bitwarden/sdk-internal";
 
 /**

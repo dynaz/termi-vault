@@ -1,13 +1,13 @@
 import { firstValueFrom, map } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { SyncService } from "@bitwarden/common/vault/abstractions/sync/sync.service.abstraction";
-import { LogService } from "@bitwarden/logging";
-import { UnlockService } from "@bitwarden/unlock";
-import { UserId } from "@bitwarden/user-core";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { AuthService } from "@termivault/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { SyncService } from "@termivault/common/vault/abstractions/sync/sync.service.abstraction";
+import { LogService } from "@termivault/logging";
+import { UnlockService } from "@termivault/unlock";
+import { UserId } from "@termivault/user-core";
 
 import { Response } from "../models/response";
 import { TemplateResponse } from "../models/response/template.response";

@@ -26,100 +26,100 @@
     "sourceMap": true,
     "skipLibCheck": true,
     "paths": {
-      "@bitwarden/admin-console/common": [
+      "@termivault/admin-console/common": [
         "./libs/admin-console/src/common"
       ],
-      "@bitwarden/auth/common": [
+      "@termivault/auth/common": [
         "./libs/auth/src/common"
       ],
-      "@bitwarden/cli/*": [
+      "@termivault/cli/*": [
         "./apps/cli/src/*"
       ],
-      "@bitwarden/client-type": [
+      "@termivault/client-type": [
         "./libs/client-type/src/index.ts"
       ],
-      "@bitwarden/common/spec": [
+      "@termivault/common/spec": [
         "./libs/common/spec"
       ],
-      "@bitwarden/common/*": [
+      "@termivault/common/*": [
         "./libs/common/src/*"
       ],
-      "@bitwarden/core-test-utils": [
+      "@termivault/core-test-utils": [
         "./libs/core-test-utils/src/index.ts"
       ],
-      "@bitwarden/generator-core": [
+      "@termivault/generator-core": [
         "./libs/tools/generator/core/src"
       ],
-      "@bitwarden/generator-history": [
+      "@termivault/generator-history": [
         "./libs/tools/generator/extensions/history/src"
       ],
-      "@bitwarden/generator-legacy": [
+      "@termivault/generator-legacy": [
         "./libs/tools/generator/extensions/legacy/src"
       ],
-      "@bitwarden/generator-navigation": [
+      "@termivault/generator-navigation": [
         "./libs/tools/generator/extensions/navigation/src"
       ],
-      "@bitwarden/guid": [
+      "@termivault/guid": [
         "./libs/guid/src/index.ts"
       ],
-      "@bitwarden/importer-core": [
+      "@termivault/importer-core": [
         "./libs/importer/src"
       ],
-      "@bitwarden/key-management": [
+      "@termivault/key-management": [
         "./libs/key-management/src"
       ],
-      "@bitwarden/legacy-crypto": [
+      "@termivault/legacy-crypto": [
         "./libs/legacy-crypto/src/index.ts"
       ],
-      "@bitwarden/legacy-crypto/node": [
+      "@termivault/legacy-crypto/node": [
         "./libs/legacy-crypto/src/node/index.ts"
       ],
-      "@bitwarden/legacy-crypto/*": [
+      "@termivault/legacy-crypto/*": [
         "./libs/legacy-crypto/src/*"
       ],
-      "@bitwarden/logging": [
+      "@termivault/logging": [
         "./libs/logging/src"
       ],
-      "@bitwarden/messaging": [
+      "@termivault/messaging": [
         "./libs/messaging/src/index.ts"
       ],
-      "@bitwarden/node/*": [
+      "@termivault/node/*": [
         "./libs/node/src/*"
       ],
-      "@bitwarden/scheduling": [
+      "@termivault/scheduling": [
         "./libs/scheduling/src/index.ts"
       ],
-      "@bitwarden/serialization": [
+      "@termivault/serialization": [
         "./libs/serialization/src/index.ts"
       ],
-      "@bitwarden/state": [
+      "@termivault/state": [
         "./libs/state/src/index.ts"
       ],
-      "@bitwarden/state-internal": [
+      "@termivault/state-internal": [
         "./libs/state-internal/src/index.ts"
       ],
-      "@bitwarden/state-test-utils": [
+      "@termivault/state-test-utils": [
         "./libs/state-test-utils/src/index.ts"
       ],
-      "@bitwarden/storage-core": [
+      "@termivault/storage-core": [
         "./libs/storage-core/src/index.ts"
       ],
-      "@bitwarden/storage-test-utils": [
+      "@termivault/storage-test-utils": [
         "./libs/storage-test-utils/src/index.ts"
       ],
-      "@bitwarden/unlock": [
+      "@termivault/unlock": [
         "./libs/unlock/src/index.ts"
       ],
-      "@bitwarden/user-core": [
+      "@termivault/user-core": [
         "./libs/user-core/src/index.ts"
       ],
-      "@bitwarden/user-crypto-management": [
+      "@termivault/user-crypto-management": [
         "./libs/user-crypto-management/src/index.ts"
       ],
-      "@bitwarden/vault-export-core": [
+      "@termivault/vault-export-core": [
         "./libs/tools/export-vault-core/src"
       ],
-      "@bitwarden/managed-settings": [
+      "@termivault/managed-settings": [
         "./libs/managed-settings/src/index.ts"
       ]
     },

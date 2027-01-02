@@ -1,15 +1,15 @@
 import { mock } from "jest-mock-extended";
 import { BehaviorSubject, firstValueFrom, of, timeout } from "rxjs";
 
-import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { ConfigApiServiceAbstraction } from "@bitwarden/common/platform/abstractions/config/config-api.service.abstraction";
-import { Environment, EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { DefaultConfigService, GLOBAL_SERVER_CONFIGURATIONS, USER_SERVER_CONFIG } from "@bitwarden/common/platform/services/config/default-config.service";
-import { FakeStateProvider, mockAccountServiceWith } from "@bitwarden/common/spec";
-import { UserId } from "@bitwarden/common/types/guid";
+import { AuthService } from "@termivault/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { ConfigApiServiceAbstraction } from "@termivault/common/platform/abstractions/config/config-api.service.abstraction";
+import { Environment, EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { DefaultConfigService, GLOBAL_SERVER_CONFIGURATIONS, USER_SERVER_CONFIG } from "@termivault/common/platform/services/config/default-config.service";
+import { FakeStateProvider, mockAccountServiceWith } from "@termivault/common/spec";
+import { UserId } from "@termivault/common/types/guid";
 
 describe("unconfigured TermiVault configuration stream", () => {
   const userId = "synthetic-test-user" as UserId;

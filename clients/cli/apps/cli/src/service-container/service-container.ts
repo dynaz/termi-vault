@@ -11,7 +11,7 @@ import {
   DefaultCollectionService,
   DefaultOrganizationUserApiService,
   OrganizationUserApiService,
-} from "@bitwarden/admin-console/common";
+} from "@termivault/admin-console/common";
 import {
   InternalUserDecryptionOptionsServiceAbstraction,
   AuthRequestService,
@@ -20,170 +20,170 @@ import {
   LoginStrategyServiceAbstraction,
   DefaultLoginStrategySessionTimeoutService,
   UserDecryptionOptionsService,
-} from "@bitwarden/auth/common";
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { PolicyApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/policy/policy-api.service.abstraction";
-import { DefaultOrganizationService } from "@bitwarden/common/admin-console/services/organization/default-organization.service";
-import { OrganizationApiService } from "@bitwarden/common/admin-console/services/organization/organization-api.service";
-import { DefaultPolicyService } from "@bitwarden/common/admin-console/services/policy/default-policy.service";
-import { PolicyApiService } from "@bitwarden/common/admin-console/services/policy/policy-api.service";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { AvatarService as AvatarServiceAbstraction } from "@bitwarden/common/auth/abstractions/avatar.service";
-import { DevicesApiServiceAbstraction } from "@bitwarden/common/auth/abstractions/devices-api.service.abstraction";
-import { MasterPasswordApiService as MasterPasswordApiServiceAbstraction } from "@bitwarden/common/auth/abstractions/master-password-api.service.abstraction";
+} from "@termivault/auth/common";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { PolicyApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/policy/policy-api.service.abstraction";
+import { DefaultOrganizationService } from "@termivault/common/admin-console/services/organization/default-organization.service";
+import { OrganizationApiService } from "@termivault/common/admin-console/services/organization/organization-api.service";
+import { DefaultPolicyService } from "@termivault/common/admin-console/services/policy/default-policy.service";
+import { PolicyApiService } from "@termivault/common/admin-console/services/policy/policy-api.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { AvatarService as AvatarServiceAbstraction } from "@termivault/common/auth/abstractions/avatar.service";
+import { DevicesApiServiceAbstraction } from "@termivault/common/auth/abstractions/devices-api.service.abstraction";
+import { MasterPasswordApiService as MasterPasswordApiServiceAbstraction } from "@termivault/common/auth/abstractions/master-password-api.service.abstraction";
 import {
   AuthRequestApiServiceAbstraction,
   DefaultAuthRequestApiService,
-} from "@bitwarden/common/auth/login-via-auth-request";
-import { LogoutService } from "@bitwarden/common/auth/logout";
+} from "@termivault/common/auth/login-via-auth-request";
+import { LogoutService } from "@termivault/common/auth/logout";
 import {
   DefaultPasswordPreloginService,
   PasswordPreloginApiService,
   PasswordPreloginService,
-} from "@bitwarden/common/auth/password-prelogin";
-import { SendTokenService, DefaultSendTokenService } from "@bitwarden/common/auth/send-access";
-import { AccountServiceImplementation } from "@bitwarden/common/auth/services/account.service";
-import { AuthService } from "@bitwarden/common/auth/services/auth.service";
-import { AvatarService } from "@bitwarden/common/auth/services/avatar.service";
-import { DefaultActiveUserAccessor } from "@bitwarden/common/auth/services/default-active-user.accessor";
-import { DevicesApiServiceImplementation } from "@bitwarden/common/auth/services/devices-api.service.implementation";
-import { MasterPasswordApiService } from "@bitwarden/common/auth/services/master-password/master-password-api.service.implementation";
-import { TokenService } from "@bitwarden/common/auth/services/token.service";
-import { UserVerificationApiService } from "@bitwarden/common/auth/services/user-verification/user-verification-api.service";
-import { UserVerificationService } from "@bitwarden/common/auth/services/user-verification/user-verification.service";
+} from "@termivault/common/auth/password-prelogin";
+import { SendTokenService, DefaultSendTokenService } from "@termivault/common/auth/send-access";
+import { AccountServiceImplementation } from "@termivault/common/auth/services/account.service";
+import { AuthService } from "@termivault/common/auth/services/auth.service";
+import { AvatarService } from "@termivault/common/auth/services/avatar.service";
+import { DefaultActiveUserAccessor } from "@termivault/common/auth/services/default-active-user.accessor";
+import { DevicesApiServiceImplementation } from "@termivault/common/auth/services/devices-api.service.implementation";
+import { MasterPasswordApiService } from "@termivault/common/auth/services/master-password/master-password-api.service.implementation";
+import { TokenService } from "@termivault/common/auth/services/token.service";
+import { UserVerificationApiService } from "@termivault/common/auth/services/user-verification/user-verification-api.service";
+import { UserVerificationService } from "@termivault/common/auth/services/user-verification/user-verification.service";
 import {
   DefaultSsoJitProvisionFinishService,
   SsoJitProvisionFinishApiService,
   SsoJitProvisionFinishService,
-} from "@bitwarden/common/auth/sso-jit-provision-finish";
-import { SsoUrlService } from "@bitwarden/common/auth/sso-login";
+} from "@termivault/common/auth/sso-jit-provision-finish";
+import { SsoUrlService } from "@termivault/common/auth/sso-login";
 import {
   DefaultTwoFactorService,
   TwoFactorService,
   TwoFactorApiService,
   DefaultTwoFactorApiService,
-} from "@bitwarden/common/auth/two-factor";
+} from "@termivault/common/auth/two-factor";
 import {
   AutofillSettingsService,
   AutofillSettingsServiceAbstraction,
-} from "@bitwarden/common/autofill/services/autofill-settings.service";
+} from "@termivault/common/autofill/services/autofill-settings.service";
 import {
   DefaultDomainSettingsService,
   DomainSettingsService,
-} from "@bitwarden/common/autofill/services/domain-settings.service";
-import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
-import { PremiumCheckoutPendingService } from "@bitwarden/common/billing/abstractions/account/premium-checkout-pending.service";
-import { DefaultBillingAccountProfileStateService } from "@bitwarden/common/billing/services/account/billing-account-profile-state.service";
-import { DefaultPremiumCheckoutPendingService } from "@bitwarden/common/billing/services/account/default-premium-checkout-pending.service";
+} from "@termivault/common/autofill/services/domain-settings.service";
+import { BillingAccountProfileStateService } from "@termivault/common/billing/abstractions/account/billing-account-profile-state.service";
+import { PremiumCheckoutPendingService } from "@termivault/common/billing/abstractions/account/premium-checkout-pending.service";
+import { DefaultBillingAccountProfileStateService } from "@termivault/common/billing/services/account/billing-account-profile-state.service";
+import { DefaultPremiumCheckoutPendingService } from "@termivault/common/billing/services/account/default-premium-checkout-pending.service";
 import {
   EventUploadService as EventUploadServiceAbstraction,
   EventCollectionService as EventCollectionServiceAbstraction,
-} from "@bitwarden/common/dirt/event-logs";
-import { EventCollectionService } from "@bitwarden/common/dirt/event-logs/services/event-collection.service";
-import { EventUploadService } from "@bitwarden/common/dirt/event-logs/services/event-upload.service";
-import { HibpApiService } from "@bitwarden/common/dirt/services/hibp-api.service";
-import { ClientType } from "@bitwarden/common/enums";
-import { DefaultAccountCryptographicStateService } from "@bitwarden/common/key-management/account-cryptography/default-account-cryptographic-state.service";
-import { DeviceTrustServiceAbstraction } from "@bitwarden/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
-import { DeviceTrustService } from "@bitwarden/common/key-management/device-trust/services/device-trust.service.implementation";
-import { DefaultEncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/default-encrypted-migrator";
-import { EncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/services/key-connector.service";
-import { MasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/abstractions/master-password-unlock.service";
-import { InternalMasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
-import { DefaultMasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/services/default-master-password-unlock.service";
-import { MasterPasswordService } from "@bitwarden/common/key-management/master-password/services/master-password.service";
-import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.service.abstraction";
-import { PinService } from "@bitwarden/common/key-management/pin/pin.service.implementation";
-import { SendPasswordService } from "@bitwarden/common/key-management/sends/abstractions/send-password.service";
-import { DefaultSendPasswordService } from "@bitwarden/common/key-management/sends/services/default-send-password.service";
-import { V2UpgradeTokenStateService } from "@bitwarden/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
-import { DefaultV2UpgradeTokenStateService } from "@bitwarden/common/key-management/upgrade-token/services/default-v2-upgrade-token-state.service";
+} from "@termivault/common/dirt/event-logs";
+import { EventCollectionService } from "@termivault/common/dirt/event-logs/services/event-collection.service";
+import { EventUploadService } from "@termivault/common/dirt/event-logs/services/event-upload.service";
+import { HibpApiService } from "@termivault/common/dirt/services/hibp-api.service";
+import { ClientType } from "@termivault/common/enums";
+import { DefaultAccountCryptographicStateService } from "@termivault/common/key-management/account-cryptography/default-account-cryptographic-state.service";
+import { DeviceTrustServiceAbstraction } from "@termivault/common/key-management/device-trust/abstractions/device-trust.service.abstraction";
+import { DeviceTrustService } from "@termivault/common/key-management/device-trust/services/device-trust.service.implementation";
+import { DefaultEncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/default-encrypted-migrator";
+import { EncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/services/key-connector.service";
+import { MasterPasswordUnlockService } from "@termivault/common/key-management/master-password/abstractions/master-password-unlock.service";
+import { InternalMasterPasswordServiceAbstraction } from "@termivault/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { DefaultMasterPasswordUnlockService } from "@termivault/common/key-management/master-password/services/default-master-password-unlock.service";
+import { MasterPasswordService } from "@termivault/common/key-management/master-password/services/master-password.service";
+import { PinServiceAbstraction } from "@termivault/common/key-management/pin/pin.service.abstraction";
+import { PinService } from "@termivault/common/key-management/pin/pin.service.implementation";
+import { SendPasswordService } from "@termivault/common/key-management/sends/abstractions/send-password.service";
+import { DefaultSendPasswordService } from "@termivault/common/key-management/sends/services/default-send-password.service";
+import { V2UpgradeTokenStateService } from "@termivault/common/key-management/upgrade-token/abstractions/v2-upgrade-token-state.service.abstraction";
+import { DefaultV2UpgradeTokenStateService } from "@termivault/common/key-management/upgrade-token/services/default-v2-upgrade-token-state.service";
 import {
   DefaultVaultTimeoutService,
   DefaultVaultTimeoutSettingsService,
   VaultTimeoutService,
   VaultTimeoutSettingsService,
   VaultTimeoutStringType,
-} from "@bitwarden/common/key-management/vault-timeout";
-import { AvailableRegionsService } from "@bitwarden/common/platform/abstractions/available-regions.service";
-import { ConfigApiServiceAbstraction } from "@bitwarden/common/platform/abstractions/config/config-api.service.abstraction";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
+} from "@termivault/common/key-management/vault-timeout";
+import { AvailableRegionsService } from "@termivault/common/platform/abstractions/available-regions.service";
+import { ConfigApiServiceAbstraction } from "@termivault/common/platform/abstractions/config/config-api.service.abstraction";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
 import {
   EnvironmentService,
   RegionConfig,
-} from "@bitwarden/common/platform/abstractions/environment.service";
-import { GovModeService } from "@bitwarden/common/platform/abstractions/gov-mode.service";
-import { RegisterSdkService } from "@bitwarden/common/platform/abstractions/sdk/register-sdk.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { LogLevelType } from "@bitwarden/common/platform/enums";
-import { MessageListener, MessageSender } from "@bitwarden/common/platform/messaging";
+} from "@termivault/common/platform/abstractions/environment.service";
+import { GovModeService } from "@termivault/common/platform/abstractions/gov-mode.service";
+import { RegisterSdkService } from "@termivault/common/platform/abstractions/sdk/register-sdk.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { LogLevelType } from "@termivault/common/platform/enums";
+import { MessageListener, MessageSender } from "@termivault/common/platform/messaging";
 import {
   TaskSchedulerService,
   DefaultTaskSchedulerService,
-} from "@bitwarden/common/platform/scheduling";
-import { AppIdService } from "@bitwarden/common/platform/services/app-id.service";
-import { ConfigApiService } from "@bitwarden/common/platform/services/config/config-api.service";
-import { DefaultConfigService } from "@bitwarden/common/platform/services/config/default-config.service";
-import { ContainerService } from "@bitwarden/common/platform/services/container.service";
-import { DefaultAvailableRegionsService } from "@bitwarden/common/platform/services/default-available-regions.service";
-import { DefaultEnvironmentService } from "@bitwarden/common/platform/services/default-environment.service";
-import { DefaultGovModeService } from "@bitwarden/common/platform/services/default-gov-mode.service";
-import { FileUploadService } from "@bitwarden/common/platform/services/file-upload/file-upload.service";
-import { MemoryStorageService } from "@bitwarden/common/platform/services/memory-storage.service";
-import { MigrationBuilderService } from "@bitwarden/common/platform/services/migration-builder.service";
-import { MigrationRunner } from "@bitwarden/common/platform/services/migration-runner";
-import { DefaultSdkClientFactory } from "@bitwarden/common/platform/services/sdk/default-sdk-client-factory";
-import { DefaultSdkService } from "@bitwarden/common/platform/services/sdk/default-sdk.service";
-import { NoopSdkClientFactory } from "@bitwarden/common/platform/services/sdk/noop-sdk-client-factory";
-import { DefaultRegisterSdkService } from "@bitwarden/common/platform/services/sdk/register-sdk.service";
-import { StorageServiceProvider } from "@bitwarden/common/platform/services/storage-service.provider";
-import { SyncService } from "@bitwarden/common/platform/sync";
+} from "@termivault/common/platform/scheduling";
+import { AppIdService } from "@termivault/common/platform/services/app-id.service";
+import { ConfigApiService } from "@termivault/common/platform/services/config/config-api.service";
+import { DefaultConfigService } from "@termivault/common/platform/services/config/default-config.service";
+import { ContainerService } from "@termivault/common/platform/services/container.service";
+import { DefaultAvailableRegionsService } from "@termivault/common/platform/services/default-available-regions.service";
+import { DefaultEnvironmentService } from "@termivault/common/platform/services/default-environment.service";
+import { DefaultGovModeService } from "@termivault/common/platform/services/default-gov-mode.service";
+import { FileUploadService } from "@termivault/common/platform/services/file-upload/file-upload.service";
+import { MemoryStorageService } from "@termivault/common/platform/services/memory-storage.service";
+import { MigrationBuilderService } from "@termivault/common/platform/services/migration-builder.service";
+import { MigrationRunner } from "@termivault/common/platform/services/migration-runner";
+import { DefaultSdkClientFactory } from "@termivault/common/platform/services/sdk/default-sdk-client-factory";
+import { DefaultSdkService } from "@termivault/common/platform/services/sdk/default-sdk.service";
+import { NoopSdkClientFactory } from "@termivault/common/platform/services/sdk/noop-sdk-client-factory";
+import { DefaultRegisterSdkService } from "@termivault/common/platform/services/sdk/register-sdk.service";
+import { StorageServiceProvider } from "@termivault/common/platform/services/storage-service.provider";
+import { SyncService } from "@termivault/common/platform/sync";
 // eslint-disable-next-line no-restricted-imports -- Needed for service construction
-import { DefaultSyncService } from "@bitwarden/common/platform/sync/internal";
-import { ProviderApiServiceAbstraction } from "@bitwarden/common/provider";
-import { ProviderApiService } from "@bitwarden/common/provider/services/provider-api.service";
-import { ProviderService } from "@bitwarden/common/provider/services/provider.service";
-import { AuditService } from "@bitwarden/common/services/audit.service";
-import { KeyServiceLegacyEncryptorProvider } from "@bitwarden/common/tools/cryptography/key-service-legacy-encryptor-provider";
-import { buildExtensionRegistry } from "@bitwarden/common/tools/extension/factory";
+import { DefaultSyncService } from "@termivault/common/platform/sync/internal";
+import { ProviderApiServiceAbstraction } from "@termivault/common/provider";
+import { ProviderApiService } from "@termivault/common/provider/services/provider-api.service";
+import { ProviderService } from "@termivault/common/provider/services/provider.service";
+import { AuditService } from "@termivault/common/services/audit.service";
+import { KeyServiceLegacyEncryptorProvider } from "@termivault/common/tools/cryptography/key-service-legacy-encryptor-provider";
+import { buildExtensionRegistry } from "@termivault/common/tools/extension/factory";
 import {
   PasswordStrengthService,
   PasswordStrengthServiceAbstraction,
-} from "@bitwarden/common/tools/password-strength";
-import { createSystemServiceProvider } from "@bitwarden/common/tools/providers";
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
-import { SendStateProvider } from "@bitwarden/common/tools/send/services/send-state.provider";
-import { SendService } from "@bitwarden/common/tools/send/services/send.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
-import { CipherEncryptionService } from "@bitwarden/common/vault/abstractions/cipher-encryption.service";
-import { CipherRiskService } from "@bitwarden/common/vault/abstractions/cipher-risk.service";
-import { CipherSdkService } from "@bitwarden/common/vault/abstractions/cipher-sdk.service";
-import { InternalFolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { RevealedCipherService } from "@bitwarden/common/vault/abstractions/revealed-cipher.service";
+} from "@termivault/common/tools/password-strength";
+import { createSystemServiceProvider } from "@termivault/common/tools/providers";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
+import { SendStateProvider } from "@termivault/common/tools/send/services/send-state.provider";
+import { SendService } from "@termivault/common/tools/send/services/send.service";
+import { UserId } from "@termivault/common/types/guid";
+import { CipherArchiveService } from "@termivault/common/vault/abstractions/cipher-archive.service";
+import { CipherEncryptionService } from "@termivault/common/vault/abstractions/cipher-encryption.service";
+import { CipherRiskService } from "@termivault/common/vault/abstractions/cipher-risk.service";
+import { CipherSdkService } from "@termivault/common/vault/abstractions/cipher-sdk.service";
+import { InternalFolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { RevealedCipherService } from "@termivault/common/vault/abstractions/revealed-cipher.service";
 import {
   CipherAuthorizationService,
   DefaultCipherAuthorizationService,
-} from "@bitwarden/common/vault/services/cipher-authorization.service";
-import { DefaultCipherSdkService } from "@bitwarden/common/vault/services/cipher-sdk.service";
-import { CipherService } from "@bitwarden/common/vault/services/cipher.service";
-import { DefaultCipherArchiveService } from "@bitwarden/common/vault/services/default-cipher-archive.service";
-import { DefaultCipherEncryptionService } from "@bitwarden/common/vault/services/default-cipher-encryption.service";
-import { DefaultCipherRiskService } from "@bitwarden/common/vault/services/default-cipher-risk.service";
-import { CipherFileUploadService } from "@bitwarden/common/vault/services/file-upload/cipher-file-upload.service";
-import { FolderApiService } from "@bitwarden/common/vault/services/folder/folder-api.service";
-import { FolderService } from "@bitwarden/common/vault/services/folder/folder.service";
-import { NoopRevealedCipherService } from "@bitwarden/common/vault/services/noop-revealed-cipher.service";
-import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
-import { SearchService } from "@bitwarden/common/vault/services/search.service";
-import { TotpService } from "@bitwarden/common/vault/services/totp.service";
+} from "@termivault/common/vault/services/cipher-authorization.service";
+import { DefaultCipherSdkService } from "@termivault/common/vault/services/cipher-sdk.service";
+import { CipherService } from "@termivault/common/vault/services/cipher.service";
+import { DefaultCipherArchiveService } from "@termivault/common/vault/services/default-cipher-archive.service";
+import { DefaultCipherEncryptionService } from "@termivault/common/vault/services/default-cipher-encryption.service";
+import { DefaultCipherRiskService } from "@termivault/common/vault/services/default-cipher-risk.service";
+import { CipherFileUploadService } from "@termivault/common/vault/services/file-upload/cipher-file-upload.service";
+import { FolderApiService } from "@termivault/common/vault/services/folder/folder-api.service";
+import { FolderService } from "@termivault/common/vault/services/folder/folder.service";
+import { NoopRevealedCipherService } from "@termivault/common/vault/services/noop-revealed-cipher.service";
+import { RestrictedItemTypesService } from "@termivault/common/vault/services/restricted-item-types.service";
+import { SearchService } from "@termivault/common/vault/services/search.service";
+import { TotpService } from "@termivault/common/vault/services/totp.service";
 import {
   legacyPasswordGenerationServiceFactory,
   PasswordGenerationServiceAbstraction,
-} from "@bitwarden/generator-legacy";
+} from "@termivault/generator-legacy";
 import {
   DefaultImportMetadataService,
   ImportApiService,
@@ -191,29 +191,29 @@ import {
   ImportMetadataServiceAbstraction,
   ImportService,
   ImportServiceAbstraction,
-} from "@bitwarden/importer-core";
+} from "@termivault/importer-core";
 import {
   DefaultKdfConfigService,
   KdfConfigService,
   DefaultKeyService as KeyService,
   BiometricStateService,
   DefaultBiometricStateService,
-} from "@bitwarden/key-management";
+} from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import {
   DefaultKeyGenerationService,
   DefaultLegacyCompatKeyService as LegacyCompatKeyService,
   EncryptServiceImplementation,
   KeyGenerationService,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 // eslint-disable-next-line no-restricted-imports
-import { NodeCryptoFunctionService } from "@bitwarden/legacy-crypto/node";
-import { FlightRecorderLogRecorder } from "@bitwarden/logging";
+import { NodeCryptoFunctionService } from "@termivault/legacy-crypto/node";
+import { FlightRecorderLogRecorder } from "@termivault/logging";
 import {
   DefaultManagedSettingsService,
   DevManagedSettingsService,
   ManagedSettingsService,
-} from "@bitwarden/managed-settings";
+} from "@termivault/managed-settings";
 import { FlightRecorderClient } from "@bitwarden/sdk-internal";
 import {
   ActiveUserStateProvider,
@@ -223,7 +223,7 @@ import {
   StateEventRunnerService,
   StateProvider,
   StateService,
-} from "@bitwarden/state";
+} from "@termivault/state";
 import {
   DefaultActiveUserStateProvider,
   DefaultDerivedStateProvider,
@@ -233,8 +233,8 @@ import {
   DefaultStateEventRunnerService,
   DefaultStateProvider,
   DefaultStateService,
-} from "@bitwarden/state-internal";
-import { SerializedMemoryStorageService } from "@bitwarden/storage-core";
+} from "@termivault/state-internal";
+import { SerializedMemoryStorageService } from "@termivault/storage-core";
 import {
   AutoUnlockService,
   DefaultAutoUnlockService,
@@ -242,7 +242,7 @@ import {
   LockService,
   DefaultUnlockService,
   UnlockService,
-} from "@bitwarden/unlock";
+} from "@termivault/unlock";
 import {
   IndividualVaultExportService,
   IndividualVaultExportServiceAbstraction,
@@ -252,7 +252,7 @@ import {
   VaultExportService,
   VaultExportServiceAbstraction,
   DefaultVaultExportApiService,
-} from "@bitwarden/vault-export-core";
+} from "@termivault/vault-export-core";
 
 import { CliLogoutService } from "../auth/logout/cli-logout.service";
 import { createLogoutCallback } from "../auth/logout/create-logout-callback";

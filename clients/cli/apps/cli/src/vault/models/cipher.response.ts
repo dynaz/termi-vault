@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { CipherWithIdExport } from "@bitwarden/common/models/export/cipher-with-ids.export";
-import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { CipherWithIdExport } from "@termivault/common/models/export/cipher-with-ids.export";
+import { CipherType, FieldType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 
 import { BaseResponse } from "../../models/response/base.response";
 import { LoginResponse } from "../../models/response/login.response";

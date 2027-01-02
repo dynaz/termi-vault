@@ -9,8 +9,8 @@ import {
   SingleUserStateProvider,
   StateUpdateOptions,
   UserKeyDefinition,
-} from "@bitwarden/state";
-import { UserId } from "@bitwarden/user-core";
+} from "@termivault/state";
+import { UserId } from "@termivault/user-core";
 
 export class DefaultActiveUserState<T> implements ActiveUserState<T> {
   [activeMarker]: true;

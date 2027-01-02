@@ -3,13 +3,13 @@
 import { OptionValues } from "commander";
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
 import {
   EnvironmentService,
   Region,
-} from "@bitwarden/common/platform/abstractions/environment.service";
+} from "@termivault/common/platform/abstractions/environment.service";
 
-import { isUnconfiguredTermiVaultUrl, normalizeTermiVaultServer } from "@bitwarden/common/platform/misc/termivault-server";
+import { isUnconfiguredTermiVaultUrl, normalizeTermiVaultServer } from "@termivault/common/platform/misc/termivault-server";
 
 import { Response } from "../../models/response";
 import { MessageResponse } from "../../models/response/message.response";

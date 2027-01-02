@@ -8,7 +8,7 @@ import {
   KdfType,
   PBKDF2KdfConfig,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 import {
   EncString,
   KeyId,
@@ -26,7 +26,7 @@ import {
   PIN_DISK,
   PIN_MEMORY,
   UserKeyDefinition,
-} from "@bitwarden/state";
+} from "@termivault/state";
 
 import { UserKey } from "../types/key";
 

@@ -2,7 +2,7 @@ import {
   CipherWithIdExport,
   CollectionWithIdExport,
   FolderWithIdExport,
-} from "@bitwarden/common/models/export";
+} from "@termivault/common/models/export";
 
 // Base
 export type BitwardenJsonExport = BitwardenUnEncryptedJsonExport | BitwardenEncryptedJsonExport;

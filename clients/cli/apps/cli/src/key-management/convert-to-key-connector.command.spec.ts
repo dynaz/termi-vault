@@ -2,17 +2,17 @@ import { createPromptModule } from "inquirer";
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { Organization } from "@termivault/common/admin-console/models/domain/organization";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
 import {
   Environment,
   EnvironmentService,
   Region,
   Urls,
-} from "@bitwarden/common/platform/abstractions/environment.service";
-import { UserId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/platform/abstractions/environment.service";
+import { UserId } from "@termivault/common/types/guid";
 
 import { Response } from "../models/response";
 import { MessageResponse } from "../models/response/message.response";

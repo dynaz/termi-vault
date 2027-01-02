@@ -2,14 +2,14 @@
 // @ts-strict-ignore
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
-import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
-import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
-import { SendType } from "@bitwarden/common/tools/send/types/send-type";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { BillingAccountProfileStateService } from "@termivault/common/billing/abstractions/account/billing-account-profile-state.service";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service.abstraction";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
+import { SendService } from "@termivault/common/tools/send/services/send.service.abstraction";
+import { AuthType } from "@termivault/common/tools/send/types/auth-type";
+import { SendType } from "@termivault/common/tools/send/types/send-type";
 
 import { Response } from "../../../models/response";
 import { CliUtils } from "../../../utils";

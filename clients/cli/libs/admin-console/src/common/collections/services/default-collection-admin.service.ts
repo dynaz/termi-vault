@@ -1,10 +1,10 @@
 import { combineLatest, firstValueFrom, from, map, Observable, of, switchMap } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
 import {
   getOrganizationById,
   OrganizationService,
-} from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
+} from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
 import {
   CollectionAccessSelectionView,
   CollectionAdminView,
@@ -12,13 +12,13 @@ import {
   CollectionDetailsResponse,
   CollectionResponse,
   CollectionData,
-} from "@bitwarden/common/admin-console/models/collections";
-import { SelectionReadOnlyRequest } from "@bitwarden/common/admin-console/models/request/selection-read-only.request";
-import { CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { OrgKey } from "@bitwarden/common/types/key";
-import { KeyService } from "@bitwarden/key-management";
+} from "@termivault/common/admin-console/models/collections";
+import { SelectionReadOnlyRequest } from "@termivault/common/admin-console/models/request/selection-read-only.request";
+import { CollectionId, OrganizationId, UserId } from "@termivault/common/types/guid";
+import { OrgKey } from "@termivault/common/types/key";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 
 import { CollectionAdminService, CollectionService } from "../abstractions";
 import {

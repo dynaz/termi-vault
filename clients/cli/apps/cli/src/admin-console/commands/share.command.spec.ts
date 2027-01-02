@@ -1,17 +1,17 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { CollectionService } from "@bitwarden/admin-console/common";
-import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
-import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
-import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { mockAccountInfoWith } from "@bitwarden/common/spec";
-import { OrganizationId } from "@bitwarden/common/types/guid";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { UserId } from "@bitwarden/user-core";
+import { CollectionService } from "@termivault/admin-console/common";
+import { OrganizationService } from "@termivault/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { CollectionView } from "@termivault/common/admin-console/models/collections";
+import { Organization } from "@termivault/common/admin-console/models/domain/organization";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { mockAccountInfoWith } from "@termivault/common/spec";
+import { OrganizationId } from "@termivault/common/types/guid";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { Cipher } from "@termivault/common/vault/models/domain/cipher";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { UserId } from "@termivault/user-core";
 
 import { ShareCommand } from "./share.command";
 

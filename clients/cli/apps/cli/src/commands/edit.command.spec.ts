@@ -2,27 +2,27 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { mockAccountInfoWith } from "@bitwarden/common/spec";
-import { OrganizationId } from "@bitwarden/common/types/guid";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { FolderApiServiceAbstraction } from "@bitwarden/common/vault/abstractions/folder/folder-api.service.abstraction";
-import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
-import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
-import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
-import { CipherAuthorizationService } from "@bitwarden/common/vault/services/cipher-authorization.service";
-import { KeyService } from "@bitwarden/key-management";
+import { ApiService } from "@termivault/common/abstractions/api.service";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { BillingAccountProfileStateService } from "@termivault/common/billing/abstractions";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { mockAccountInfoWith } from "@termivault/common/spec";
+import { OrganizationId } from "@termivault/common/types/guid";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { FolderApiServiceAbstraction } from "@termivault/common/vault/abstractions/folder/folder-api.service.abstraction";
+import { FolderService } from "@termivault/common/vault/abstractions/folder/folder.service.abstraction";
+import { CipherType, FieldType } from "@termivault/common/vault/enums";
+import { Cipher } from "@termivault/common/vault/models/domain/cipher";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { LoginView } from "@termivault/common/vault/models/view/login.view";
+import { CipherAuthorizationService } from "@termivault/common/vault/services/cipher-authorization.service";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
-import { UserId } from "@bitwarden/user-core";
+import { EncryptService } from "@termivault/legacy-crypto";
+import { UserId } from "@termivault/user-core";
 
 import { OrganizationCollectionRequest } from "../admin-console/models/request/organization-collection.request";
 import { CliRestrictedItemTypesService } from "../vault/services/cli-restricted-item-types.service";

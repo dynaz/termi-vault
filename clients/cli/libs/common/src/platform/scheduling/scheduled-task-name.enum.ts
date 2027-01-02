@@ -1,1 +1,1 @@
-export * from "@bitwarden/scheduling";
+export * from "@termivault/scheduling";

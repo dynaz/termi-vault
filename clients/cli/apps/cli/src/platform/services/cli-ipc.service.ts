@@ -1,8 +1,8 @@
 import { lt } from "semver";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { IpcService } from "@bitwarden/common/platform/ipc";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { IpcService } from "@termivault/common/platform/ipc";
 import {
   IncomingMessage,
   IpcClient,

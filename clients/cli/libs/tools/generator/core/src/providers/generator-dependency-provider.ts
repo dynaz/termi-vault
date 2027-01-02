@@ -1,5 +1,5 @@
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { RestClient } from "@bitwarden/common/tools/integration/rpc";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { RestClient } from "@termivault/common/tools/integration/rpc";
 import { PasswordManagerClient } from "@bitwarden/sdk-internal";
 
 import { Randomizer } from "../abstractions";

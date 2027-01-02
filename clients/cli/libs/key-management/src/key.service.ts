@@ -13,25 +13,25 @@ import {
   switchMap,
 } from "rxjs";
 
-import { EncryptedOrganizationKeyData } from "@bitwarden/common/admin-console/models/data/encrypted-organization-key.data";
-import { BaseEncryptedOrganizationKey } from "@bitwarden/common/admin-console/models/domain/encrypted-organization-key";
-import { ProfileOrganizationResponse } from "@bitwarden/common/admin-console/models/response/profile-organization.response";
-import { AccountCryptographicStateService } from "@bitwarden/common/key-management/account-cryptography/account-cryptographic-state.service";
-import { USER_KEY } from "@bitwarden/common/key-management/state-definitions";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { asUuid, SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { StateService } from "@bitwarden/common/platform/abstractions/state.service";
-import { convertValues } from "@bitwarden/common/platform/misc/convert-values";
-import { USER_ENCRYPTED_ORGANIZATION_KEYS } from "@bitwarden/common/platform/services/key-state/org-keys.state";
-import { USER_ENCRYPTED_PROVIDER_KEYS } from "@bitwarden/common/platform/services/key-state/provider-keys.state";
-import { USER_EVER_HAD_USER_KEY } from "@bitwarden/common/platform/services/key-state/user-key.state";
-import { StateProvider } from "@bitwarden/common/platform/state";
+import { EncryptedOrganizationKeyData } from "@termivault/common/admin-console/models/data/encrypted-organization-key.data";
+import { BaseEncryptedOrganizationKey } from "@termivault/common/admin-console/models/domain/encrypted-organization-key";
+import { ProfileOrganizationResponse } from "@termivault/common/admin-console/models/response/profile-organization.response";
+import { AccountCryptographicStateService } from "@termivault/common/key-management/account-cryptography/account-cryptographic-state.service";
+import { USER_KEY } from "@termivault/common/key-management/state-definitions";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { asUuid, SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { StateService } from "@termivault/common/platform/abstractions/state.service";
+import { convertValues } from "@termivault/common/platform/misc/convert-values";
+import { USER_ENCRYPTED_ORGANIZATION_KEYS } from "@termivault/common/platform/services/key-state/org-keys.state";
+import { USER_ENCRYPTED_PROVIDER_KEYS } from "@termivault/common/platform/services/key-state/provider-keys.state";
+import { USER_EVER_HAD_USER_KEY } from "@termivault/common/platform/services/key-state/user-key.state";
+import { StateProvider } from "@termivault/common/platform/state";
 import {
   ProfileProviderOrganizationResponse,
   ProfileProviderResponse,
-} from "@bitwarden/common/provider";
-import { OrganizationId, ProviderId, UserId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/provider";
+import { OrganizationId, ProviderId, UserId } from "@termivault/common/types/guid";
 import {
   OrgKey,
   UserKey,
@@ -39,7 +39,7 @@ import {
   ProviderKey,
   UserPrivateKey,
   UserPublicKey,
-} from "@bitwarden/common/types/key";
+} from "@termivault/common/types/key";
 // eslint-disable-next-line no-restricted-imports
 import {
   CryptoFunctionService,
@@ -47,8 +47,8 @@ import {
   EncryptService,
   EncString,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
-import { measured, PerfTrackGroup } from "@bitwarden/logging";
+} from "@termivault/legacy-crypto";
+import { measured, PerfTrackGroup } from "@termivault/logging";
 import { UnsignedSharedKey, WrappedAccountCryptographicState } from "@bitwarden/sdk-internal";
 
 import {

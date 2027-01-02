@@ -1,6 +1,6 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { SendFileView } from "@bitwarden/common/tools/send/models/view/send-file.view";
+import { SendFileView } from "@termivault/common/tools/send/models/view/send-file.view";
 
 export class SendFileResponse {
   static template(fileName = "file attachment location"): SendFileResponse {

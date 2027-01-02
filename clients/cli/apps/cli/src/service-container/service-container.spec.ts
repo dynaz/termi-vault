@@ -1,8 +1,8 @@
 import { of } from "rxjs";
 
-import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
-import { UserId } from "@bitwarden/common/types/guid";
-import { LockSource } from "@bitwarden/unlock";
+import { AuthenticationStatus } from "@termivault/common/auth/enums/authentication-status";
+import { UserId } from "@termivault/common/types/guid";
+import { LockSource } from "@termivault/unlock";
 
 import { CliLogoutService } from "../auth/logout/cli-logout.service";
 import { CliLicenseType } from "../platform/cli-license-type";

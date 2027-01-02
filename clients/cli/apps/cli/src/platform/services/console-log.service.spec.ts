@@ -1,4 +1,4 @@
-import { interceptConsole, restoreConsole } from "@bitwarden/common/spec";
+import { interceptConsole, restoreConsole } from "@termivault/common/spec";
 
 import { ConsoleLogService } from "./console-log.service";
 

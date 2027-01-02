@@ -1,8 +1,8 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
 // eslint-disable-next-line no-restricted-imports
-import { EncryptService } from "@bitwarden/legacy-crypto";
+import { EncryptService } from "@termivault/legacy-crypto";
 
 import { Response } from "../models/response";
 import { FileResponse } from "../models/response/file.response";

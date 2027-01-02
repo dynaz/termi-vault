@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
 
-import { I18nService as BaseI18nService } from "@bitwarden/common/platform/services/i18n.service";
-import { GlobalStateProvider } from "@bitwarden/common/platform/state";
+import { I18nService as BaseI18nService } from "@termivault/common/platform/services/i18n.service";
+import { GlobalStateProvider } from "@termivault/common/platform/state";
 
 export class I18nService extends BaseI18nService {
   constructor(

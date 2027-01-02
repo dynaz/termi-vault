@@ -2,8 +2,8 @@
 // @ts-strict-ignore
 import { Observable } from "rxjs";
 
-import { UserId } from "@bitwarden/common/types/guid";
-import { CredentialType } from "@bitwarden/generator-core";
+import { UserId } from "@termivault/common/types/guid";
+import { CredentialType } from "@termivault/generator-core";
 
 import { GeneratedCredential } from "./generated-credential";
 

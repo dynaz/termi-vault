@@ -2,12 +2,12 @@
 // @ts-strict-ignore
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { SendService } from "@bitwarden/common/tools/send/services//send.service.abstraction";
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { SendService } from "@termivault/common/tools/send/services//send.service.abstraction";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service.abstraction";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
 
 import { Response } from "../../../models/response";
 import { SendResponse } from "../models/send.response";

@@ -1,9 +1,9 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
-import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
-import { SendType } from "@bitwarden/common/tools/send/types/send-type";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { SendView } from "@termivault/common/tools/send/models/view/send.view";
+import { AuthType } from "@termivault/common/tools/send/types/auth-type";
+import { SendType } from "@termivault/common/tools/send/types/send-type";
 
 import { BaseResponse } from "../../../models/response/base.response";
 

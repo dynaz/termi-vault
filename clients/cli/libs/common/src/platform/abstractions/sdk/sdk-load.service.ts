@@ -1,4 +1,4 @@
-import { measured, PerfTrackGroup } from "@bitwarden/logging";
+import { measured, PerfTrackGroup } from "@termivault/logging";
 import { init_sdk, LogLevel } from "@bitwarden/sdk-internal";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used in docs

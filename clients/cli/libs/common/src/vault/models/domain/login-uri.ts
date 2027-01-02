@@ -1,7 +1,7 @@
 import { Jsonify } from "type-fest";
 
 // eslint-disable-next-line no-restricted-imports
-import { EncString } from "@bitwarden/legacy-crypto";
+import { EncString } from "@termivault/legacy-crypto";
 import { LoginUri as SdkLoginUri } from "@bitwarden/sdk-internal";
 
 import {

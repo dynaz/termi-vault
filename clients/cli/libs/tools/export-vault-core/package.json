@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/vault-export-core",
+  "name": "@termivault/vault-export-core",
   "version": "0.0.0",
   "description": "Home for all TermiVault vault exporters.",
   "keywords": [

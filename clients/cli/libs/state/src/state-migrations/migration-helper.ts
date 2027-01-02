@@ -1,6 +1,6 @@
-import { ClientType } from "@bitwarden/client-type";
-import { LogService } from "@bitwarden/logging";
-import { AbstractStorageService } from "@bitwarden/storage-core";
+import { ClientType } from "@termivault/client-type";
+import { LogService } from "@termivault/logging";
+import { AbstractStorageService } from "@termivault/storage-core";
 
 export type StateDefinitionLike = { name: string };
 export type KeyDefinitionLike = {

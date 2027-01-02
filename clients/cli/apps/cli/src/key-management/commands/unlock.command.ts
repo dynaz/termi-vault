@@ -2,20 +2,20 @@
 // @ts-strict-ignore
 import { firstValueFrom } from "rxjs";
 
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { EncryptedMigrator } from "@bitwarden/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
-import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import { ConsoleLogService } from "@bitwarden/common/platform/services/console-log.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { BiometricsStatus } from "@bitwarden/key-management";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { EncryptedMigrator } from "@termivault/common/key-management/encrypted-migrator/encrypted-migrator.abstraction";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
+import { EnvironmentService } from "@termivault/common/platform/abstractions/environment.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
+import { ConsoleLogService } from "@termivault/common/platform/services/console-log.service";
+import { UserId } from "@termivault/common/types/guid";
+import { BiometricsStatus } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
 import { PureCrypto } from "@bitwarden/sdk-internal";
-import { UnlockService } from "@bitwarden/unlock";
+import { UnlockService } from "@termivault/unlock";
 
 import { Response } from "../../models/response";
 import { MessageResponse } from "../../models/response/message.response";

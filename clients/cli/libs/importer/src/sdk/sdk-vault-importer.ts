@@ -1,7 +1,7 @@
-import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
-import { OrganizationId } from "@bitwarden/common/types/guid";
-import { CipherType } from "@bitwarden/common/vault/enums";
-import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
+import { CollectionView } from "@termivault/common/admin-console/models/collections";
+import { OrganizationId } from "@termivault/common/types/guid";
+import { CipherType } from "@termivault/common/vault/enums";
+import { FolderView } from "@termivault/common/vault/models/view/folder.view";
 import { PasswordManagerClient } from "@bitwarden/sdk-internal";
 
 import { SdkImportCredentials } from "./sdk-import-credentials";

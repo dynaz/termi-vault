@@ -8,13 +8,13 @@ import * as FileSync from "lowdb/adapters/FileSync";
 import * as lock from "proper-lockfile";
 import { Subject } from "rxjs";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import {
   AbstractStorageService,
   StorageUpdate,
-} from "@bitwarden/common/platform/abstractions/storage.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { NodeUtils } from "@bitwarden/node/node-utils";
+} from "@termivault/common/platform/abstractions/storage.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
+import { NodeUtils } from "@termivault/node/node-utils";
 
 /** How long to wait for a lock another process holds: 50 attempts, backing off 100 to 250 ms. */
 const retries = {

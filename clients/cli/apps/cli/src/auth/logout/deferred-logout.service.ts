@@ -1,5 +1,5 @@
-import { LogoutReason, LogoutService, NewActiveUser } from "@bitwarden/common/auth/logout";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogoutReason, LogoutService, NewActiveUser } from "@termivault/common/auth/logout";
+import { UserId } from "@termivault/common/types/guid";
 
 /**
  * Forwards to a LogoutService that is resolved when a logout happens, not at construction. This

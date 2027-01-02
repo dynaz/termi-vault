@@ -78,7 +78,7 @@ import {
  *
  * #### TypeScript code
  * ```typescript
- * import { IpcService } from "@bitwarden/common/platform/ipc";
+ * import { IpcService } from "@termivault/common/platform/ipc";
  * import { IpcClient, ipcRegisterPingHandler, ipcRequestPing } from "@bitwarden/sdk-internal";
  *
  * class MyService {

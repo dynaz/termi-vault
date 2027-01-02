@@ -1,7 +1,7 @@
 import { firstValueFrom, switchMap, catchError } from "rxjs";
 
 // eslint-disable-next-line no-restricted-imports
-import { DECRYPT_ERROR } from "@bitwarden/legacy-crypto";
+import { DECRYPT_ERROR } from "@termivault/legacy-crypto";
 import {
   CipherListView,
   CipherView as SdkCipherView,

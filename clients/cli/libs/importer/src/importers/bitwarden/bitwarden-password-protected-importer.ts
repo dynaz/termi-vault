@@ -1,10 +1,10 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
-import { KeyService } from "@bitwarden/key-management";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { I18nService } from "@termivault/common/platform/abstractions/i18n.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { CipherService } from "@termivault/common/vault/abstractions/cipher.service";
+import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import {
   EncryptService,
@@ -12,12 +12,12 @@ import {
   KdfConfig,
   KeyGenerationService,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 import {
   BitwardenJsonExport,
   BitwardenPasswordProtectedFileFormat,
   isPasswordProtected,
-} from "@bitwarden/vault-export-core";
+} from "@termivault/vault-export-core";
 
 import { ImportResult } from "../../models/import-result";
 import { Importer } from "../importer";

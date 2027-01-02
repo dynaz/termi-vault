@@ -1,13 +1,13 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { UserId } from "@bitwarden/common/types/guid";
-import { UserKey } from "@bitwarden/common/types/key";
-import { BiometricsStatus, KeyService } from "@bitwarden/key-management";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { UserId } from "@termivault/common/types/guid";
+import { UserKey } from "@termivault/common/types/key";
+import { BiometricsStatus, KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
-import { SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
 import {
   BiometricsStatus as SdkBiometricsStatus,
   IpcClient,

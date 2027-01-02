@@ -15,9 +15,9 @@ import {
 } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { LogService } from "@bitwarden/logging";
-import { DebugOptions, StateUpdateOptions, StorageKey } from "@bitwarden/state";
-import { AbstractStorageService, ObservableStorageService } from "@bitwarden/storage-core";
+import { LogService } from "@termivault/logging";
+import { DebugOptions, StateUpdateOptions, StorageKey } from "@termivault/state";
+import { AbstractStorageService, ObservableStorageService } from "@termivault/storage-core";
 
 import { getStoredValue, populateOptionsWithDefault } from "./util";
 

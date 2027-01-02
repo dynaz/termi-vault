@@ -7,8 +7,8 @@ import * as FileSync from "lowdb/adapters/FileSync";
 import * as lock from "proper-lockfile";
 import { firstValueFrom } from "rxjs";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
+import { Utils } from "@termivault/common/platform/misc/utils";
 
 import { LowdbStorageService } from "./lowdb-storage.service";
 

@@ -1,4 +1,4 @@
-import { ProcessReloadServiceAbstraction } from "@bitwarden/common/key-management/process-reload";
+import { ProcessReloadServiceAbstraction } from "@termivault/common/key-management/process-reload";
 
 /**
  * CLI implementation of ProcessReloadServiceAbstraction.

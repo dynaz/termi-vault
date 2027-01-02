@@ -1,13 +1,13 @@
-import { withPasswordManagerSdk } from "@bitwarden/common/key-management/utils";
-import { SdkService } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { LogService } from "@bitwarden/logging";
+import { withPasswordManagerSdk } from "@termivault/common/key-management/utils";
+import { SdkService } from "@termivault/common/platform/abstractions/sdk/sdk.service";
+import { LogService } from "@termivault/logging";
 import {
   KeyRotationMethod,
   PasswordChangeAndRotateUserKeysRequest,
   RotateUserKeysRequest,
   UpgradeTokenAction,
 } from "@bitwarden/sdk-internal";
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 import { UserCryptoDialogService } from "./user-crypto-dialog.service.abstraction";
 import {

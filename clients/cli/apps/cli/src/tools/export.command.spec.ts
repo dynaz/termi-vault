@@ -1,13 +1,13 @@
 import { mock, MockProxy } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { PolicyType } from "@bitwarden/common/admin-console/enums";
-import { Account, AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
-import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
-import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
-import { VaultExportServiceAbstraction } from "@bitwarden/vault-export-core";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { PolicyType } from "@termivault/common/admin-console/enums";
+import { Account, AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { EventCollectionService, EventType } from "@termivault/common/dirt/event-logs";
+import { ConfigService } from "@termivault/common/platform/abstractions/config/config.service";
+import { OrganizationId, UserId } from "@termivault/common/types/guid";
+import { VaultExportServiceAbstraction } from "@termivault/vault-export-core";
 
 import { Response } from "../models/response";
 import { CliUtils } from "../utils";

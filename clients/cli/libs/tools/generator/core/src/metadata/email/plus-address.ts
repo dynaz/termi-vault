@@ -1,6 +1,6 @@
-import { GENERATOR_DISK } from "@bitwarden/common/platform/state";
-import { PublicClassifier } from "@bitwarden/common/tools/public-classifier";
-import { deepFreeze } from "@bitwarden/common/tools/util";
+import { GENERATOR_DISK } from "@termivault/common/platform/state";
+import { PublicClassifier } from "@termivault/common/tools/public-classifier";
+import { deepFreeze } from "@termivault/common/tools/util";
 
 import { EmailRandomizer } from "../../engine";
 import { SubaddressConstraints } from "../../policies/subaddress-constraints";

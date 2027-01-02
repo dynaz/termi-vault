@@ -1,8 +1,8 @@
-import { SecureNoteType, CipherType } from "@bitwarden/common/vault/enums";
-import { CardView } from "@bitwarden/common/vault/models/view/card.view";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
-import { SecureNoteView } from "@bitwarden/common/vault/models/view/secure-note.view";
+import { SecureNoteType, CipherType } from "@termivault/common/vault/enums";
+import { CardView } from "@termivault/common/vault/models/view/card.view";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
+import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
 
 import { ImportResult } from "../models/import-result";
 

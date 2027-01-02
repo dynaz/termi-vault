@@ -1,12 +1,12 @@
 import { map, Observable, Subscription } from "rxjs";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import {
   CommandDefinition,
   MessageListener,
   MessageSender,
-} from "@bitwarden/common/platform/messaging";
-import { ScheduledTaskNames, TaskSchedulerService } from "@bitwarden/common/platform/scheduling";
+} from "@termivault/common/platform/messaging";
+import { ScheduledTaskNames, TaskSchedulerService } from "@termivault/common/platform/scheduling";
 
 import { LoginStrategyCacheService } from "../../abstractions/login-strategy-cache.service";
 import { LoginStrategySessionTimeoutService } from "../../abstractions/login-strategy-session-timeout.service";

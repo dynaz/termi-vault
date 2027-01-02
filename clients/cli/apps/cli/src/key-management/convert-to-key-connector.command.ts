@@ -1,14 +1,14 @@
 import * as inquirer from "inquirer";
 import { firstValueFrom } from "rxjs";
 
-import { OrganizationApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/organization/organization-api.service.abstraction";
-import { LogoutService } from "@bitwarden/common/auth/logout";
-import { KeyConnectorService } from "@bitwarden/common/key-management/key-connector/abstractions/key-connector.service";
+import { OrganizationApiServiceAbstraction } from "@termivault/common/admin-console/abstractions/organization/organization-api.service.abstraction";
+import { LogoutService } from "@termivault/common/auth/logout";
+import { KeyConnectorService } from "@termivault/common/key-management/key-connector/abstractions/key-connector.service";
 import {
   EnvironmentService,
   Region,
-} from "@bitwarden/common/platform/abstractions/environment.service";
-import { UserId } from "@bitwarden/common/types/guid";
+} from "@termivault/common/platform/abstractions/environment.service";
+import { UserId } from "@termivault/common/types/guid";
 
 import { Response } from "../models/response";
 import { MessageResponse } from "../models/response/message.response";

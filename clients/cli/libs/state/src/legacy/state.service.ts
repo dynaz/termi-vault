@@ -1,4 +1,4 @@
-import { UserId } from "@bitwarden/user-core";
+import { UserId } from "@termivault/user-core";
 
 export type RequiredUserId = { userId: UserId };
 

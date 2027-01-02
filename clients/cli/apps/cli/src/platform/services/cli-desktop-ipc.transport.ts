@@ -1,13 +1,13 @@
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 import * as os from "os";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import {
   IpcMessage,
   isForwardedIpcMessage,
   isIpcMessage,
   isProxyConnectedMessage,
-} from "@bitwarden/common/platform/ipc";
+} from "@termivault/common/platform/ipc";
 import { IncomingMessage, OutgoingMessage } from "@bitwarden/sdk-internal";
 
 import { resolveDesktopProxyPath } from "./cli-desktop-proxy-path";

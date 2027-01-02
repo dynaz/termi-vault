@@ -3,35 +3,35 @@
 import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
-import { ApiService } from "@bitwarden/common/abstractions/api.service";
+import { ApiService } from "@termivault/common/abstractions/api.service";
 import {
   SendTokenService,
   SendAccessToken,
   passwordHashB64Required,
-} from "@bitwarden/common/auth/send-access";
-import { DeviceType } from "@bitwarden/common/enums";
-import { AppIdService } from "@bitwarden/common/platform/abstractions/app-id.service";
+} from "@termivault/common/auth/send-access";
+import { DeviceType } from "@termivault/common/enums";
+import { AppIdService } from "@termivault/common/platform/abstractions/app-id.service";
 import {
   EnvironmentService,
   Region,
-} from "@bitwarden/common/platform/abstractions/environment.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
+} from "@termivault/common/platform/abstractions/environment.service";
+import { PlatformUtilsService } from "@termivault/common/platform/abstractions/platform-utils.service";
+import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
 import {
   CloudEnvironment,
-} from "@bitwarden/common/platform/services/default-environment.service";
-import { SendAccessResponse } from "@bitwarden/common/tools/send/models/response/send-access.response";
-import { SendAccessView } from "@bitwarden/common/tools/send/models/view/send-access.view";
-import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
-import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
-import { SendType } from "@bitwarden/common/tools/send/types/send-type";
+} from "@termivault/common/platform/services/default-environment.service";
+import { SendAccessResponse } from "@termivault/common/tools/send/models/response/send-access.response";
+import { SendAccessView } from "@termivault/common/tools/send/models/view/send-access.view";
+import { SendApiService } from "@termivault/common/tools/send/services/send-api.service.abstraction";
+import { SendDecryptionService } from "@termivault/common/tools/send/services/send-decryption.service";
+import { SendType } from "@termivault/common/tools/send/types/send-type";
 // eslint-disable-next-line no-restricted-imports
 import {
   CryptoFunctionService,
   EncryptService,
   LegacyCompatKeyService,
   SymmetricCryptoKey,
-} from "@bitwarden/legacy-crypto";
+} from "@termivault/legacy-crypto";
 import { SendReceiveClient, SendType as SdkSendType } from "@bitwarden/sdk-internal";
 
 import { Response } from "../../../models/response";

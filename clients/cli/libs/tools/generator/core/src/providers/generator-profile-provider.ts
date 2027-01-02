@@ -9,13 +9,13 @@ import {
   of,
 } from "rxjs";
 
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { Account } from "@bitwarden/common/auth/abstractions/account.service";
-import { BoundDependency } from "@bitwarden/common/tools/dependencies";
-import { SemanticLogger } from "@bitwarden/common/tools/log";
-import { anyComplete } from "@bitwarden/common/tools/rx";
-import { UserStateSubject } from "@bitwarden/common/tools/state/user-state-subject";
-import { UserStateSubjectDependencyProvider } from "@bitwarden/common/tools/state/user-state-subject-dependency-provider";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { Account } from "@termivault/common/auth/abstractions/account.service";
+import { BoundDependency } from "@termivault/common/tools/dependencies";
+import { SemanticLogger } from "@termivault/common/tools/log";
+import { anyComplete } from "@termivault/common/tools/rx";
+import { UserStateSubject } from "@termivault/common/tools/state/user-state-subject";
+import { UserStateSubjectDependencyProvider } from "@termivault/common/tools/state/user-state-subject-dependency-provider";
 
 import { ProfileContext, CoreProfileMetadata, ProfileMetadata } from "../metadata";
 import { GeneratorConstraints } from "../types/generator-constraints";

@@ -1,26 +1,26 @@
 import { BehaviorSubject, firstValueFrom, map, Observable } from "rxjs";
 import { Jsonify } from "type-fest";
 
-import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
-import { MasterPasswordPolicyOptions } from "@bitwarden/common/admin-console/models/domain/master-password-policy-options";
-import { AuthResult } from "@bitwarden/common/auth/models/domain/auth-result";
-import { ForceSetPasswordReason } from "@bitwarden/common/auth/models/domain/force-set-password-reason";
-import { PasswordTokenRequest } from "@bitwarden/common/auth/models/request/identity-token/password-token.request";
-import { TokenTwoFactorRequest } from "@bitwarden/common/auth/models/request/identity-token/token-two-factor.request";
-import { IdentityDeviceVerificationResponse } from "@bitwarden/common/auth/models/response/identity-device-verification.response";
-import { IdentitySsoRequiredResponse } from "@bitwarden/common/auth/models/response/identity-sso-required.response";
-import { IdentityTokenResponse } from "@bitwarden/common/auth/models/response/identity-token.response";
-import { IdentityTwoFactorResponse } from "@bitwarden/common/auth/models/response/identity-two-factor.response";
+import { PolicyService } from "@termivault/common/admin-console/abstractions/policy/policy.service.abstraction";
+import { MasterPasswordPolicyOptions } from "@termivault/common/admin-console/models/domain/master-password-policy-options";
+import { AuthResult } from "@termivault/common/auth/models/domain/auth-result";
+import { ForceSetPasswordReason } from "@termivault/common/auth/models/domain/force-set-password-reason";
+import { PasswordTokenRequest } from "@termivault/common/auth/models/request/identity-token/password-token.request";
+import { TokenTwoFactorRequest } from "@termivault/common/auth/models/request/identity-token/token-two-factor.request";
+import { IdentityDeviceVerificationResponse } from "@termivault/common/auth/models/response/identity-device-verification.response";
+import { IdentitySsoRequiredResponse } from "@termivault/common/auth/models/response/identity-sso-required.response";
+import { IdentityTokenResponse } from "@termivault/common/auth/models/response/identity-token.response";
+import { IdentityTwoFactorResponse } from "@termivault/common/auth/models/response/identity-two-factor.response";
 import {
   PasswordPreloginData,
   PasswordPreloginService,
-} from "@bitwarden/common/auth/password-prelogin";
-import { PasswordStrengthServiceAbstraction } from "@bitwarden/common/tools/password-strength";
-import { UserId } from "@bitwarden/common/types/guid";
-import { MasterKey } from "@bitwarden/common/types/key";
+} from "@termivault/common/auth/password-prelogin";
+import { PasswordStrengthServiceAbstraction } from "@termivault/common/tools/password-strength";
+import { UserId } from "@termivault/common/types/guid";
+import { MasterKey } from "@termivault/common/types/key";
 // eslint-disable-next-line no-restricted-imports
-import { LegacyCompatKeyService, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
-import { UnlockService } from "@bitwarden/unlock";
+import { LegacyCompatKeyService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
+import { UnlockService } from "@termivault/unlock";
 
 import { PasswordLoginCredentials } from "../models/domain/login-credentials";
 import { CacheData } from "../services/login-strategies/login-strategy.state";

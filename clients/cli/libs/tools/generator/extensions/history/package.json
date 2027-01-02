@@ -1,5 +1,5 @@
 {
-  "name": "@bitwarden/generator-history",
+  "name": "@termivault/generator-history",
   "version": "0.0.0",
   "description": "TermiVault credential generator history service",
   "keywords": [

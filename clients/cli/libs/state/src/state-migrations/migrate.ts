@@ -1,5 +1,5 @@
-import { LogService } from "@bitwarden/logging";
-import { AbstractStorageService } from "@bitwarden/storage-core";
+import { LogService } from "@termivault/logging";
+import { AbstractStorageService } from "@termivault/storage-core";
 
 import { MigrationBuilder } from "./migration-builder";
 import { EverHadUserKeyMigrator } from "./migrations/10-move-ever-had-user-key-to-state-providers";

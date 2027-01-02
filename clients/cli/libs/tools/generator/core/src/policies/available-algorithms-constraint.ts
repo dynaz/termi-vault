@@ -1,6 +1,6 @@
-import { SemanticLogger } from "@bitwarden/common/tools/log";
-import { UserStateSubjectDependencyProvider } from "@bitwarden/common/tools/state/user-state-subject-dependency-provider";
-import { Constraints, StateConstraints } from "@bitwarden/common/tools/types";
+import { SemanticLogger } from "@termivault/common/tools/log";
+import { UserStateSubjectDependencyProvider } from "@termivault/common/tools/state/user-state-subject-dependency-provider";
+import { Constraints, StateConstraints } from "@termivault/common/tools/types";
 
 import { CredentialAlgorithm, CredentialType } from "../metadata";
 import { CredentialPreference } from "../types";

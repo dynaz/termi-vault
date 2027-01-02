@@ -2,8 +2,8 @@
 // @ts-strict-ignore
 import { Observable } from "rxjs";
 
-import { PasswordGeneratorPolicyOptions } from "@bitwarden/common/admin-console/models/domain/password-generator-policy-options";
-import { GeneratedPasswordHistory } from "@bitwarden/generator-history";
+import { PasswordGeneratorPolicyOptions } from "@termivault/common/admin-console/models/domain/password-generator-policy-options";
+import { GeneratedPasswordHistory } from "@termivault/generator-history";
 
 import { PasswordGeneratorOptions } from "./password-generator-options";
 

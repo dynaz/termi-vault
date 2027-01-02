@@ -2,7 +2,7 @@
 // @ts-strict-ignore
 import { program, Command, Option } from "commander";
 
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
+import { FeatureFlag } from "@termivault/common/enums/feature-flag.enum";
 
 import { ConfirmCommand } from "./admin-console/commands/confirm.command";
 import { ShareCommand } from "./admin-console/commands/share.command";

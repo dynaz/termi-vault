@@ -1,7 +1,7 @@
 import { mock } from "jest-mock-extended";
 
-import { LogoutService, NewActiveUser } from "@bitwarden/common/auth/logout";
-import { UserId } from "@bitwarden/common/types/guid";
+import { LogoutService, NewActiveUser } from "@termivault/common/auth/logout";
+import { UserId } from "@termivault/common/types/guid";
 
 import { DeferredLogoutService } from "./deferred-logout.service";
 

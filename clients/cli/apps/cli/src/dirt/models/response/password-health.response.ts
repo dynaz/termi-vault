@@ -1,4 +1,4 @@
-import { uuidAsString } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
+import { uuidAsString } from "@termivault/common/platform/abstractions/sdk/sdk.service";
 import { CipherRiskResult } from "@bitwarden/sdk-internal";
 
 import { BaseResponse } from "../../../models/response/base.response";

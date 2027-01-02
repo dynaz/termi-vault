@@ -1,7 +1,7 @@
 import {
   CollectionType,
   CollectionTypes,
-} from "@bitwarden/common/admin-console/models/collections";
+} from "@termivault/common/admin-console/models/collections";
 import { CollectionType as SdkCollectionType } from "@bitwarden/sdk-internal";
 
 /**

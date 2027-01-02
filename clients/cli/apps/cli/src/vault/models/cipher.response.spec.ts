@@ -1,8 +1,8 @@
-import { CipherType, FieldType } from "@bitwarden/common/vault/enums";
-import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
-import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
-import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
-import { PasswordHistoryView } from "@bitwarden/common/vault/models/view/password-history.view";
+import { CipherType, FieldType } from "@termivault/common/vault/enums";
+import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
+import { FieldView } from "@termivault/common/vault/models/view/field.view";
+import { LoginView } from "@termivault/common/vault/models/view/login.view";
+import { PasswordHistoryView } from "@termivault/common/vault/models/view/password-history.view";
 
 import { CipherResponse } from "./cipher.response";
 

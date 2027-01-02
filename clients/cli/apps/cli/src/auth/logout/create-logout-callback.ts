@@ -1,9 +1,9 @@
 import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { LogoutReason, LogoutService } from "@bitwarden/common/auth/logout";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { UserId } from "@bitwarden/common/types/guid";
+import { AccountService } from "@termivault/common/auth/abstractions/account.service";
+import { LogoutReason, LogoutService } from "@termivault/common/auth/logout";
+import { getUserId } from "@termivault/common/auth/services/account.service";
+import { UserId } from "@termivault/common/types/guid";
 
 // TODO: PM-21212 - Remove this file when no service takes a logout callback.
 /**
