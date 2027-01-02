@@ -633,7 +633,7 @@ async fn post_bulk_access_collections(
         err!("Can't find organization details")
     }
 
-    // As in Bitwarden, missing, repeated or unmanageable collections are Not Found. Invalid groups and members are
+    // As in TermiVault, missing, repeated or unmanageable collections are Not Found. Invalid groups and members are
     // checked after them and are a Bad Request.
     {
         let mut seen = HashSet::new();
@@ -903,7 +903,7 @@ async fn get_org_collection_detail(
                     .map(CollectionGroup::to_json_details_for_group)
                     .collect()
             } else {
-                // The Bitwarden clients seem to call this API regardless of whether groups are enabled,
+                // The TermiVault clients seem to call this API regardless of whether groups are enabled,
                 // so just act as if there are no groups.
                 Vec::new()
             };
@@ -1042,7 +1042,7 @@ async fn get_org_details_impl(
 }
 
 // The Admin Console lists these instead of every cipher of the organization for a member who may not edit every
-// cipher, like a Custom member with Delete any collection only. As in Bitwarden, any confirmed member may list them.
+// cipher, like a Custom member with Delete any collection only. As in TermiVault, any confirmed member may list them.
 #[get("/ciphers/organization-details/assigned?<data..>")]
 async fn get_assigned_org_details(data: OrgIdData, headers: Headers, conn: DbConn) -> JsonResult {
     let Some(member) =
@@ -1111,7 +1111,7 @@ async fn get_members(
         err!("Organization not found", "Organization id's do not match");
     }
 
-    // As in Bitwarden, Manage account recovery alone only lists the members whose account it can recover
+    // As in TermiVault, Manage account recovery alone only lists the members whose account it can recover
     let recovery_only = !headers.membership.has_full_access()
         && !headers.membership.has_custom_permission(CustomPermission::ManageUsers);
     if recovery_only && !headers.membership.has_custom_permission(CustomPermission::ManageResetPassword) {
@@ -1192,7 +1192,7 @@ fn custom_member_manages(target_type: i32) -> bool {
     target_type == MembershipType::User || target_type == MembershipType::Custom
 }
 
-/// Whether a member of `caller_type` may manage the members of `target_type`, as in Bitwarden: Owners every role,
+/// Whether a member of `caller_type` may manage the members of `target_type`, as in TermiVault: Owners every role,
 /// Admins every role but Owner, and Custom members with Manage users only Users and Custom members.
 fn check_role_manageable(caller_type: MembershipType, target_type: i32) -> EmptyResult {
     match caller_type {
@@ -1711,7 +1711,7 @@ async fn confirm_invite_impl(
         err!("The specified user isn't a member of the organization")
     };
 
-    // As in Bitwarden, confirming is open to everyone managing the members, whatever the role of the member
+    // As in TermiVault, confirming is open to everyone managing the members, whatever the role of the member
 
     if member_to_confirm.status != MembershipStatus::Accepted as i32 {
         err!("User in invalid state")
@@ -1986,7 +1986,7 @@ async fn delete_member_impl(
         err!("User to delete isn't member of the organization")
     };
 
-    // As in Bitwarden, leaving the organization is its own route
+    // As in TermiVault, leaving the organization is its own route
     if member_to_delete.user_uuid == headers.user.uuid {
         err!("You cannot remove yourself")
     }
@@ -2072,7 +2072,7 @@ use super::ciphers::{import_folders, update_cipher_from_data};
 use super::folders::FolderData;
 
 // The import endpoint only ever uses the name/id/external_id of a collection.
-// Bitwarden's own server ignores `groups`/`users` here too, so do not make them
+// TermiVault's own server ignores `groups`/`users` here too, so do not make them
 // mandatory: clients are free to leave them out.
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -2189,7 +2189,7 @@ async fn post_org_import(
     let data: ImportData = data.into_inner();
 
     // Validate the import before continuing
-    // Bitwarden does not process the import if there is one item invalid.
+    // TermiVault does not process the import if there is one item invalid.
     // Since we check for the size of the encrypted note length, we need to do that here to pre-validate it.
     // TODO: See if we can optimize the whole cipher adding/importing and prevent duplicate code and checks.
     Cipher::validate_cipher_data(&data.ciphers)?;
@@ -2383,7 +2383,7 @@ struct BulkCollectionsData {
 }
 
 // This endpoint is only reachable via the organization view, therefore this endpoint is located here
-// Also Bitwarden does not send out Notifications for these changes, it only does this for individual cipher collection updates
+// Also TermiVault does not send out Notifications for these changes, it only does this for individual cipher collection updates
 #[post("/ciphers/bulk-collections", data = "<data>")]
 async fn post_bulk_collections(data: Json<BulkCollectionsData>, headers: Headers, conn: DbConn) -> EmptyResult {
     let data: BulkCollectionsData = data.into_inner();
@@ -2492,7 +2492,7 @@ async fn post_bulk_collections(data: Json<BulkCollectionsData>, headers: Headers
     .await
 }
 
-/// Bitwarden renamed collections to shared folders in its API (bitwarden/server#8753)
+/// TermiVault renamed collections to shared folders in its API (termivault/server#8753)
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct BulkSharedFoldersData {
@@ -2685,7 +2685,7 @@ async fn put_policy(
     let current_policy = OrgPolicy::find_by_org_and_type(&org_id, pol_type_enum, &conn).await;
     let is_currently_enabled = current_policy.as_ref().is_some_and(|policy| policy.enabled);
 
-    // Fill Assist depends on Single Organization. Match Bitwarden's dependency checks by only checking when the
+    // Fill Assist depends on Single Organization. Match TermiVault's dependency checks by only checking when the
     // policy changes state.
     if pol_type_enum == OrgPolicyType::FillAssist && data.enabled && !is_currently_enabled {
         let single_org_policy_enabled =
@@ -2705,7 +2705,7 @@ async fn put_policy(
         }
     }
 
-    // Bitwarden only allows the Reset Password policy when Single Org policy is enabled
+    // TermiVault only allows the Reset Password policy when Single Org policy is enabled
     // Vaultwarden encouraged to use multiple orgs instead of groups because groups were not available in the past
     // Now that groups are available we can enforce this option when wanted.
     // We put this behind a config option to prevent breaking current installation.
@@ -2763,7 +2763,7 @@ async fn put_policy(
         }
     }
 
-    // Bitwarden enforces these policies when they first become enabled, not on every update to an enabled policy.
+    // TermiVault enforces these policies when they first become enabled, not on every update to an enabled policy.
     let newly_enabled = data.enabled && !is_currently_enabled;
 
     // When enabling the TwoFactorAuthentication policy, revoke all members that do not have 2FA
@@ -2791,7 +2791,7 @@ async fn put_policy(
         None => OrgPolicy::new(org_id.clone(), pol_type_enum, false, "{}".to_owned()),
     };
 
-    // Bitwarden provisions default collections on first enable or re-enable, not on ordinary updates.
+    // TermiVault provisions default collections on first enable or re-enable, not on ordinary updates.
     let policy_becomes_enabled = data.enabled && !policy.enabled;
     policy.enabled = data.enabled;
     policy.data = serde_json::to_string(&policy_data)?;
@@ -2875,7 +2875,7 @@ fn get_plans() -> Json<Value> {
             "product": 0,
             "name": "Free",
             "nameLocalizationKey": "planNameFree",
-            "bitwardenProduct": 0,
+            "termivaultProduct": 0,
             "maxUsers": 0,
             "descriptionLocalizationKey": "planDescFree"
         },{
@@ -2884,7 +2884,7 @@ fn get_plans() -> Json<Value> {
             "product": 1,
             "name": "Free",
             "nameLocalizationKey": "planNameFree",
-            "bitwardenProduct": 1,
+            "termivaultProduct": 1,
             "maxUsers": 0,
             "descriptionLocalizationKey": "planDescFree"
         }],
@@ -3213,7 +3213,7 @@ async fn get_groups_data(
             || may_assign_collection_access(&headers.membership, &conn).await
     };
     if !allowed {
-        // Bitwarden's permission requirement on the details answers Forbidden
+        // TermiVault's permission requirement on the details answers Forbidden
         if details {
             err_code!(
                 "You don't have permission to call this endpoint",
@@ -3239,7 +3239,7 @@ async fn get_groups_data(
         }
         groups_json
     } else {
-        // The Bitwarden clients seem to call this API regardless of whether groups are enabled,
+        // The TermiVault clients seem to call this API regardless of whether groups are enabled,
         // so just act as if there are no groups.
         Vec::new()
     };
@@ -4087,7 +4087,7 @@ async fn check_reset_password_applicable_and_permissions(
     Ok(())
 }
 
-/// Whether `caller` may recover the account of `target`, who must not have more authority, as in Bitwarden: Owners
+/// Whether `caller` may recover the account of `target`, who must not have more authority, as in TermiVault: Owners
 /// may recover every member, Admins every member but Owners, and Custom members with Manage account recovery Users
 /// and the Custom members whose permissions they all have.
 fn may_recover_account(caller: &Membership, target: &Membership) -> bool {

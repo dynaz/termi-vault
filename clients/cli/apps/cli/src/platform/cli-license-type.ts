@@ -5,7 +5,7 @@
 export const CliLicenseType = Object.freeze({
   /** Built from `apps/cli` (GPL). */
   Oss: "oss",
-  /** Built from `bitwarden_license/bit-cli` (Bitwarden License). */
+  /** Built from `termivault_license/bit-cli` (TermiVault License). */
   Bit: "bit",
 } as const);
 export type CliLicenseType = (typeof CliLicenseType)[keyof typeof CliLicenseType];

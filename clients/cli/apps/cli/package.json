@@ -20,14 +20,14 @@
   "scripts": {
     "clean": "rimraf dist",
     "build:oss": "webpack",
-    "build:oss:debug": "npm run build:oss && node --inspect ./build/bw.js",
+    "build:oss:debug": "npm run build:oss && node --inspect ./build/tv.js",
     "build:oss:watch": "webpack --watch",
     "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --watch",
     "test:watch:all": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --watchAll"
   },
   "bin": {
-    "termivault": "build/bw.js"
+    "termivault": "build/tv.js"
   },
   "dependencies": {
     "@koa/multer": "4.0.0",

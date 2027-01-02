@@ -5,7 +5,7 @@ const port=Number(process.argv[2]);
 if(!Number.isInteger(port)||port<1024||port>65535)throw Error("fixture port required");
 const origin="http://127.0.0.1:"+port;
 const root=path.resolve(__dirname,"..");
-const bundle=path.join(root,"apps/cli/build/bw.js");
+const bundle=path.join(root,"apps/cli/build/tv.js");
 const work=fs.mkdtempSync(path.join(__dirname,"sdk-vault-fixture."));fs.chmodSync(work,0o700);
 const receipt=path.join(work,"network-attempts");fs.writeFileSync(receipt,"");
 process.env.TERMIVAULT_NETWORK_RECEIPT=receipt;process.env.TERMIVAULT_LOOPBACK_PORT=String(port);
@@ -24,11 +24,11 @@ const secret=crypto.randomBytes(24).toString("base64url");
 const env={PATH:process.env.PATH,LANG:"C.UTF-8",HOME:path.join(work,"home"),XDG_CONFIG_HOME:path.join(work,"config"),TERMIVAULTCLI_APPDATA_DIR:path.join(work,"data"),TERMIVAULT_NETWORK_RECEIPT:receipt,TERMIVAULT_LOOPBACK_PORT:String(port),TERMIVAULT_TEST_MASTER:master};
 let stage="initialize",session="";
 function cli(args,input){
- const r=spawnSync(process.execPath,["--require",path.join(__dirname,"allow-loopback.cjs"),bundle,...args],{env:{...env,...(session?{BW_SESSION:session}:{})},input,encoding:"utf8",timeout:60000,maxBuffer:16*1024*1024});
+ const r=spawnSync(process.execPath,["--require",path.join(__dirname,"allow-loopback.cjs"),bundle,...args],{env:{...env,...(session?{TV_SESSION:session}:{})},input,encoding:"utf8",timeout:60000,maxBuffer:16*1024*1024});
  assert.equal(r.status,0);return r.stdout.trim();
 }
 async function post(endpoint,body){
- return fetch(origin+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","Bitwarden-Client-Version":"2026.11.2","Bitwarden-Client-Name":"cli"},body:JSON.stringify(body)});
+ return fetch(origin+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","TermiVault-Client-Version":"2026.11.2","TermiVault-Client-Name":"cli"},body:JSON.stringify(body)});
 }
 (async()=>{
  try{
@@ -42,7 +42,7 @@ async function post(endpoint,body){
   // upstream client skips verification-email-clicked unless an email was
   // actually clicked; SDK finish verifies the signed registration token.
   stage="upstream SDK password registration";
-  const sdk=require(path.join(root,"node_modules/@bitwarden/sdk-internal"));
+  const sdk=require(path.join(root,"node_modules/@termivault/sdk-internal"));
   const client=new sdk.PasswordManagerClient({get_access_token:async()=>undefined},{
     apiUrl:origin+"/api",identityUrl:origin+"/identity",userAgent:"TermiVault synthetic fixture",deviceType:"LinuxCLI",
     deviceIdentifier:crypto.randomUUID(),bitwardenClientVersion:"2026.11.2",

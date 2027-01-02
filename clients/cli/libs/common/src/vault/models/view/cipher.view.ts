@@ -6,7 +6,7 @@ import {
   CipherPartialEditRequest,
   CipherViewType,
   CipherView as SdkCipherView,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { View } from "../../../models/view/view";
 import { asUuid, uuidAsString } from "../../../platform/abstractions/sdk/sdk.service";

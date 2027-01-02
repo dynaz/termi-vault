@@ -31,7 +31,7 @@ export abstract class ImportServiceAbstraction {
     canAccessImportExport?: boolean,
   ) => Promise<ImportResult>;
   getImporter: (
-    format: ImportType | "bitwardenpasswordprotected",
+    format: ImportType | "termivaultpasswordprotected",
     promptForPassword_callback: () => Promise<string>,
     organizationId: string,
   ) => Importer;

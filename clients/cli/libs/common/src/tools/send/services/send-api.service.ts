@@ -12,7 +12,7 @@ import {
   SendId as SdkSendId,
   SendView as SdkSendView,
   SendViewType,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { ApiService } from "../../../abstractions/api.service";
 import { AccountService } from "../../../auth/abstractions/account.service";

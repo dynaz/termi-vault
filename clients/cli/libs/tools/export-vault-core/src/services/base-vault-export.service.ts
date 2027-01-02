@@ -8,9 +8,9 @@ import { CipherView } from "@termivault/common/vault/models/view/cipher.view";
 import { KdfConfigService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { EncryptService, KdfConfig, KdfType, KeyGenerationService } from "@termivault/legacy-crypto";
-import { SdkRandomNumberClient } from "@bitwarden/sdk-internal";
+import { SdkRandomNumberClient } from "@termivault/sdk-internal";
 
-import { BitwardenCsvExportType, BitwardenPasswordProtectedFileFormat } from "../types";
+import { TermiVaultCsvExportType, TermiVaultPasswordProtectedFileFormat } from "../types";
 export class BaseVaultExportService {
   constructor(
     protected keyGenerationService: KeyGenerationService,
@@ -33,7 +33,7 @@ export class BaseVaultExportService {
     const encKeyValidation = await this.encryptService.encryptString(Utils.newGuid(), key);
     const encText = await this.encryptService.encryptString(clearText, key);
 
-    const jsonDoc: BitwardenPasswordProtectedFileFormat = {
+    const jsonDoc: TermiVaultPasswordProtectedFileFormat = {
       encrypted: true,
       passwordProtected: true,
       salt: salt,
@@ -52,9 +52,9 @@ export class BaseVaultExportService {
   }
 
   protected buildCommonCipher(
-    cipher: BitwardenCsvExportType,
+    cipher: TermiVaultCsvExportType,
     c: CipherView,
-  ): BitwardenCsvExportType {
+  ): TermiVaultCsvExportType {
     cipher.type = null;
     cipher.name = c.name;
     cipher.notes = c.notes;

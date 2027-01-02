@@ -50,7 +50,7 @@ import {
   SendReceiveClient,
   isAccessSendError,
   isGetFileDownloadDataError,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { DownloadCommand } from "../../../commands/download.command";
 import { normalizeTermiVaultServer } from "@termivault/common/platform/misc/termivault-server";
@@ -61,12 +61,12 @@ import { SendAccessResponse } from "../models/send-access.response";
 type SendServer = {
   apiUrl: string;
   identityUrl: string;
-  /** A known Bitwarden region or the configured server, so the user needs no trust prompt. */
+  /** A known TermiVault region or the configured server, so the user needs no trust prompt. */
   trusted: boolean;
   /**
    * This Send lives on the configured server, so SendTokenService — which only ever mints against
    * the configured environment — is the correct minting authority. False for every other server,
-   * including other Bitwarden regions.
+   * including other TermiVault regions.
    */
   isConfiguredServer: boolean;
 };
@@ -112,7 +112,7 @@ export class SendReceiveCommand extends DownloadCommand {
   }
 
   async run(url: string, options: OptionValues): Promise<Response> {
-    this.canInteract = process.env.BW_NOINTERACTION !== "true";
+    this.canInteract = process.env.TV_NOINTERACTION !== "true";
 
     let urlObject: URL;
     try {
@@ -174,10 +174,10 @@ export class SendReceiveCommand extends DownloadCommand {
     const env = await firstValueFrom(this.environmentService.environment$);
     const urls = env.getUrls();
 
-    // Match the web vault origin as well as the send domain: send.bitwarden.com is a vanity host
+    // Match the web vault origin as well as the send domain: send.termivault.com is a vanity host
     // that lands on https://vault.bitwarden.com/#/send/..., so the web vault origin is what a
     // recipient actually copies. Origins are compared exactly — a suffix match would let
-    // send.bitwarden.com.example.test pass as Bitwarden cloud.
+    // send.termivault.com.example.test pass as TermiVault cloud.
     const matchingRegion = this.environmentService
       .availableRegions()
       .find(
@@ -333,7 +333,7 @@ export class SendReceiveCommand extends DownloadCommand {
    * Legacy token minting. SendTokenService always mints against the configured environment. For a
    * Send hosted elsewhere that would authenticate at one server and spend the token at another, so
    * those mints are done here against the Send's own server instead. This applies to other
-   * Bitwarden regions too, not only untrusted hosts.
+   * TermiVault regions too, not only untrusted hosts.
    */
   private async requestToken(
     sendServer: SendServer,

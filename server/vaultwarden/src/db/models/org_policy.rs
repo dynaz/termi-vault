@@ -352,7 +352,7 @@ impl OrgPolicy {
             if let Some(p) = Self::find_by_org_and_type(&m.org_uuid, OrgPolicyType::SingleOrg, conn).await
                 && p.enabled
             {
-                // Joining, confirming and restoring count memberships revoked elsewhere too, as in Bitwarden. Bitwarden
+                // Joining, confirming and restoring count memberships revoked elsewhere too, as in TermiVault. TermiVault
                 // does not check a modification at all, so that keeps counting only the active ones.
                 let other_memberships = if action == "modify" {
                     Membership::count_accepted_and_confirmed_by_user(&m.user_uuid, &m.org_uuid, conn).await

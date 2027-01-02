@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/cli",
         "webpackConfig": "apps/cli/webpack.config.js",
         "tsConfig": "apps/cli/tsconfig.json",
-        "main": "apps/cli/src/bw.ts",
+        "main": "apps/cli/src/tv.ts",
         "target": "node",
         "compiler": "tsc"
       },
@@ -29,16 +29,16 @@
         "commercial": {
           "mode": "production",
           "outputPath": "dist/apps/cli/commercial",
-          "webpackConfig": "bitwarden_license/bit-cli/webpack.config.js",
-          "main": "bitwarden_license/bit-cli/src/bw.ts",
-          "tsConfig": "bitwarden_license/bit-cli/tsconfig.json"
+          "webpackConfig": "termivault_license/bit-cli/webpack.config.js",
+          "main": "termivault_license/bit-cli/src/tv.ts",
+          "tsConfig": "termivault_license/bit-cli/tsconfig.json"
         },
         "commercial-dev": {
           "mode": "development",
           "outputPath": "dist/apps/cli/commercial-dev",
-          "webpackConfig": "bitwarden_license/bit-cli/webpack.config.js",
-          "main": "bitwarden_license/bit-cli/src/bw.ts",
-          "tsConfig": "bitwarden_license/bit-cli/tsconfig.json"
+          "webpackConfig": "termivault_license/bit-cli/webpack.config.js",
+          "main": "termivault_license/bit-cli/src/tv.ts",
+          "tsConfig": "termivault_license/bit-cli/tsconfig.json"
         }
       }
     },
@@ -49,7 +49,7 @@
         "outputPath": "dist/apps/cli",
         "webpackConfig": "apps/cli/webpack.config.js",
         "tsConfig": "apps/cli/tsconfig.json",
-        "main": "apps/cli/src/bw.ts",
+        "main": "apps/cli/src/tv.ts",
         "target": "node",
         "compiler": "tsc",
         "watch": true
@@ -62,9 +62,9 @@
         "commercial-dev": {
           "mode": "development",
           "outputPath": "dist/apps/cli/commercial-dev",
-          "webpackConfig": "bitwarden_license/bit-cli/webpack.config.js",
-          "main": "bitwarden_license/bit-cli/src/bw.ts",
-          "tsConfig": "bitwarden_license/bit-cli/tsconfig.json"
+          "webpackConfig": "termivault_license/bit-cli/webpack.config.js",
+          "main": "termivault_license/bit-cli/src/tv.ts",
+          "tsConfig": "termivault_license/bit-cli/tsconfig.json"
         }
       }
     },

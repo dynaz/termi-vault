@@ -107,13 +107,13 @@ FLAGS:
     -v, --version    Prints the app and web-vault version
 
 COMMAND:
-    hash [--preset {bitwarden|owasp}]  Generate an Argon2id PHC ADMIN_TOKEN
-                                       The bitwarden preset is the compatible default
+    hash [--preset {termivault|owasp}]  Generate an Argon2id PHC ADMIN_TOKEN
+                                       The termivault preset is the compatible default
     backup                             Create a backup of the SQLite database
                                        You can also send the USR1 signal to trigger a backup
 
 PRESETS:                  m=         t=          p=
-    bitwarden (default) 64MiB, 3 Iterations, 4 Threads
+    termivault (default) 64MiB, 3 Iterations, 4 Threads
     owasp               19MiB, 2 Iterations, 1 Thread
 
 ";
@@ -149,8 +149,8 @@ fn parse_args() {
                 argon2_params.t_cost(2);
                 argon2_params.p_cost(1);
             } else {
-                // Bitwarden preset is the default
-                selected_preset = "bitwarden";
+                // TermiVault preset is the default
+                selected_preset = "termivault";
                 argon2_params.m_cost(65540);
                 argon2_params.t_cost(3);
                 argon2_params.p_cost(4);

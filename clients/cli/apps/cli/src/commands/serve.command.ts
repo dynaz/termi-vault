@@ -111,8 +111,8 @@ export class ServeCommand {
 
     const server = new koa();
     const router = new Router();
-    process.env.BW_SERVE = "true";
-    process.env.BW_NOINTERACTION = "true";
+    process.env.TV_SERVE = "true";
+    process.env.TV_NOINTERACTION = "true";
 
     server
       .use(

@@ -8,7 +8,7 @@ use crate::{
     CONFIG,
     api::ApiResult,
     auth,
-    auth::{AuthMethod, AuthTokens, BW_EXPIRATION, DEFAULT_REFRESH_VALIDITY, TokenWrapper},
+    auth::{AuthMethod, AuthTokens, TV_EXPIRATION, DEFAULT_REFRESH_VALIDITY, TokenWrapper},
     db::{
         DbConn,
         models::{Device, OIDCAuthenticatedUser, SsoAuth, SsoUser, User},
@@ -198,8 +198,8 @@ pub async fn authorize_url(
 
     let redirect_uri = match client_id {
         "web" | "browser" => format!("{}/sso-connector.html", CONFIG.domain()),
-        "desktop" => localhost_redirect_uri.unwrap_or_else(|| "bitwarden://sso-callback".to_owned()),
-        "mobile" => "bitwarden://sso-callback".to_owned(),
+        "desktop" => localhost_redirect_uri.unwrap_or_else(|| "termivault://sso-callback".to_owned()),
+        "mobile" => "termivault://sso-callback".to_owned(),
         "cli" => {
             let Some(uri) = localhost_redirect_uri else {
                 err!(format!("Unsupported redirect uri {}", raw_redirect_uri.escape_debug()))
@@ -455,7 +455,7 @@ pub async fn exchange_refresh_token(
         }
         Some(TokenWrapper::Access(access_token)) => {
             let now = Utc::now();
-            let exp_limit = (now + BW_EXPIRATION).timestamp();
+            let exp_limit = (now + TV_EXPIRATION).timestamp();
 
             if exp < exp_limit {
                 err_silent!("Access token is close to expiration but we have no refresh token")

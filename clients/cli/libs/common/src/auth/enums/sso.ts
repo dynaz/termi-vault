@@ -1,4 +1,4 @@
-import { MemberDecryptionType as SdkMemberDecryptionType } from "@bitwarden/sdk-internal";
+import { MemberDecryptionType as SdkMemberDecryptionType } from "@termivault/sdk-internal";
 
 // FIXME: update to use a const object instead of a typescript enum
 // eslint-disable-next-line @termivault/platform/no-enums
@@ -10,7 +10,7 @@ export enum SsoType {
 
 // Re-export the SdkMemberDecryptionType so we have a single source of truth
 export {
-  /** @deprecated Import directly from @bitwarden/sdk-internal instead. **/
+  /** @deprecated Import directly from @termivault/sdk-internal instead. **/
   SdkMemberDecryptionType as MemberDecryptionType,
 };
 

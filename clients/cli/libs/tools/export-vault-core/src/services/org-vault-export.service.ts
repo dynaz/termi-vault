@@ -25,9 +25,9 @@ import { KdfConfigService, KeyService } from "@termivault/key-management";
 import { EncryptService, KeyGenerationService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
 
 import {
-  BitwardenCsvOrgExportType,
-  BitwardenEncryptedOrgJsonExport,
-  BitwardenUnEncryptedOrgJsonExport,
+  TermiVaultCsvOrgExportType,
+  TermiVaultEncryptedOrgJsonExport,
+  TermiVaultUnEncryptedOrgJsonExport,
   ExportedVaultAsString,
 } from "../types";
 
@@ -341,7 +341,7 @@ export class OrganizationVaultExportService
     }
     const encKeyValidation = await this.encryptService.encryptString(newGuid(), keyForEncryption);
 
-    const jsonDoc: BitwardenEncryptedOrgJsonExport = {
+    const jsonDoc: TermiVaultEncryptedOrgJsonExport = {
       encrypted: true,
       encKeyValidation_DO_NOT_EDIT: encKeyValidation.encryptedString,
       collections: [],
@@ -368,14 +368,14 @@ export class OrganizationVaultExportService
       collectionsMap.set(c.id, c);
     });
 
-    const exportCiphers: BitwardenCsvOrgExportType[] = [];
+    const exportCiphers: TermiVaultCsvOrgExportType[] = [];
     decCiphers.forEach((c) => {
       // only export logins and secure notes
       if (c.type !== CipherType.Login && c.type !== CipherType.SecureNote) {
         return;
       }
 
-      const cipher = {} as BitwardenCsvOrgExportType;
+      const cipher = {} as TermiVaultCsvOrgExportType;
       cipher.collections = [];
       if (c.collectionIds != null) {
         cipher.collections = c.collectionIds
@@ -390,7 +390,7 @@ export class OrganizationVaultExportService
   }
 
   private buildJsonExport(decCollections: CollectionView[], decCiphers: CipherView[]): string {
-    const jsonDoc: BitwardenUnEncryptedOrgJsonExport = {
+    const jsonDoc: TermiVaultUnEncryptedOrgJsonExport = {
       encrypted: false,
       collections: [],
       items: [],

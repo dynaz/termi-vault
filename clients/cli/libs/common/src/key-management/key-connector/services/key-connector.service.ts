@@ -15,7 +15,7 @@ import {
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
 import { LogService } from "@termivault/logging";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 import { UnlockService } from "@termivault/unlock";
 
 import { ApiService } from "../../../abstractions/api.service";

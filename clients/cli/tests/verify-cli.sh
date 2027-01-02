@@ -2,7 +2,7 @@
 set -eu
 umask 077
 base="$(cd "$(dirname "$0")" && pwd)"
-bundle="${TERMIVAULT_TEST_BUNDLE:-$base/../apps/cli/build/bw.js}"
+bundle="${TERMIVAULT_TEST_BUNDLE:-$base/../apps/cli/build/tv.js}"
 isolation="$(mktemp -d "$base/isolated.XXXXXX")"
 trap 'rm -rf "$isolation"' EXIT
 mkdir -p "$isolation"/{home,config,data}

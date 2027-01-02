@@ -6,23 +6,23 @@ import { ImportOption, ImportOptionData, importOptionsById } from "./import-opti
 
 // TODO: remove once pm-35053-import-upgrade is retired
 
-const bitwardenExportHelp = "https://bitwarden.com/help/export-your-data/";
+const termivaultExportHelp = "https://bitwarden.com/help/export-your-data/";
 
 /** `importOptionsById` plus the picker vendor entries and format overrides the upgraded import
  *  flow needs. Only the upgraded flow reads this; the legacy dropdown and the CLI keep using
  *  `importOptionsById`. */
 export const importUpgradeOptionsById = deepFreeze({
   ...importOptionsById,
-  bitwarden: {
-    name: "Bitwarden",
+  termivault: {
+    name: "TermiVault",
     featuredImporter: false,
     isBrowser: false,
     acceptedFileTypes: ["csv", "json"],
     pasteFormats: ["csv", "json"],
     hasDirectImporter: false,
     loaders: [Loader.file],
-    sourceName: "Bitwarden",
-    instructionLink: bitwardenExportHelp,
+    sourceName: "TermiVault",
+    instructionLink: termivaultExportHelp,
   },
   dashlane: {
     name: "Dashlane",

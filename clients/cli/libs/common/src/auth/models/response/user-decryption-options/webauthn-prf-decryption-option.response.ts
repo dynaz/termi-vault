@@ -5,7 +5,7 @@ import { EncString } from "@termivault/legacy-crypto";
 import {
   UnsignedSharedKey,
   WebAuthnPrfUnlockOption as SdkWebAuthnPrfUnlockOption,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { BaseResponse } from "../../../../models/response/base.response";
 

@@ -15,14 +15,14 @@ import {
   ipcRequestAuthenticateBiometrics,
   ipcRequestGetBiometricsStatus,
   ipcRequestUnlockBiometrics,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { CliIpcService } from "../platform/services/cli-ipc.service";
 
 import { CliBiometricsService } from "./cli-biometrics-service";
 
-jest.mock("@bitwarden/sdk-internal", () => ({
-  ...jest.requireActual("@bitwarden/sdk-internal"),
+jest.mock("@termivault/sdk-internal", () => ({
+  ...jest.requireActual("@termivault/sdk-internal"),
   ipcRequestAuthenticateBiometrics: jest.fn(),
   ipcRequestGetBiometricsStatus: jest.fn(),
   ipcRequestUnlockBiometrics: jest.fn(),

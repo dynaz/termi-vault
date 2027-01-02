@@ -13,7 +13,7 @@ import {
   ipcRequestAuthenticateBiometrics,
   ipcRequestGetBiometricsStatus,
   ipcRequestUnlockBiometrics,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { CliIpcService } from "../platform/services/cli-ipc.service";
 

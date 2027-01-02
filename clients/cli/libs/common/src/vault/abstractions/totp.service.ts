@@ -1,6 +1,6 @@
 import { Observable } from "rxjs";
 
-import { TotpResponse } from "@bitwarden/sdk-internal";
+import { TotpResponse } from "@termivault/sdk-internal";
 
 export abstract class TotpService {
   /**

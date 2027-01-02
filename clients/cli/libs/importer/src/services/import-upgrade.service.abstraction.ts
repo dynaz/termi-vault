@@ -22,7 +22,7 @@ export abstract class ImportUpgradeServiceAbstraction {
     organizationId: OrganizationId,
   ) => void;
   abstract getImporter: (
-    format: UpgradeImportType | "bitwardenpasswordprotected",
+    format: UpgradeImportType | "termivaultpasswordprotected",
     promptForPassword_callback: () => Promise<string>,
     organizationId?: string,
   ) => Importer | null;

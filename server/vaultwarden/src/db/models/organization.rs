@@ -142,7 +142,7 @@ pub enum MembershipType {
     Owner = 0,
     Admin = 1,
     User = 2,
-    // The legacy Manager role. The Bitwarden clients no longer know it and are shown a Custom role instead.
+    // The legacy Manager role. The TermiVault clients no longer know it and are shown a Custom role instead.
     Manager = 3,
     // Only granted while EXPERIMENTAL_CUSTOM_ROLES is enabled.
     Custom = 4,
@@ -160,7 +160,7 @@ impl MembershipType {
         }
     }
 
-    /// The role a member invite or edit from the Bitwarden clients asks for, given the member's current
+    /// The role a member invite or edit from the TermiVault clients asks for, given the member's current
     /// role (`None` for an invite).
     ///
     /// The clients no longer know the legacy Manager role and are shown a Custom role in its place, so a
@@ -305,7 +305,7 @@ impl CustomPermission {
         Self::ManageResetPassword,
     ];
 
-    /// The key of the permission in the `permissions` object of the Bitwarden clients.
+    /// The key of the permission in the `permissions` object of the TermiVault clients.
     pub const fn json_key(self) -> &'static str {
         match self {
             Self::ManageUsers => "manageUsers",
@@ -631,7 +631,7 @@ impl Membership {
         self.has_status(MembershipStatus::Confirmed) && self.grants_custom_permission(permission)
     }
 
-    /// Whether this member may act with every Custom role permission stored for `other`, as Bitwarden's
+    /// Whether this member may act with every Custom role permission stored for `other`, as TermiVault's
     /// `Permissions.Includes`.
     pub fn has_custom_permissions_of(&self, other: &Self) -> bool {
         CustomPermission::ALL.into_iter().all(|p| !other.custom_permission(p) || self.has_custom_permission(p))
@@ -925,7 +925,7 @@ impl Membership {
         let groups: Vec<GroupId> = if include_groups && CONFIG.org_groups_enabled() {
             GroupUser::find_by_member(&self.uuid, conn).await.into_iter().map(|gu| gu.groups_uuid).collect()
         } else {
-            // The Bitwarden clients seem to call this API regardless of whether groups are enabled,
+            // The TermiVault clients seem to call this API regardless of whether groups are enabled,
             // so just act as if there are no groups.
             Vec::new()
         };
@@ -962,7 +962,7 @@ impl Membership {
         // It will be converted back on other locations
         let membership_type = self.type_manager_as_custom();
 
-        // Only return permissions if there are any, else Bitwarden will assume the defaults of all false
+        // Only return permissions if there are any, else TermiVault will assume the defaults of all false
         let permissions = if self.shown_custom_permissions().is_empty() {
             json!(null)
         } else {
@@ -1047,7 +1047,7 @@ impl Membership {
     pub async fn to_json_mini_details(&self, conn: &DbConn) -> Value {
         let user = User::find_by_uuid(&self.user_uuid, conn).await.unwrap();
 
-        // Because Bitwarden wants the status to be -1 for revoked users we need to catch that here.
+        // Because TermiVault wants the status to be -1 for revoked users we need to catch that here.
         // We subtract/add a number so we can restore/activate the user to it's previous state again.
         let status = if self.status < MembershipStatus::Revoked as i32 {
             MembershipStatus::Revoked as i32
@@ -1220,7 +1220,7 @@ impl Membership {
             || self.has_custom_permission(CustomPermission::AccessImportExport)
     }
 
-    /// Whether this member may list every cipher of the organization in the Admin Console, like Bitwarden's
+    /// Whether this member may list every cipher of the organization in the Admin Console, like TermiVault's
     /// CanAccessAllCiphers: every member who may edit any collection, and a Custom member with Access import/export
     /// (the export holds every cipher anyway) or Access reports (the reports run on every cipher). The list adds
     /// nothing to the member's own vault.
@@ -1331,7 +1331,7 @@ impl Membership {
     }
 
     /// Counts the user's accepted and confirmed memberships in other organizations, revoked ones included, which is
-    /// what Bitwarden's Single organization policy counts, both when it is enabled and when a member joins.
+    /// what TermiVault's Single organization policy counts, both when it is enabled and when a member joins.
     pub async fn count_accepted_confirmed_or_revoked_by_user(
         user_uuid: &UserId,
         excluded_org: &OrganizationId,

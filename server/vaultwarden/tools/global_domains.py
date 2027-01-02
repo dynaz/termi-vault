@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 # This script generates a global equivalent domains JSON file from
-# the upstream Bitwarden source repo.
+# the upstream TermiVault source repo.
 #
 import json
 import re
@@ -14,7 +14,7 @@ if not 2 <= len(sys.argv) <= 3:
     print(f"usage: {sys.argv[0]} <OUTPUT-FILE> [GIT-REF]")
     print()
     print("This script generates a global equivalent domains JSON file from")
-    print("the upstream Bitwarden source repo.")
+    print("the upstream TermiVault source repo.")
     sys.exit(1)
 
 OUTPUT_FILE = sys.argv[1]

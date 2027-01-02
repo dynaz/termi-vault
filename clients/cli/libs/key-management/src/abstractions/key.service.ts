@@ -16,7 +16,7 @@ import {
 } from "@termivault/common/types/key";
 // eslint-disable-next-line no-restricted-imports
 import { EncryptedString, EncString } from "@termivault/legacy-crypto";
-import { UnsignedSharedKey } from "@bitwarden/sdk-internal";
+import { UnsignedSharedKey } from "@termivault/sdk-internal";
 
 export class UserPrivateKeyDecryptionFailedError extends Error {
   constructor() {

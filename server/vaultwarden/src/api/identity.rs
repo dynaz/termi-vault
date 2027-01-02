@@ -175,7 +175,7 @@ async fn refresh_login(data: ConnectData, conn: &DbConn, ip: &ClientIp) -> JsonR
 
     // ---
     // Disabled this variable, it was used to generate the JWT
-    // Because this might get used in the future, and is add by the Bitwarden Server, lets keep it, but then commented out
+    // Because this might get used in the future, and is add by the TermiVault Server, lets keep it, but then commented out
     // See: https://github.com/dani-garcia/vaultwarden/issues/4156
     // ---
     // let members = Membership::find_confirmed_by_user(&user.uuid, conn).await;
@@ -609,7 +609,7 @@ async fn resend_verify_email(user: &mut User, conn: &DbConn) {
     }
 }
 
-/// Like upstream's `ClientVersionValidator`, every login needs the `Bitwarden-Client-Version` header, and a V2 account
+/// Like upstream's `ClientVersionValidator`, every login needs the `TermiVault-Client-Version` header, and a V2 account
 /// ([`User::has_v2_encryption`]) a client of at least 2026.10.1 (2026.10.2 for the desktop app). Called right after the
 /// credentials are checked, like upstream, so that it doesn't tell anyone else which accounts are V2.
 ///
@@ -649,7 +649,7 @@ fn client_version_error(
     let Some(version) = client_version else {
         return Some((
             "version_header_missing",
-            "No client version header found, required to prevent encryption errors. Please confirm your client is supplying the header: \"Bitwarden-Client-Version\"",
+            "No client version header found, required to prevent encryption errors. Please confirm your client is supplying the header: \"TermiVault-Client-Version\"",
         ));
     };
     if !is_v2 {
@@ -845,7 +845,7 @@ async fn user_api_key_login(
 
     // ---
     // Disabled this variable, it was used to generate the JWT
-    // Because this might get used in the future, and is add by the Bitwarden Server, lets keep it, but then commented out
+    // Because this might get used in the future, and is add by the TermiVault Server, lets keep it, but then commented out
     // See: https://github.com/dani-garcia/vaultwarden/issues/4156
     // ---
     // let orgs = Membership::find_confirmed_by_user(&user.uuid, conn).await;
@@ -1368,7 +1368,7 @@ async fn oidcsignin(code: OIDCCode, state: String, cookies: &CookieJar<'_>, conn
     oidcsignin_redirect(state, code, None, cookies, &conn).await
 }
 
-// Bitwarden client appear to only care for code and state
+// TermiVault client appear to only care for code and state
 // We save the error in the database and set the encoded state as the code to be able to retrieve them later on
 // cf: https://github.com/bitwarden/clients/blob/afd36d290ce18fb0048e0575e7d5a8f78b5dbffc/libs/auth/src/angular/sso/sso.component.ts#L156
 #[get("/connect/oidc-signin?<state>&<error>&<error_description>", rank = 2)]

@@ -13,7 +13,7 @@ Build in an isolated environment with the pinned lockfile:
 ```sh
 npm ci --ignore-scripts
 npm run build:cli
-node apps/cli/build/bw.js --help
+node apps/cli/build/tv.js --help
 ```
 
 The installed command name is `termivault`. An unconfigured instance has no

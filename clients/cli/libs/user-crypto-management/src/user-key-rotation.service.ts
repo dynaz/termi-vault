@@ -6,7 +6,7 @@ import {
   PasswordChangeAndRotateUserKeysRequest,
   RotateUserKeysRequest,
   UpgradeTokenAction,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 
 import { UserCryptoDialogService } from "./user-crypto-dialog.service.abstraction";

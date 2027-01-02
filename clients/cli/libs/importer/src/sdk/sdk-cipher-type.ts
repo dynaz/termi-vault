@@ -1,5 +1,5 @@
 import { CipherType } from "@termivault/common/vault/enums";
-import { CipherType as SdkCipherType } from "@bitwarden/sdk-internal";
+import { CipherType as SdkCipherType } from "@termivault/sdk-internal";
 
 /**
  * Maps a client {@link CipherType} to the SDK's `CipherType`. The two enums share numeric values

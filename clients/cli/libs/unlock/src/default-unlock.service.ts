@@ -32,7 +32,7 @@ import {
   PasswordManagerClient,
   V2UpgradeToken,
   WrappedAccountCryptographicState,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 import { StateProvider } from "@termivault/state";
 import { UserId } from "@termivault/user-core";
 

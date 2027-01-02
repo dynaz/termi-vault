@@ -43,31 +43,31 @@ export class Program extends BaseProgram {
       );
 
     program.on("option:pretty", () => {
-      process.env.BW_PRETTY = "true";
+      process.env.TV_PRETTY = "true";
     });
 
     program.on("option:raw", () => {
-      process.env.BW_RAW = "true";
+      process.env.TV_RAW = "true";
     });
 
     program.on("option:quiet", () => {
-      process.env.BW_QUIET = "true";
+      process.env.TV_QUIET = "true";
     });
 
     program.on("option:response", () => {
-      process.env.BW_RESPONSE = "true";
+      process.env.TV_RESPONSE = "true";
     });
 
     program.on("option:cleanexit", () => {
-      process.env.BW_CLEANEXIT = "true";
+      process.env.TV_CLEANEXIT = "true";
     });
 
     program.on("option:nointeraction", () => {
-      process.env.BW_NOINTERACTION = "true";
+      process.env.TV_NOINTERACTION = "true";
     });
 
     program.on("option:session", (key) => {
-      process.env.BW_SESSION = key;
+      process.env.TV_SESSION = key;
     });
 
     program.on("command:*", () => {

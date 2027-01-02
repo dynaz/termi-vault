@@ -5,10 +5,10 @@ export { AviraCsvImporter } from "./avira-csv-importer";
 export { BlackBerryCsvImporter } from "./blackberry-csv-importer";
 export { ChromeCsvImporter } from "./chrome-csv-importer";
 export {
-  BitwardenCsvImporter,
-  BitwardenJsonImporter,
-  BitwardenPasswordProtectedImporter,
-} from "./bitwarden";
+  TermiVaultCsvImporter,
+  TermiVaultJsonImporter,
+  TermiVaultPasswordProtectedImporter,
+} from "./termivault";
 export { BlurCsvImporter } from "./blur-csv-importer";
 export { ButtercupCsvImporter } from "./buttercup-csv-importer";
 export { ClipperzHtmlImporter } from "./clipperz-html-importer";

@@ -22,7 +22,7 @@ import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { EncryptService, KeyGenerationService } from "@termivault/legacy-crypto";
 
-import { UpgradeBitwardenPasswordProtectedImporter } from "../importers/bitwarden-upgrade/upgrade-bitwarden-password-protected-importer";
+import { UpgradeTermiVaultPasswordProtectedImporter } from "../importers/termivault-upgrade/upgrade-termivault-password-protected-importer";
 import { Importer } from "../importers/importer";
 import { KeeperDirectImporter } from "../importers/keeper/keeper-direct-importer";
 import { ImportOption, ImportType, importOptionsById } from "../models/import-options";
@@ -44,7 +44,7 @@ const isImportType = (id: string): id is ImportType =>
  *
  *  TODO: remove once pm-35053-import-upgrade is retired */
 export class ImportUpgradeService extends ImportService implements ImportUpgradeServiceAbstraction {
-  private readonly bitwardenImporterDeps: {
+  private readonly termivaultImporterDeps: {
     keyService: KeyService;
     encryptService: EncryptService;
     i18nService: I18nService;
@@ -84,7 +84,7 @@ export class ImportUpgradeService extends ImportService implements ImportUpgrade
       sdkService,
       logService,
     );
-    this.bitwardenImporterDeps = {
+    this.termivaultImporterDeps = {
       keyService,
       encryptService,
       i18nService,
@@ -101,11 +101,11 @@ export class ImportUpgradeService extends ImportService implements ImportUpgrade
   }
 
   override getImporter(
-    format: UpgradeImportType | "bitwardenpasswordprotected",
+    format: UpgradeImportType | "termivaultpasswordprotected",
     promptForPassword_callback: () => Promise<string>,
     organizationId?: OrganizationId,
   ): Importer {
-    if (format !== "bitwardenjson" && format !== "bitwardenpasswordprotected") {
+    if (format !== "termivaultjson" && format !== "termivaultpasswordprotected") {
       // A picker vendor id (e.g. "keepass") has no importer of its own.
       return isImportType(format)
         ? super.getImporter(format, promptForPassword_callback, organizationId)
@@ -115,8 +115,8 @@ export class ImportUpgradeService extends ImportService implements ImportUpgrade
       return null;
     }
 
-    const deps = this.bitwardenImporterDeps;
-    const importer = new UpgradeBitwardenPasswordProtectedImporter(
+    const deps = this.termivaultImporterDeps;
+    const importer = new UpgradeTermiVaultPasswordProtectedImporter(
       deps.keyService,
       deps.encryptService,
       deps.i18nService,
@@ -138,7 +138,7 @@ export class ImportUpgradeService extends ImportService implements ImportUpgrade
       importResult = await importer.parse(fileContents);
     } catch (error) {
       if (error instanceof SyntaxError) {
-        throw new Error(this.bitwardenImporterDeps.i18nService.t("importFormatError"));
+        throw new Error(this.termivaultImporterDeps.i18nService.t("importFormatError"));
       }
       throw error;
     }

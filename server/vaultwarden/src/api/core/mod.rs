@@ -211,7 +211,7 @@ fn config() -> Json<Value> {
 
     Json(json!({
         // Note: The clients use this version to handle backwards compatibility concerns
-        // This means they expect a version that closely matches the Bitwarden server version
+        // This means they expect a version that closely matches the TermiVault server version
         // We should make sure that we keep this updated when we support the new server features
         // Version history:
         // - Individual cipher key encryption: 2024.2.0
@@ -237,7 +237,7 @@ fn config() -> Json<Value> {
           "cloudRegion": null,
           "fillAssistRules": CONFIG.fill_assist_rules_url(),
         },
-        // Bitwarden uses this for the self-hosted servers to indicate the default push technology
+        // TermiVault uses this for the self-hosted servers to indicate the default push technology
         "push": {
           "pushTechnology": 0,
           "vapidPublicKey": null

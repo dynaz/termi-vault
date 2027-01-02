@@ -341,7 +341,7 @@ impl Cipher {
             })
             .map_or_default(|d| {
                 // Check every password history item if they are valid and return it.
-                // If a password field has the type `null` skip it, it breaks newer Bitwarden clients
+                // If a password field has the type `null` skip it, it breaks newer TermiVault clients
                 // A second check is done to verify the lastUsedDate exists and is a valid DateTime string, if not the epoch start time will be used
                 d.into_iter()
                     .filter_map(|d| match d.data.get("password") {
@@ -374,10 +374,10 @@ impl Cipher {
         };
 
         // There are three types of cipher response models in upstream
-        // Bitwarden: "cipherMini", "cipher", and "cipherDetails" (in order
+        // TermiVault: "cipherMini", "cipher", and "cipherDetails" (in order
         // of increasing level of detail). vaultwarden currently only
         // supports the "cipherDetails" type, though it seems like the
-        // Bitwarden clients will ignore extra fields.
+        // TermiVault clients will ignore extra fields.
         //
         // Ref: https://github.com/bitwarden/server/blob/9ebe16587175b1c0e9208f84397bb75d0d595510/src/Api/Vault/Models/Response/CipherResponseModel.cs#L14
         let mut json_object = json!({
@@ -1502,7 +1502,7 @@ impl Cipher {
     }
 
     /// The ciphers of the organization of `member` the Admin Console lists when they may not edit every cipher, like
-    /// Bitwarden does: the ones in the member's own vault, then, for a member who may edit any collection, the ones in
+    /// TermiVault does: the ones in the member's own vault, then, for a member who may edit any collection, the ones in
     /// no collection at all.
     pub async fn find_assigned_to_member(member: &Membership, conn: &DbConn) -> (Vec<Self>, Vec<Self>) {
         let assigned: Vec<Self> = Self::find_by_user_visible(&member.user_uuid, conn)

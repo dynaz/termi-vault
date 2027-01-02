@@ -9,7 +9,7 @@ import {
   IpcCommunicationBackend,
   OutgoingMessage,
   ipcRequestDiscover,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { CliDesktopIpcTransport } from "./cli-desktop-ipc.transport";
 

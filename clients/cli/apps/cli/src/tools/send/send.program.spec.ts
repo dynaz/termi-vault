@@ -34,13 +34,13 @@ describe("SendProgram receive password wiring (PM-24945)", () => {
   });
 
   it("forwards --password for `bw send receive` even though the parent `send` declares --password", async () => {
-    await program.parseAsync(["node", "bw", "send", "receive", testUrl, "--password", "SECRET"]);
+    await program.parseAsync(["node", "termivault", "send", "receive", testUrl, "--password", "SECRET"]);
 
     expect(runSpy).toHaveBeenCalledWith(testUrl, expect.objectContaining({ password: "SECRET" }));
   });
 
   it("forwards --password for top-level `bw receive`", async () => {
-    await program.parseAsync(["node", "bw", "receive", testUrl, "--password", "SECRET"]);
+    await program.parseAsync(["node", "termivault", "receive", testUrl, "--password", "SECRET"]);
 
     expect(runSpy).toHaveBeenCalledWith(testUrl, expect.objectContaining({ password: "SECRET" }));
   });

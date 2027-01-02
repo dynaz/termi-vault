@@ -1,4 +1,4 @@
-import { PasswordManagerClient } from "@bitwarden/sdk-internal";
+import { PasswordManagerClient } from "@termivault/sdk-internal";
 
 import { SdkClientFactory } from "../src/platform/abstractions/sdk/sdk-client-factory";
 

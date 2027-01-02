@@ -6,7 +6,7 @@ import {
   IpcEndpointSendResult,
   IncomingMessage,
   OutgoingMessage,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 /**
  * Entry point for inter-process communication (IPC).
@@ -79,7 +79,7 @@ import {
  * #### TypeScript code
  * ```typescript
  * import { IpcService } from "@termivault/common/platform/ipc";
- * import { IpcClient, ipcRegisterPingHandler, ipcRequestPing } from "@bitwarden/sdk-internal";
+ * import { IpcClient, ipcRegisterPingHandler, ipcRequestPing } from "@termivault/sdk-internal";
  *
  * class MyService {
  *   constructor(private ipcService: IpcService) {}

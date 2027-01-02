@@ -19,11 +19,11 @@ import { KeyService } from "@termivault/key-management";
 import { EncryptService, EncString } from "@termivault/legacy-crypto";
 import { UserId } from "@termivault/user-core";
 import {
-  BitwardenEncryptedIndividualJsonExport,
-  BitwardenEncryptedJsonExport,
-  BitwardenEncryptedOrgJsonExport,
-  BitwardenJsonExport,
-  BitwardenPasswordProtectedFileFormat,
+  TermiVaultEncryptedIndividualJsonExport,
+  TermiVaultEncryptedJsonExport,
+  TermiVaultEncryptedOrgJsonExport,
+  TermiVaultJsonExport,
+  TermiVaultPasswordProtectedFileFormat,
   isOrgEncrypted,
   isPasswordProtected,
   isUnencrypted,
@@ -31,12 +31,12 @@ import {
 
 import { ImportResult } from "../../models/import-result";
 import { ImportResultErrorKey, ImportUpgradeResult } from "../../models/import-upgrade-result";
-import { BitwardenJsonImporter } from "../bitwarden/bitwarden-json-importer";
+import { TermiVaultJsonImporter } from "../termivault/termivault-json-importer";
 import { Importer } from "../importer";
 
 // TODO: remove once pm-35053-import-upgrade is retired
-export class UpgradeBitwardenEncryptedJsonImporter
-  extends BitwardenJsonImporter
+export class UpgradeTermiVaultEncryptedJsonImporter
+  extends TermiVaultJsonImporter
   implements Importer
 {
   constructor(
@@ -51,11 +51,11 @@ export class UpgradeBitwardenEncryptedJsonImporter
   }
 
   async parse(data: string): Promise<ImportResult> {
-    const results: BitwardenPasswordProtectedFileFormat | BitwardenJsonExport = JSON.parse(data);
+    const results: TermiVaultPasswordProtectedFileFormat | TermiVaultJsonExport = JSON.parse(data);
 
     if (isPasswordProtected(results)) {
       throw new Error(
-        "Data is password-protected. Use BitwardenPasswordProtectedImporter instead.",
+        "Data is password-protected. Use TermiVaultPasswordProtectedImporter instead.",
       );
     }
 
@@ -72,7 +72,7 @@ export class UpgradeBitwardenEncryptedJsonImporter
     return await this.parseEncrypted(results);
   }
 
-  private async parseEncrypted(data: BitwardenEncryptedJsonExport): Promise<ImportResult> {
+  private async parseEncrypted(data: TermiVaultEncryptedJsonExport): Promise<ImportResult> {
     const result = new ImportUpgradeResult();
     const account = await firstValueFrom(this.accountService.activeAccount$);
 
@@ -143,7 +143,7 @@ export class UpgradeBitwardenEncryptedJsonImporter
 
   private async parseEncryptedFolders(
     userId: UserId,
-    data: BitwardenEncryptedIndividualJsonExport,
+    data: TermiVaultEncryptedIndividualJsonExport,
     importResult: ImportResult,
   ): Promise<Map<string, number>> {
     const groupingsMap = new Map<string, number>();
@@ -171,7 +171,7 @@ export class UpgradeBitwardenEncryptedJsonImporter
 
   private async parseEncryptedCollections(
     userId: UserId,
-    data: BitwardenEncryptedOrgJsonExport,
+    data: TermiVaultEncryptedOrgJsonExport,
     importResult: ImportResult,
   ): Promise<Map<string, number>> {
     const groupingsMap = new Map<string, number>();

@@ -8,7 +8,7 @@ import {
   isIpcMessage,
   isProxyConnectedMessage,
 } from "@termivault/common/platform/ipc";
-import { IncomingMessage, OutgoingMessage } from "@bitwarden/sdk-internal";
+import { IncomingMessage, OutgoingMessage } from "@termivault/sdk-internal";
 
 import { resolveDesktopProxyPath } from "./cli-desktop-proxy-path";
 
@@ -69,7 +69,7 @@ export class CliDesktopIpcTransport {
     }
 
     const frame = encodeNativeMessagingFrame({
-      type: "bitwarden-ipc-message",
+      type: "termivault-ipc-message",
       message: {
         destination: message.destination,
         payload: [...message.payload],

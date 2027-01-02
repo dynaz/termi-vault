@@ -2,7 +2,7 @@
 
 This independently branded source candidate is derived from Vaultwarden 1.38.0, commit
 `d9c15a57f626348db121e48341e2a4c6b56b5547` (AGPL-3.0-only). It is not the
-official Bitwarden service and has no affiliation with either upstream project.
+official TermiVault service and has no affiliation with either upstream project.
 The unchanged upstream README, SECURITY, THREAT_MODEL and LICENSE files retain
 provenance, historical project references, and relevant security disclosures.
 

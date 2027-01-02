@@ -6,7 +6,7 @@ import {
   CopyableCipherFields,
   LoginListView,
   LoginUriView as LoginListUriView,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 
 import { UriMatchStrategy, UriMatchStrategySetting } from "../../models/domain/domain-service";
 import { I18nService } from "../../platform/abstractions/i18n.service";

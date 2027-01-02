@@ -22,9 +22,9 @@ import { KdfConfigService, KeyService } from "@termivault/key-management";
 import { EncryptService, KeyGenerationService } from "@termivault/legacy-crypto";
 
 import {
-  BitwardenCsvIndividualExportType,
-  BitwardenEncryptedIndividualJsonExport,
-  BitwardenUnEncryptedIndividualJsonExport,
+  TermiVaultCsvIndividualExportType,
+  TermiVaultEncryptedIndividualJsonExport,
+  TermiVaultUnEncryptedIndividualJsonExport,
   ExportedVault,
   ExportedVaultAsBlob,
   ExportedVaultAsString,
@@ -268,7 +268,7 @@ export class IndividualVaultExportService
     const userKey = await firstValueFrom(this.keyService.userKey$(activeUserId));
     const encKeyValidation = await this.encryptService.encryptString(Utils.newGuid(), userKey);
 
-    const jsonDoc: BitwardenEncryptedIndividualJsonExport = {
+    const jsonDoc: TermiVaultEncryptedIndividualJsonExport = {
       encrypted: true,
       encKeyValidation_DO_NOT_EDIT: encKeyValidation.encryptedString,
       folders: [],
@@ -309,7 +309,7 @@ export class IndividualVaultExportService
       }
     });
 
-    const exportCiphers: BitwardenCsvIndividualExportType[] = [];
+    const exportCiphers: TermiVaultCsvIndividualExportType[] = [];
     decCiphers.forEach((c) => {
       // only export logins and secure notes
       if (c.type !== CipherType.Login && c.type !== CipherType.SecureNote) {
@@ -319,7 +319,7 @@ export class IndividualVaultExportService
         return;
       }
 
-      const cipher = {} as BitwardenCsvIndividualExportType;
+      const cipher = {} as TermiVaultCsvIndividualExportType;
       cipher.folder =
         c.folderId != null && foldersMap.has(c.folderId) ? foldersMap.get(c.folderId).name : null;
       cipher.favorite = c.favorite ? 1 : null;
@@ -331,7 +331,7 @@ export class IndividualVaultExportService
   }
 
   private buildJsonExport(decFolders: FolderView[], decCiphers: CipherView[]): string {
-    const jsonDoc: BitwardenUnEncryptedIndividualJsonExport = {
+    const jsonDoc: TermiVaultUnEncryptedIndividualJsonExport = {
       encrypted: false,
       folders: [],
       items: [],

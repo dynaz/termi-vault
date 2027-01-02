@@ -599,7 +599,7 @@ pub async fn register(data: Json<RegisterData>, conn: DbConn) -> JsonResult {
         }
     };
 
-    // Check if the length of the username exceeds 50 characters (Same is Upstream Bitwarden)
+    // Check if the length of the username exceeds 50 characters (Same is Upstream TermiVault)
     // This also prevents issues with very long usernames causing to large JWT's. See #2419
     if let Some(ref name) = name
         && name.len() > 50
@@ -882,7 +882,7 @@ async fn put_profile(data: Json<ProfileData>, headers: Headers, conn: DbConn) ->
 async fn post_profile(data: Json<ProfileData>, headers: Headers, conn: DbConn) -> JsonResult {
     let data: ProfileData = data.into_inner();
 
-    // Check if the length of the username exceeds 50 characters (Same is Upstream Bitwarden)
+    // Check if the length of the username exceeds 50 characters (Same is Upstream TermiVault)
     // This also prevents issues with very long usernames causing to large JWT's. See #2419
     if data.name.len() > 50 {
         err!("The field Name must be a string with a maximum length of 50.");
@@ -1659,7 +1659,7 @@ fn validate_rotation_request(account_data: &RotateAccountData, unlock_data: &Com
     unlock_data.validate()?;
 
     // Validate the import before continuing
-    // Bitwarden does not process the import if there is one item invalid.
+    // TermiVault does not process the import if there is one item invalid.
     // Since we check for the size of the encrypted note length, we need to do that here to pre-validate it.
     // TODO: See if we can optimize the whole cipher adding/importing and prevent duplicate code and checks.
     Cipher::validate_cipher_data(&account_data.ciphers)?;
@@ -2441,7 +2441,7 @@ impl<'r> FromRequest<'r> for KnownDevice {
 
     async fn from_request(req: &'r Request<'_>) -> Outcome<Self, Self::Error> {
         let email = if let Some(email_b64) = req.headers().get_one("X-Request-Email") {
-            // Bitwarden seems to send padded Base64 strings since 2026.2.1
+            // TermiVault seems to send padded Base64 strings since 2026.2.1
             // Since these values are not streamed and Headers are always split by newlines
             // we can safely ignore padding here and remove any '=' appended.
             let email_b64 = email_b64.trim_end_matches('=');

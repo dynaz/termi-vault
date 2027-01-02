@@ -16,7 +16,7 @@ import { OrgKey } from "@termivault/common/types/key";
 import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { EncryptService } from "@termivault/legacy-crypto";
-import { EncString } from "@bitwarden/sdk-internal";
+import { EncString } from "@termivault/sdk-internal";
 
 import { Response } from "../../models/response";
 

@@ -2,7 +2,7 @@ import { VendorId } from "../type";
 
 export const Vendor = Object.freeze({
   addyio: "addyio" as VendorId,
-  bitwarden: "bitwarden" as VendorId, // RESERVED
+  termivault: "termivault" as VendorId, // RESERVED
   duckduckgo: "duckduckgo" as VendorId,
   fastmail: "fastmail" as VendorId,
   forwardemail: "forwardemail" as VendorId,

@@ -55,7 +55,7 @@ export type AlgorithmMetadata = {
     /** `true` when the generator supports autogeneration
      *  @remarks this property is useful when credential generation
      *   carries side effects, such as configuring a service external
-     *   to Bitwarden.
+     *   to TermiVault.
      */
     autogenerate: boolean;
 

@@ -21,7 +21,7 @@ import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { EncArrayBuffer, EncryptService, LegacyCompatKeyService } from "@termivault/legacy-crypto";
 import { Measurement, PerfTrackGroup } from "@termivault/logging";
-import { CipherListView } from "@bitwarden/sdk-internal";
+import { CipherListView } from "@termivault/sdk-internal";
 
 import { ApiService } from "../../abstractions/api.service";
 import { AccountService } from "../../auth/abstractions/account.service";

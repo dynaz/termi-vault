@@ -10,7 +10,7 @@ import {
   EncString,
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 
 import {
   VaultTimeout,
@@ -58,7 +58,7 @@ export enum TokenStorageLocation {
 }
 
 /**
- * Type representing the structure of a standard Bitwarden decoded access token.
+ * Type representing the structure of a standard TermiVault decoded access token.
  * src: https://datatracker.ietf.org/doc/html/rfc7519#section-4.1
  * Note: all claims are technically optional so we must verify their existence before using them.
  * Note 2: NumericDate is a number representing a date in seconds since the Unix epoch.

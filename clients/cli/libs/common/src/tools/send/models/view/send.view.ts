@@ -2,7 +2,7 @@
 // @ts-strict-ignore
 // eslint-disable-next-line no-restricted-imports
 import { SymmetricCryptoKey } from "@termivault/legacy-crypto";
-import { SendId as SdkSendId, SendView as SdkSendView } from "@bitwarden/sdk-internal";
+import { SendId as SdkSendId, SendView as SdkSendView } from "@termivault/sdk-internal";
 
 import { View } from "../../../../models/view/view";
 import { asUuid, uuidAsString } from "../../../../platform/abstractions/sdk/sdk.service";

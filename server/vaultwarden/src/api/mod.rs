@@ -81,7 +81,7 @@ impl PasswordOrOtpData {
     }
 }
 
-#[expect(clippy::struct_excessive_bools, reason = "Bitwarden clients expect the data in this specific format")]
+#[expect(clippy::struct_excessive_bools, reason = "TermiVault clients expect the data in this specific format")]
 #[derive(Debug, Default, PartialEq, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MasterPasswordPolicy {

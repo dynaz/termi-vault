@@ -5,7 +5,7 @@ import { CollectionView } from "@termivault/common/admin-console/models/collecti
 import { LogService } from "@termivault/common/platform/abstractions/log.service";
 import { SdkService, uuidAsString } from "@termivault/common/platform/abstractions/sdk/sdk.service";
 import { CollectionId, UserId } from "@termivault/common/types/guid";
-import { DecryptCollectionListResult } from "@bitwarden/sdk-internal";
+import { DecryptCollectionListResult } from "@termivault/sdk-internal";
 
 import { CollectionEncryptionService } from "../abstractions/collection-encryption.service";
 

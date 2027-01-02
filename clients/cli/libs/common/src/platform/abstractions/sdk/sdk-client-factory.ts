@@ -1,4 +1,4 @@
-import type { PasswordManagerClient } from "@bitwarden/sdk-internal";
+import type { PasswordManagerClient } from "@termivault/sdk-internal";
 
 /**
  * Factory for creating SDK clients.

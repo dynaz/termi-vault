@@ -1,4 +1,4 @@
-import { CipherRiskResult } from "@bitwarden/sdk-internal";
+import { CipherRiskResult } from "@termivault/sdk-internal";
 
 import { PasswordHealthResponse } from "./password-health.response";
 

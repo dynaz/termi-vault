@@ -193,7 +193,7 @@ fn app_id() -> Cached<(ContentType, Json<Value>)> {
                     // or whether it can be non-empty and will be ignored. To be on
                     // the safe side, use a proper web origin (with empty path).
                     &CONFIG.domain_origin(),
-                    "ios:bundle-id:com.8bit.bitwarden",
+                    "ios:bundle-id:com.8bit.termivault",
                     "android:apk-key-hash:dUGFzUzf3lmHSLBDBIv+WaFyZMI" ]
                 }]
             })),
@@ -210,8 +210,8 @@ fn apple_app_site_association() -> Cached<(ContentType, Json<Value>)> {
             Json(json!({
                 "webcredentials": {
                     "apps": [
-                        "LTZ2PFU5D6.com.8bit.bitwarden",
-                        "LTZ2PFU5D6.com.8bit.bitwarden.beta"
+                        "LTZ2PFU5D6.com.8bit.termivault",
+                        "LTZ2PFU5D6.com.8bit.termivault.beta"
                     ]
                 }
             })),

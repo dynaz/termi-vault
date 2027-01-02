@@ -65,12 +65,12 @@ async fn get_auth_api_token() -> ApiResult<String> {
         .await
     {
         Ok(r) => r,
-        Err(e) => err!(format!("Error getting push token from bitwarden server: {e}")),
+        Err(e) => err!(format!("Error getting push token from termivault server: {e}")),
     };
 
     let json_pushtoken = match res.json::<AuthPushToken>().await {
         Ok(r) => r,
-        Err(e) => err!(format!("Unexpected push token received from bitwarden server: {e}")),
+        Err(e) => err!(format!("Unexpected push token received from termivault server: {e}")),
     };
 
     let mut api_token = API_TOKEN.write().await;
@@ -102,7 +102,7 @@ pub async fn register_push_device(device: &mut Device, conn: &DbConn) -> EmptyRe
         device.push_uuid = Some(PushId(get_uuid()));
     }
 
-    //Needed to register a device for push to bitwarden :
+    //Needed to register a device for push to termivault :
     let data = json!({
         "deviceId": device.push_uuid, // Unique UUID per user/device
         "pushToken": device.push_token,

@@ -3,7 +3,7 @@
 import { SdkLoadService } from "@termivault/common/platform/abstractions/sdk/sdk-load.service";
 import { Utils } from "@termivault/common/platform/misc/utils";
 import { LogService, measured, PerfTrackGroup } from "@termivault/logging";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 
 import { CryptoFunctionService } from "../abstractions/crypto-function.service";
 import { EncryptService } from "../abstractions/encrypt.service";

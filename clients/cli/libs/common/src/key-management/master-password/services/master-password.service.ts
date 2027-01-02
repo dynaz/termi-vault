@@ -12,7 +12,7 @@ import {
   KeyGenerationService,
   SymmetricCryptoKey,
 } from "@termivault/legacy-crypto";
-import { PureCrypto } from "@bitwarden/sdk-internal";
+import { PureCrypto } from "@termivault/sdk-internal";
 
 import { AccountService } from "../../../auth/abstractions/account.service";
 import { ForceSetPasswordReason } from "../../../auth/models/domain/force-set-password-reason";

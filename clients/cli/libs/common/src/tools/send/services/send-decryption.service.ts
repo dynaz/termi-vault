@@ -2,7 +2,7 @@ import { firstValueFrom, switchMap } from "rxjs";
 
 // eslint-disable-next-line no-restricted-imports
 import { LegacyCompatKeyService, SymmetricCryptoKey } from "@termivault/legacy-crypto";
-import { SendClient } from "@bitwarden/sdk-internal";
+import { SendClient } from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 
 import { SdkService } from "../../../platform/abstractions/sdk/sdk.service";

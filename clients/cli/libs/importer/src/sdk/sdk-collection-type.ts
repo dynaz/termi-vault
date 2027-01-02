@@ -2,7 +2,7 @@ import {
   CollectionType,
   CollectionTypes,
 } from "@termivault/common/admin-console/models/collections";
-import { CollectionType as SdkCollectionType } from "@bitwarden/sdk-internal";
+import { CollectionType as SdkCollectionType } from "@termivault/sdk-internal";
 
 /**
  * Maps a client {@link CollectionType} to the SDK's `CollectionType`. The two enums share numeric

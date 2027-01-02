@@ -1,13 +1,13 @@
 import { mock } from "jest-mock-extended";
 
 import { LogService } from "@termivault/common/platform/abstractions/log.service";
-import { IpcClient, ipcRequestDiscover } from "@bitwarden/sdk-internal";
+import { IpcClient, ipcRequestDiscover } from "@termivault/sdk-internal";
 
 import { CliDesktopIpcTransport } from "./cli-desktop-ipc.transport";
 import { CliIpcService, MINIMUM_BIOMETRIC_DESKTOP_VERSION } from "./cli-ipc.service";
 
-jest.mock("@bitwarden/sdk-internal", () => ({
-  ...jest.requireActual("@bitwarden/sdk-internal"),
+jest.mock("@termivault/sdk-internal", () => ({
+  ...jest.requireActual("@termivault/sdk-internal"),
   ipcRequestDiscover: jest.fn(),
 }));
 

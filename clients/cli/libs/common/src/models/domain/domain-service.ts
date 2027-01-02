@@ -1,4 +1,4 @@
-import { UriMatchType } from "@bitwarden/sdk-internal";
+import { UriMatchType } from "@termivault/sdk-internal";
 
 /*
   See full documentation at:

@@ -16,7 +16,7 @@ import {
   WrappedAccountCryptographicState,
   Kdf,
   KeyId,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 import { UserId } from "@termivault/user-core";
 
 import { compareValues } from "../platform/misc/compare-values";

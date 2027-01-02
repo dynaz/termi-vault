@@ -5,17 +5,16 @@ This source-only workspace is extracted from the GPL portions of the upstream
 The CLI package version in that source is 2026.11.2. The independently reviewed
 source dependency closure includes the CLI and its required shared modules;
 other app workspaces and separately licensed commercial source are excluded.
-Original legal notices, security vocabulary and protocol identifiers are
-retained. All package workspaces are marked private to prevent accidental
-registry publication under inherited technical names.
+Original legal notices are retained. The CLI now installs the vendored
+`@termivault/sdk-internal` package. All package workspaces are marked private
+to prevent accidental registry publication.
 
 ## Exact locked dependency review
 
 - Node.js 24.24.0, npm 11.21.3.
 - Lock SHA-256:
-  `a08cf3d3cd2c1dca00b48d6868db858eb95be424c888613a474d14b4b87ad230`.
-- GPL SDK dependency: `@bitwarden/sdk-internal@0.2.0-main.1277`; exact upstream
-  package integrity retained.
+  `9327cf34fb6b5bb7f44e2b886ada60e790675506be314131c555b4a343138613`.
+- GPL SDK dependency: vendored `@termivault/sdk-internal@0.2.0-main.1277` from the published upstream package; original GPL notice retained.
 - Locked non-workspace packages: 723, of which 668 installed for this platform
   and 55 inactive optional platform packages. No installed package version
   mismatch or unknown license metadata after inspecting the two original MIT
@@ -54,7 +53,7 @@ a complete corresponding-source and notice review.
   external signup was used.
 
 The final exact-lock rebuild completed and its private CLI bundle has SHA-256
-`e98f786443c3a3312a342f7e0c98724c9557d9aa75b7a7601353b8d2b08750e9`.
+`a063b15171c4ebf9b6b624ddf9829db350cd55e25aace51b7470fd1bea12c37b`.
 Both source-contained loopback fixture tests and the offline/dependency checks
 were repeated against that exact rebuilt bundle and passed.
 No executable or generated bundle is included in this repository.

@@ -61,7 +61,7 @@ export interface ImportOption {
  *  for consumers that need a plain array of full `ImportOption` objects. */
 export type ImportOptionData = Omit<ImportOption, "id">;
 
-const bitwardenExportHelp = "https://bitwarden.com/help/export-your-data/";
+const termivaultExportHelp = "https://bitwarden.com/help/export-your-data/";
 const chromeImportHelp = "https://bitwarden.com/help/import-from-chrome/";
 
 /** Every supported importer, keyed by id. This is the canonical, exhaustively-checked source —
@@ -82,27 +82,27 @@ export const importOptionsById = deepFreeze({
     sourceName: "1Password",
     instructionLink: "https://bitwarden.com/help/import-from-1password/",
   },
-  bitwardenjson: {
-    name: "Bitwarden (json)",
+  termivaultjson: {
+    name: "TermiVault (json)",
     featuredImporter: true,
     isBrowser: false,
     acceptedFileTypes: ["json"],
     pasteFormats: ["json"],
     hasDirectImporter: false,
     loaders: [Loader.file],
-    sourceName: "Bitwarden",
-    instructionLink: bitwardenExportHelp,
+    sourceName: "TermiVault",
+    instructionLink: termivaultExportHelp,
   },
-  bitwardencsv: {
-    name: "Bitwarden (csv)",
+  termivaultcsv: {
+    name: "TermiVault (csv)",
     featuredImporter: true,
     isBrowser: false,
     acceptedFileTypes: ["csv"],
     pasteFormats: ["csv"],
     hasDirectImporter: false,
     loaders: [Loader.file],
-    sourceName: "Bitwarden",
-    instructionLink: bitwardenExportHelp,
+    sourceName: "TermiVault",
+    instructionLink: termivaultExportHelp,
   },
   // `loaders` here is `[Loader.file]` for chromecsv and every other Chromium-family entry
   // below, deliberately: this static baseline is what web/browser/cli see. On Desktop,

@@ -214,7 +214,7 @@ import {
   DevManagedSettingsService,
   ManagedSettingsService,
 } from "@termivault/managed-settings";
-import { FlightRecorderClient } from "@bitwarden/sdk-internal";
+import { FlightRecorderClient } from "@termivault/sdk-internal";
 import {
   ActiveUserStateProvider,
   DerivedStateProvider,
@@ -279,12 +279,12 @@ const packageJson = require("../../package.json");
 
 /**
  * Instantiates services and makes them available for dependency injection.
- * Any Bitwarden-licensed services should be registered here.
+ * Any TermiVault-licensed services should be registered here.
  */
 export class ServiceContainer {
   private inited = false;
 
-  /** The license this build was produced under. The Bitwarden-licensed container overrides it. */
+  /** The license this build was produced under. The TermiVault-licensed container overrides it. */
   readonly licenseType: CliLicenseType = CliLicenseType.Oss;
 
   messagingService: MessageSender;
@@ -447,8 +447,8 @@ export class ServiceContainer {
       this.logService,
       // MAC failures for secure storage are being logged for customers today and
       // they occur when users unlock / login and refresh a session key but don't
-      // export it into their environment (e.g. BW_SESSION_KEY). This leaves a stale
-      // BW_SESSION key in the env which is attempted to be used to decrypt the auto
+      // export it into their environment (e.g. TV_SESSION_KEY). This leaves a stale
+      // TV_SESSION key in the env which is attempted to be used to decrypt the auto
       // unlock user key which obviously fails. So, to resolve this, we will not log
       // MAC failures for secure storage.
       new EncryptServiceImplementation(this.cryptoFunctionService, this.logService, false),
@@ -1268,7 +1268,7 @@ export class ServiceContainer {
     const accounts = await firstValueFrom(this.accountService.accounts$);
     await this.tokenService.cleanupTokenStorage(Object.keys(accounts) as UserId[]);
 
-    // If a user has a BW_SESSION key stored in their env (not process.env.BW_SESSION),
+    // If a user has a TV_SESSION key stored in their env (not process.env.TV_SESSION),
     // this should set the user key to unlock the vault on init.
     // TODO: ideally, we wouldn't want to do this here but instead only for commands that require the vault to be unlocked
     // as this runs on every command and could be a performance hit

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Runs the live-server end-to-end tests of bitwarden/sdk-internal (e2e/wasm) against vaultwarden.
+# Runs the live-server end-to-end tests of termivault/sdk-internal (e2e/wasm) against vaultwarden.
 #
 # Usage: tools/sdk-live-tests/run.sh --sdk-dir <path> [--skip-sdk-build] [--mode vectors|seeder] [-- <vitest args>]
 #
 # --skip-sdk-build uses the package already in the SDK's crates/bitwarden-wasm-internal/npm: an earlier build, or a
-# published @bitwarden/sdk-internal unpacked there.
+# published @termivault/sdk-internal unpacked there.
 #
 # The server is built with `unsafe_test_mode`, whose test seeder (src/api/test_seeder.rs) creates the test accounts.
 # - vectors: for SDK versions whose live tests log in to one given account. Every user test vector with a master

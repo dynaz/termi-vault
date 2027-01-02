@@ -94,17 +94,17 @@ const SHOW_INLINE_MENU_SSH_KEYS = new UserKeyDefinition(
   },
 );
 
-const HONOR_BITWARDEN_IGNORE_ATTRIBUTE = new KeyDefinition(
+const HONOR_TERMIVAULT_IGNORE_ATTRIBUTE = new KeyDefinition(
   AUTOFILL_SETTINGS_DISK_LOCAL,
-  "honorBitwardenIgnoreAttribute",
+  "honorTermiVaultIgnoreAttribute",
   {
     deserializer: (value: boolean) => value ?? false,
   },
 );
 
-const HONOR_BITWARDEN_AUTOFILL_ATTRIBUTE = new KeyDefinition(
+const HONOR_TERMIVAULT_AUTOFILL_ATTRIBUTE = new KeyDefinition(
   AUTOFILL_SETTINGS_DISK_LOCAL,
-  "honorBitwardenAutofillAttribute",
+  "honorTermiVaultAutofillAttribute",
   {
     deserializer: (value: boolean) => value ?? false,
   },
@@ -161,10 +161,10 @@ export abstract class AutofillSettingsServiceAbstraction {
   setShowInlineMenuCards: (newValue: boolean) => Promise<void>;
   showInlineMenuSshKeys$: Observable<boolean>;
   setShowInlineMenuSshKeys: (newValue: boolean) => Promise<void>;
-  honorBitwardenIgnoreAttribute$: Observable<boolean>;
-  setHonorBitwardenIgnoreAttribute: (newValue: boolean) => Promise<void>;
-  honorBitwardenAutofillAttribute$: Observable<boolean>;
-  setHonorBitwardenAutofillAttribute: (newValue: boolean) => Promise<void>;
+  honorTermiVaultIgnoreAttribute$: Observable<boolean>;
+  setHonorTermiVaultIgnoreAttribute: (newValue: boolean) => Promise<void>;
+  honorTermiVaultAutofillAttribute$: Observable<boolean>;
+  setHonorTermiVaultAutofillAttribute: (newValue: boolean) => Promise<void>;
   /**
    * Whether HTTP authentication challenges may be answered from the active user's vault, gated on
    * the {@link FeatureFlag.EnableBasicAuthResponse} flag. This reports availability only; a login is
@@ -213,11 +213,11 @@ export class AutofillSettingsService implements AutofillSettingsServiceAbstracti
   private showInlineMenuSshKeysState: ActiveUserState<boolean>;
   readonly showInlineMenuSshKeys$: Observable<boolean>;
 
-  private honorBitwardenIgnoreAttributeState: GlobalState<boolean>;
-  readonly honorBitwardenIgnoreAttribute$: Observable<boolean>;
+  private honorTermiVaultIgnoreAttributeState: GlobalState<boolean>;
+  readonly honorTermiVaultIgnoreAttribute$: Observable<boolean>;
 
-  private honorBitwardenAutofillAttributeState: GlobalState<boolean>;
-  readonly honorBitwardenAutofillAttribute$: Observable<boolean>;
+  private honorTermiVaultAutofillAttributeState: GlobalState<boolean>;
+  readonly honorTermiVaultAutofillAttribute$: Observable<boolean>;
 
   readonly httpAuthenticationAvailable$: Observable<boolean>;
 
@@ -308,17 +308,17 @@ export class AutofillSettingsService implements AutofillSettingsServiceAbstracti
       ),
     );
 
-    this.honorBitwardenIgnoreAttributeState = this.stateProvider.getGlobal(
-      HONOR_BITWARDEN_IGNORE_ATTRIBUTE,
+    this.honorTermiVaultIgnoreAttributeState = this.stateProvider.getGlobal(
+      HONOR_TERMIVAULT_IGNORE_ATTRIBUTE,
     );
-    this.honorBitwardenIgnoreAttribute$ = this.honorBitwardenIgnoreAttributeState.state$.pipe(
+    this.honorTermiVaultIgnoreAttribute$ = this.honorTermiVaultIgnoreAttributeState.state$.pipe(
       map((x) => x ?? false),
     );
 
-    this.honorBitwardenAutofillAttributeState = this.stateProvider.getGlobal(
-      HONOR_BITWARDEN_AUTOFILL_ATTRIBUTE,
+    this.honorTermiVaultAutofillAttributeState = this.stateProvider.getGlobal(
+      HONOR_TERMIVAULT_AUTOFILL_ATTRIBUTE,
     );
-    this.honorBitwardenAutofillAttribute$ = this.honorBitwardenAutofillAttributeState.state$.pipe(
+    this.honorTermiVaultAutofillAttribute$ = this.honorTermiVaultAutofillAttributeState.state$.pipe(
       map((x) => x ?? false),
     );
 
@@ -405,12 +405,12 @@ export class AutofillSettingsService implements AutofillSettingsServiceAbstracti
     await this.showInlineMenuSshKeysState.update(() => newValue);
   }
 
-  async setHonorBitwardenIgnoreAttribute(newValue: boolean): Promise<void> {
-    await this.honorBitwardenIgnoreAttributeState.update(() => newValue);
+  async setHonorTermiVaultIgnoreAttribute(newValue: boolean): Promise<void> {
+    await this.honorTermiVaultIgnoreAttributeState.update(() => newValue);
   }
 
-  async setHonorBitwardenAutofillAttribute(newValue: boolean): Promise<void> {
-    await this.honorBitwardenAutofillAttributeState.update(() => newValue);
+  async setHonorTermiVaultAutofillAttribute(newValue: boolean): Promise<void> {
+    await this.honorTermiVaultAutofillAttributeState.update(() => newValue);
   }
 
   async setEnableContextMenu(newValue: boolean): Promise<void> {

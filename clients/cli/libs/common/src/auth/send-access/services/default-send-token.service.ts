@@ -1,10 +1,10 @@
 import { Observable, defer, firstValueFrom, from } from "rxjs";
 
 import {
-  BitwardenClient,
+  TermiVaultClient,
   SendAccessTokenRequest,
   SendAccessTokenResponse,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 import { GlobalState, GlobalStateProvider } from "@termivault/state";
 
 import { SendPasswordService } from "../../../key-management/sends/abstractions/send-password.service";
@@ -72,7 +72,7 @@ export class DefaultSendTokenService implements SendTokenServiceAbstraction {
       sendId: sendId,
     };
 
-    const anonSdkClient: BitwardenClient = await firstValueFrom(this.sdkService.client$);
+    const anonSdkClient: TermiVaultClient = await firstValueFrom(this.sdkService.client$);
 
     try {
       const result: SendAccessTokenResponse = await anonSdkClient
@@ -113,7 +113,7 @@ export class DefaultSendTokenService implements SendTokenServiceAbstraction {
       sendAccessCredentials: toSdkSendAccessCredentials(sendAccessCredentials),
     };
 
-    const anonSdkClient: BitwardenClient = await firstValueFrom(this.sdkService.client$);
+    const anonSdkClient: TermiVaultClient = await firstValueFrom(this.sdkService.client$);
 
     try {
       const result: SendAccessTokenResponse = await anonSdkClient

@@ -11,7 +11,7 @@ import { FolderView } from "@termivault/common/vault/models/view/folder.view";
 import { IdentityView } from "@termivault/common/vault/models/view/identity.view";
 import { LoginView } from "@termivault/common/vault/models/view/login.view";
 import { SecureNoteView } from "@termivault/common/vault/models/view/secure-note.view";
-import { BankAccountView as SdkBankAccountView } from "@bitwarden/sdk-internal";
+import { BankAccountView as SdkBankAccountView } from "@termivault/sdk-internal";
 
 import { ImportResult } from "../../models/import-result";
 import { BaseImporter } from "../base-importer";

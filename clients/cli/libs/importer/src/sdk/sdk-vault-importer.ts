@@ -2,7 +2,7 @@ import { CollectionView } from "@termivault/common/admin-console/models/collecti
 import { OrganizationId } from "@termivault/common/types/guid";
 import { CipherType } from "@termivault/common/vault/enums";
 import { FolderView } from "@termivault/common/vault/models/view/folder.view";
-import { PasswordManagerClient } from "@bitwarden/sdk-internal";
+import { PasswordManagerClient } from "@termivault/sdk-internal";
 
 import { SdkImportCredentials } from "./sdk-import-credentials";
 import { SdkImportSummary } from "./sdk-import-summary";

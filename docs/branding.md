@@ -65,19 +65,30 @@ vendor account credentials fail the build review.
 
 ## Remaining upstream references
 
-These Bitwarden mentions stay after the TermiVault debrand:
+These Bitwarden mentions stay after the remaining-name replacement:
 
 - License, copyright, and trademark notices in `LICENSE`, `clients/cli/LICENSE.txt`,
-  `clients/cli/LICENSE_BITWARDEN.txt`, and package copyright lines.
+  `clients/cli/LICENSE_BITWARDEN.txt`, and the Chocolatey copyright line.
 - Source provenance in inventory, architecture, validation, and retained
-  upstream Vaultwarden README/SECURITY/THREAT_MODEL documents.
-- Protocol and compatibility identifiers: `Bitwarden-Client-*` headers,
-  `@bitwarden/sdk-internal`,
-  import format names such as `Bitwarden (json)`, hash preset `bitwarden`,
-  icon-service option `bitwarden`, official mobile push relay hosts, CLI
-  `BW_*` environment variables, and the `bw.js` build artifact name.
-- Third-party help and export URLs on `bitwarden.com` used as migration or
-  vendor documentation links.
+  upstream Vaultwarden README/SECURITY/THREAT_MODEL documents, including real
+  `github.com/bitwarden` URLs.
+- Vendor-host rejection for `bitwarden.com`, `bitwarden.net`, and `bitwarden.eu`,
+  plus the historical Fill Assist URLs those policies still recognize.
+- The vendored SDK binary still exposes the published ABI field names
+  `bitwardenClientVersion` and `bitwardenPackageType`, the compiled internal
+  filenames `bitwarden_wasm_internal*`, and the compiled WASM request headers
+  `Bitwarden-Client-*`. The backend accepts both those headers and the
+  TermiVault header names.
+- The HKDF info string `bitwarden-send` remains unchanged so existing Send
+  keys continue to decrypt.
+- The password-strength dictionary still treats the word `bitwarden` as a
+  user input.
+- Third-party help and export URLs on `bitwarden.com` remain live vendor
+  documentation links.
+- The official icon-service URL `https://icons.bitwarden.net` remains the
+  predefined external icon host behind the `termivault` option.
+- The SDK live-test runner still uses the upstream `BW_LIVE_*` environment
+  variables required by that SDK test suite.
 - The resource rebranding toolkit and its tests, which take Bitwarden-branded
   upstream resources as input.
 

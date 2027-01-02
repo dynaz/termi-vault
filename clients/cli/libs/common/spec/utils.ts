@@ -109,12 +109,12 @@ export const mockContainerService = () => {
   encryptService.decryptString.mockImplementation(async (encStr, _key) => {
     return encStr.decryptedValue;
   });
-  (window as any).bitwardenContainerService = new ContainerService(
+  (window as any).termivaultContainerService = new ContainerService(
     keyService,
     encryptService,
     legacyCompatKeyService,
   );
-  return (window as any).bitwardenContainerService;
+  return (window as any).termivaultContainerService;
 };
 
 export { trackEmissions, awaitAsync } from "@termivault/core-test-utils";

@@ -1,5 +1,5 @@
 import { measured, PerfTrackGroup } from "@termivault/logging";
-import { init_sdk, LogLevel } from "@bitwarden/sdk-internal";
+import { init_sdk, LogLevel } from "@termivault/sdk-internal";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used in docs
 import type { SdkService } from "./sdk.service";
@@ -22,7 +22,7 @@ export abstract class SdkLoadService {
    *
    * @example
    * ```typescript
-   * import { pureFunction } from "@bitwarden/sdk-internal";
+   * import { pureFunction } from "@termivault/sdk-internal";
    *
    * async function myFunction() {
    *   await SdkLoadService.Ready;

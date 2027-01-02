@@ -33,7 +33,7 @@ import { RestrictedItemTypesService } from "@termivault/common/vault/services/re
 import { KeyService } from "@termivault/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { EncryptService, KeyGenerationService } from "@termivault/legacy-crypto";
-import { ImportOptions, ImporterClient } from "@bitwarden/sdk-internal";
+import { ImportOptions, ImporterClient } from "@termivault/sdk-internal";
 
 import {
   ArcCsvImporter,
@@ -41,8 +41,8 @@ import {
   AvastCsvImporter,
   AvastJsonImporter,
   AviraCsvImporter,
-  BitwardenCsvImporter,
-  BitwardenPasswordProtectedImporter,
+  TermiVaultCsvImporter,
+  TermiVaultPasswordProtectedImporter,
   BlackBerryCsvImporter,
   BlurCsvImporter,
   ButtercupCsvImporter,
@@ -262,7 +262,7 @@ export class ImportService implements ImportServiceAbstraction {
   }
 
   getImporter(
-    format: ImportType | "bitwardenpasswordprotected",
+    format: ImportType | "termivaultpasswordprotected",
     promptForPassword_callback: () => Promise<string>,
     organizationId: OrganizationId = null,
   ): Importer {
@@ -430,9 +430,9 @@ export class ImportService implements ImportServiceAbstraction {
   }
 
   // Intentionally redundant with respect to importOptions/SdkImporterRegistry because of heterogeneous
-  // constructor dependencies (e.g. BitwardenPasswordProtectedImporter needs 6 injected services)
+  // constructor dependencies (e.g. TermiVaultPasswordProtectedImporter needs 6 injected services)
   private getImporterInstance(
-    format: ImportType | "bitwardenpasswordprotected",
+    format: ImportType | "termivaultpasswordprotected",
     promptForPassword_callback: () => Promise<string>,
   ) {
     if (format == null) {
@@ -440,11 +440,11 @@ export class ImportService implements ImportServiceAbstraction {
     }
 
     switch (format) {
-      case "bitwardencsv":
-        return new BitwardenCsvImporter(this.logService);
-      case "bitwardenjson":
-      case "bitwardenpasswordprotected":
-        return new BitwardenPasswordProtectedImporter(
+      case "termivaultcsv":
+        return new TermiVaultCsvImporter(this.logService);
+      case "termivaultjson":
+      case "termivaultpasswordprotected":
+        return new TermiVaultPasswordProtectedImporter(
           this.keyService,
           this.encryptService,
           this.i18nService,
@@ -802,7 +802,7 @@ export class ImportService implements ImportServiceAbstraction {
     }
 
     // Decide which ciphers have no folder from the folder relationships, not `cipher.folderId`.
-    // Bitwarden JSON exports carry the source vault's folder ids on each item, so `folderId` can be
+    // TermiVault JSON exports carry the source vault's folder ids on each item, so `folderId` can be
     // set on a cipher that has no folder in this import.
     const noFolderRelationShips: FolderRelationship[] = [];
     importResult.ciphers.forEach((c, index) => {

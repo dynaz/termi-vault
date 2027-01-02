@@ -16,7 +16,7 @@ import {
   V2UpgradeToken,
   WebAuthnPrfUnlockData,
   WrappedAccountCryptographicState,
-} from "@bitwarden/sdk-internal";
+} from "@termivault/sdk-internal";
 import {
   CRYPTO_DISK,
   CRYPTO_MEMORY,
